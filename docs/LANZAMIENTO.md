@@ -14,6 +14,16 @@ La guía es un sitio estático. Cloudflare Pages puede servir `public/` directam
 
 El progreso se guarda por origen en el navegador. El de GitHub Pages sigue asociado a su dirección original. Al abrir el dominio institucional, se comienza un registro local independiente.
 
+## Alternativa de carga directa
+
+La [instalación de Cloudflare Workers & Pages en GitHub](https://github.com/settings/installations) controla qué repositorios puede usar Cloudflare. En **Configure → Repository access**, comprobá que esté incluido `calderondante/Shelby-Gym-Rutinas`. En una instalación compartida, se pueden agregar repositorios manteniendo las selecciones existentes. La autorización de usuario y el permiso Pages Write cumplen funciones distintas.
+
+Si la integración Git responde con el código 8000011, podés publicar sin esa instalación desde [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages). Elegí **Create application → Get started → Drag and drop your files**, revisá el nombre disponible y subí el [ZIP de carga directa](https://github.com/calderondante/Shelby-Gym-Rutinas/raw/refs/heads/respaldo-lanzamiento-institucional-2026-12-10/Shelby-Gym-Cloudflare-Direct-Upload.zip). El paquete incluye exclusivamente `public/` con `index.html` en la raíz.
+
+Los proyectos de carga directa conservan ese método. Para actualizarlos automáticamente desde `catalogo-visual`, el flujo **Publicar Shelby Gym en Cloudflare Pages** usa Wrangler con los secretos de repositorio `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN`. El token requiere Pages Edit únicamente en la cuenta de Shelby Gym. Si elegiste un proyecto existente o Cloudflare asignó un nombre con sufijo, indicá su nombre en la variable de repositorio `CLOUDFLARE_PAGES_PROJECT`. El flujo comprueba por HTTPS el sitio, las imágenes y la navegación antes de entregar los QR. La carga directa está disponible en el plan gratuito y no requiere comprar un dominio.
+
+[Documentación de carga directa y sus límites](https://developers.cloudflare.com/pages/get-started/direct-upload/)
+
 ## Verificación de producción y material gráfico
 
 Ejecutá **Verificar el catálogo publicado en Pages** sobre `catalogo-visual` con destino **institucional** y la URL HTTPS de producción. La corrida comprueba que se sirve el mismo código, el catálogo, los iconos, el PDF, la página 404 y la revisión. Después genera el QR PNG y SVG, los carteles A4 y A5 a 300 DPI en PDF y PNG y la historia de 1080 × 1920 px. Verifica mediante un decodificador la URL exacta de los PNG y los carteles. El paquete aparece como **Shelby-Gym-material-institucional** en **Artifacts**.

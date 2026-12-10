@@ -1,0 +1,79 @@
+name: Publicar Shelby Gym en Cloudflare Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [catalogo-visual]
+    paths: ['public/**', '.github/workflows/publicar-cloudflare-pages.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shelby-cloudflare-produccion
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    if: github.ref == 'refs/heads/catalogo-visual'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Comprobar el acceso de despliegue
+        id: acceso
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo '::notice title=Despliegue pendiente::El repositorio no tiene disponibles los dos secretos de Cloudflare requeridos por Wrangler.'
+            echo 'estado=pendiente' >> "$GITHUB_OUTPUT"
+          else
+            echo 'estado=disponible' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verificar el catálogo y seleccionar el proyecto
+        id: proyecto
+        if: steps.acceso.outputs.estado == 'disponible'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+        run: |
+          node scripts/check.mjs
+          python3 scripts/proyecto-cloudflare.py
+      - name: Preparar Node para Wrangler
+        if: steps.proyecto.outputs.mode == 'direct'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Desplegar en el dominio de producción
+        if: steps.proyecto.outputs.mode == 'direct'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_PROJECT: ${{ steps.proyecto.outputs.name }}
+          PAGES_BRANCH: ${{ steps.proyecto.outputs.branch }}
+        run: |
+          npx --yes wrangler@4.173.1 pages deploy public \
+            --project-name "$PAGES_PROJECT" --branch "$PAGES_BRANCH" --commit-hash "$GITHUB_SHA"
+      - name: Comprobar por HTTPS y generar el material definitivo
+        if: steps.proyecto.outputs.url != ''
+        env:
+          SHELBY_QA_URL: ${{ steps.proyecto.outputs.url }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/shelby-cloudflare"
+          "$RUNNER_TEMP/shelby-cloudflare/bin/pip" install 'pillow>=11,<13' 'segno>=1.6,<2' 'reportlab>=4,<5' 'zxing-cpp>=2.3,<3' playwright==1.52.0
+          for intento in {1..8}; do
+            curl --max-time 12 -fsS "${SHELBY_QA_URL}app.js" -o "$RUNNER_TEMP/shelby-live.js" &&
+              cmp --silent public/app.js "$RUNNER_TEMP/shelby-live.js" && break
+            sleep 12
+          done
+          SHELBY_CHROMIUM="$(command -v google-chrome)" "$RUNNER_TEMP/shelby-cloudflare/bin/python" scripts/qa-review.py
+          "$RUNNER_TEMP/shelby-cloudflare/bin/python" scripts/material-institucional.py "$SHELBY_QA_URL"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.proyecto.outputs.url != ''
+        with:
+          name: Shelby-Gym-material-institucional
+          path: recursos-institucionales/
+          if-no-files-found: error

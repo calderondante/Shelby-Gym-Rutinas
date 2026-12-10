@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -27,14 +28,19 @@ def verify_site(url):
     frames = [frame for seq in library['photographic'].values() for frame in seq['frames']]
     assets = ('index.html', 'app.js', 'style.css', 'data/planes.json', 'data/routines.json',
               'data/movements.json', 'app.webmanifest', 'images/shelby-social.jpg',
-              'source/RUTINAS.pdf', 'creditos.html', 'revision/index.html', frames[0], frames[-1])
-    for asset in assets:
+              'source/RUTINAS.pdf', 'creditos.html', 'revision/index.html')
+
+    def compare(asset):
         endpoint = url + (asset[:-len('index.html')] if asset.endswith('index.html') else asset)
         with urlopen(endpoint, timeout=20) as response:
             if response.status != 200 or not response.url.startswith(url):
                 raise ValueError(f'No se pudo confirmar la URL pública de {asset}.')
             if response.read() != (PUBLIC / asset).read_bytes():
                 raise ValueError(f'El sitio publicado tiene una edición distinta para {asset}.')
+    for asset in assets:
+        compare(asset)
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        list(workers.map(compare, frames))
     with urlopen(url + '?rutina=rutina-femenina-2&dia=dia-1', timeout=15) as response:
         if response.status != 200 or response.read() != (PUBLIC / 'index.html').read_bytes():
             raise ValueError('La sesión enlazada no sirve el sitio publicado.')
