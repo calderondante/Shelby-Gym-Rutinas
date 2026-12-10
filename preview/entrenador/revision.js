@@ -99,7 +99,7 @@ function makeViewer(option) {
   const grid = create('ol');
   grid.className = 'photo-grid';
   gallery.append(create('summary', 'Ver los fotogramas'), grid);
-  let index = 0, direction = 1, timer;
+  let index = 0, direction = 1, timer, decoded;
   const [previous, play, next] = buttons;
   const source = (frame) => new URL(frame, option.base).href;
   function show(number) {
@@ -125,15 +125,30 @@ function makeViewer(option) {
         show(index + direction);
       }
       schedule();
-    }, atEnd ? 1650 : 1100);
+    }, option.holdMs?.[index] ?? (atEnd ? 1650 : 1050));
   }
-  play.addEventListener('click', () => {
-    if (timer !== undefined) { pause(); return; }
+  play.addEventListener('click', async () => {
+    if (activeViewer?.element === figure) { pause(); return; }
     activeViewer?.pause();
-    activeViewer = { element: figure, pause };
+    const playing = { element: figure, pause };
+    activeViewer = playing;
     positionObserver.observe(figure);
     play.textContent = 'Pausar';
-    schedule();
+    try {
+      decoded ??= Promise.all(option.frames.map((frame) => {
+        const photo = new Image();
+        photo.src = source(frame);
+        return photo.decode();
+      }));
+      await decoded;
+      if (activeViewer === playing) schedule();
+    } catch {
+      decoded = undefined;
+      if (activeViewer === playing) {
+        notes.textContent = 'No pudimos cargar todas las posiciones.';
+        pause();
+      }
+    }
   });
   previous.addEventListener('click', () => { pause(); show((index - 1 + option.frames.length) % option.frames.length); });
   next.addEventListener('click', () => { pause(); show((index + 1) % option.frames.length); });
@@ -151,7 +166,7 @@ function makeViewer(option) {
       select.type = 'button';
       select.setAttribute('aria-current', String(i === index));
       select.append(thumb, create('span', option.phases[i]));
-      select.addEventListener('click', () => show(i));
+      select.addEventListener('click', () => { pause(); show(i); });
       item.append(select);
       grid.append(item);
     });
