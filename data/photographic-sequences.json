@@ -270,9 +270,9 @@
   },
   "0025": {
     "frames": [
-      "media/fotorrealista/0025/1.webp",
-      "media/fotorrealista/0025/2.webp",
-      "media/fotorrealista/0025/3.webp"
+      "media/fotorrealista/0025/fase3-1.webp",
+      "media/fotorrealista/0025/fase3-2.webp",
+      "media/fotorrealista/0025/fase3-3.webp"
     ],
     "phases": [
       "Brazos extendidos",
@@ -291,9 +291,9 @@
   },
   "0282": {
     "frames": [
-      "media/fotorrealista/0282/1.webp",
-      "media/fotorrealista/0282/2.webp",
-      "media/fotorrealista/0282/3.webp"
+      "media/fotorrealista/0282/fase3-1.webp",
+      "media/fotorrealista/0282/fase3-2.webp",
+      "media/fotorrealista/0282/fase3-3.webp"
     ],
     "phases": [
       "Pies apoyados",
@@ -352,9 +352,9 @@
   },
   "0007": {
     "frames": [
-      "media/fotorrealista/0007/1.webp",
-      "media/fotorrealista/0007/2.webp",
-      "media/fotorrealista/0007/3.webp"
+      "media/fotorrealista/0007/fase3-1.webp",
+      "media/fotorrealista/0007/fase3-2.webp",
+      "media/fotorrealista/0007/fase3-3.webp"
     ],
     "phases": [
       "Barra frente a los muslos",
@@ -1467,7 +1467,12 @@
     "author": "Shelby Gym · imágenes generadas con IA",
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
-    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente.",
+    "holdMs": [
+      2050,
+      1200,
+      2050
+    ]
   },
   "0087": {
     "frames": [

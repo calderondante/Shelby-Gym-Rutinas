@@ -214,3 +214,31 @@ La herramienta independiente de revisión reúne las 87 secuencias y los 32 nomb
 La lectura de las dosis permitió mostrar los cortitos en colchoneta de «Abdominales» y el peck deck de «Press inclinado + peck deck». Son tres apariciones con cobertura parcial. Los componentes por confirmar conservan la nota pendiente y la dosis íntegra de la planilla. Por ahora siguen completas 258 de 301 entradas.
 
 En el recorrido móvil, la barra inferior permite pasar de ejercicio y marcarlo durante la sesión. El inicio recupera la última sesión y el selector de días muestra el progreso. Chromium comprobó los controles táctiles, la reanudación, el formulario del entrenador, el CSV y los cinco anchos. El texto reextraído del PDF reimporta exactamente las rutinas y prescripciones existentes.
+
+## Fase III · Catálogo y revisión técnica
+
+Las 87 secuencias integradas fueron inspeccionadas fotograma por fotograma en hojas de contacto. Luego de los reemplazos quedaron 78 aprobadas en revisión visual interna, 8 señaladas para consulta técnica específica y 1 con ajuste de presentación aplicado que queda en observación. La validación del entrenador sigue pendiente para las 87. Los [hallazgos por secuencia](public/revision/auditoria.json) incluyen problemas de encuadre, recorrido, agarre y equipo.
+
+Se generaron 17 composiciones. Se aceptaron 3 reemplazos para el catálogo del alumno, con 9 WebP nuevos. Se agregaron 11 opciones de revisión, con 35 WebP independientes, en la herramienta del entrenador. Se rechazaron 3 composiciones y se [registraron sus motivos](docs/GENERACIONES_VISUALES.md#fase-iii). Las opciones de revisión permanecen separadas de las rutinas. El [inventario de ejercicios](docs/REVISION_ENTRENADOR.md) conserva 14 casos B y 18 casos C. Dos componentes de nivel A permitieron recuperar 3 apariciones parciales.
+
+| Rutina | Completas | Parciales | Sin demostración |
+| --- | ---: | ---: | ---: |
+| Adaptación | 7/7 | 0 | 0 |
+| Masculina 1 | 15/17 | 0 | 2 |
+| Femenina 1 | 18/21 | 0 | 3 |
+| Masculina 2 | 24/26 | 0 | 2 |
+| Femenina 2 | 18/23 | 0 | 5 |
+| Masculina 3 | 24/25 | 1 | 0 |
+| Femenina 3 | 22/26 | 0 | 4 |
+| Masculina 4 | 19/24 | 0 | 5 |
+| Femenina 4 | 15/20 | 0 | 5 |
+| Masculina 5 | 15/18 | 1 | 2 |
+| Femenina 5 | 18/22 | 1 | 3 |
+| Masculina 6 | 25/29 | 0 | 4 |
+| Femenina 6 | 15/16 | 0 | 1 |
+| Masculina 7 | 23/27 | 0 | 4 |
+| **Total** | **258/301 (85,7 %)** | **3** | **40** |
+
+La aplicación mantiene la precarga en las cercanías y la pausa fuera de pantalla. En la galería cada miniatura permite seleccionar esa posición. Pantorrillas en prensa conserva el encuadre previo con más tiempo de lectura en los extremos. La comparación contra `39e00fd` usó Chromium, 390 × 844 px, caché fría, latencia de 150 ms, bajada de 1,6 Mb/s y movimiento reducido. Ambas versiones enviaron 39.117 bytes de medios sin cartillas fotorrealistas en la carga inicial. Las medianas de scroll a decodificación fueron 31 a 23 ms para adaptación y 27 a 27 ms para 13 ejercicios. El máximo intervalo mediano entre cuadros de scroll fue 17 ms en ambas versiones. El JavaScript de rutinas pasó de 24,4 kB a 29,2 kB sin añadir dependencias.
+
+La reimportación del PDF produjo el mismo catálogo de 301 entradas, con nombres, orden y dosis idénticos. Chromium verificó las 40 sesiones y las 301 entradas en cada uno de los cinco anchos de 375, 390, 768, 1024 y 1440 px, sin desborde horizontal ni excepciones JavaScript. También ejecutó las pruebas de navegación, pausa, teclado, galería, movimiento reducido, persistencia y exportación. Las 263 imágenes de rutinas y 35 opciones se decodificaron. Axe-core revisó seis pantallas o estados sin detectar infracciones automáticas. Las descargas locales de Firefox y WebKit recibieron HTTP 403 en el proxy. El flujo de GitHub Actions incluye pruebas de ambos motores en su entorno.

@@ -14,10 +14,9 @@ adaptation = base + '/?rutina=rutina-de-adaptacion-para-hombres-y-mujeres&dia=se
 errors = []
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(
-        executable_path=os.environ.get('SHELBY_CHROMIUM', '/usr/bin/chromium'),
-        args=['--no-sandbox'],
-    )
+    engine = os.environ.get('SHELBY_ENGINE', 'chromium')
+    options = {'executable_path': os.environ.get('SHELBY_CHROMIUM', '/usr/bin/chromium'), 'args': ['--no-sandbox']} if engine == 'chromium' else {}
+    browser = getattr(p, engine).launch(**options)
     page = browser.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce', has_touch=True)
     page.on('pageerror', lambda error: errors.append(str(error)))
 
@@ -39,7 +38,7 @@ with sync_playwright() as p:
     page.goto(review)
     expect(page.locator('#record')).to_be_visible()
     media = page.locator('#entries button').count()
-    assert media >= 87
+    assert media == 87
     page.locator('#query').fill('camilla')
     page.locator('#entries button').first.click()
     expect(page.locator('#record-title')).to_be_focused()
@@ -66,6 +65,8 @@ with sync_playwright() as p:
     expect(page.locator('#decision')).to_have_value('fix')
     expect(page.locator('#note')).to_have_value('Revisar rango y agarre.')
     page.get_by_role('button', name='Por aclarar').click()
+    page.locator('#query').fill('')
+    expect(page.locator('#entries button')).to_have_count(32)
     page.locator('#query').fill('abdominales')
     expect(page.locator('#record-title')).to_have_text('Abdominales')
     expect(page.locator('#context')).to_contain_text('¿Qué tipo de banco')
@@ -80,6 +81,18 @@ with sync_playwright() as p:
     rows = list(csv.DictReader(io.StringIO(content)))
     assert sorted(row['Estado'] for row in rows) == ['Correcto', 'Requiere corrección']
     assert any(row['Observaciones'] == 'Usar banco declinado.' for row in rows)
+
+    page.locator('#query').fill('estocadas c/mancuernas y step')
+    options = page.locator('.option > summary')
+    expect(options).to_have_count(2)
+    for option in options.all():
+        option.click()
+    expect(page.locator('.viewer')).to_have_count(2)
+    for option in page.locator('.viewer').all():
+        option.locator('summary').click()
+        expect(option.locator('.photo-grid img')).to_have_count(4)
+        for image in option.locator('.photo-grid img').all():
+            image.evaluate('(img) => img.decode()')
 
     for width in (375, 390, 768, 1024, 1440):
         page.set_viewport_size({'width': width, 'height': 900})

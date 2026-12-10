@@ -156,11 +156,13 @@ function trackTraining(view, day, completed) {
   }
   function readPosition() {
     queued = 0;
-    const list = $('.exercise-list', view).getBoundingClientRect();
-    const line = Math.min(innerHeight * .32, 240);
-    const index = mobile.matches && list.top < line && list.bottom > line
-      ? articles.findIndex((article) => article.getBoundingClientRect().bottom > line)
-      : -1;
+    let index = -1;
+    if (mobile.matches) {
+      const list = $('.exercise-list', view).getBoundingClientRect();
+      const line = Math.min(innerHeight * .32, 240);
+      if (list.top < line && list.bottom > line)
+        index = articles.findIndex((article) => article.getBoundingClientRect().bottom > line);
+    }
     if (index === current) return;
     current = index;
     rail.hidden = index === -1;
@@ -259,6 +261,14 @@ function makePlayer(figure, movements) {
     img.alt = `${movement.title}: ${name.toLowerCase()}`;
     if (loadImage) img.src = movement.frames[frame];
     if (movement.sprite) img.style.transform = `translateX(-${frame * 100 / movement.frames.length}%)`;
+    if (gallery.open) syncGallery();
+  }
+
+  function syncGallery() {
+    const active = $('button[aria-current]', gallery);
+    if (active) active.removeAttribute('aria-current');
+    const thumbnail = gallery.querySelectorAll('button')[frame];
+    if (thumbnail) thumbnail.setAttribute('aria-current', 'true');
   }
 
   function configureStage() {
@@ -428,18 +438,29 @@ function makePlayer(figure, movements) {
     paused = true;
     refresh();
     const list = $('ol', gallery);
-    if (list.childElementCount) return;
+    if (list.childElementCount) {
+      syncGallery();
+      return;
+    }
     current().frames.forEach((src, index) => {
       const name = positionName(index);
       const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      if (index === frame) button.setAttribute('aria-current', 'true');
       const thumbnail = new Image(current().width, current().height);
       thumbnail.loading = 'lazy';
       thumbnail.decoding = 'async';
       thumbnail.src = src;
-      thumbnail.alt = `${current().title}: ${name.toLowerCase()}`;
+      thumbnail.alt = '';
       const label = document.createElement('span');
       label.textContent = `${index + 1}. ${name}`;
-      item.append(thumbnail, label);
+      button.append(thumbnail, label);
+      button.addEventListener('click', () => {
+        showFrame(index);
+        manualPhase.textContent = phase.textContent;
+      });
+      item.append(button);
       list.append(item);
     });
   });

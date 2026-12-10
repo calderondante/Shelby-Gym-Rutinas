@@ -45,3 +45,22 @@ Las secuencias se aceptan tras revisar articulaciones, apoyos, agarre, equipo, r
 - Multicadera, abducción. En la primera toma el rodillo quedaba sobre la pierna de apoyo. Se repitió con el rodillo por fuera del muslo que se mueve.
 - Multicadera, aducción. En la primera toma el rodillo presionaba por fuera de la pierna. El segundo intento corrigió el contacto, pero aparecía una marca de color en el muslo que debía permanecer estable. La revisión aceptó la corrección de color, que mantuvo la geometría.
 - Se revisaron también las 38 secuencias del punto de partida. Se reemplazaron solo el tirón con triángulo y el tríceps de pie por pasos intermedios mejor diferenciados. Las demás conservan las imágenes originales.
+
+## Fase III
+
+| Composición revisada | Resultado |
+| --- | --- |
+| Remo sentado con triángulo (0025) | Reemplazo integrado. Las tres posiciones distinguen el recorrido de la empuñadura hasta el abdomen. |
+| Pantorrillas de pie en máquina (0282) | Reemplazo integrado. El encuadre incluye la cabeza y conserva las almohadillas, la máquina y los apoyos. |
+| Vuelos frontales con barra (0007) | Reemplazo integrado. Nueva vista de tres cuartos con iluminación de gimnasio y llegada legible a la altura de hombros. |
+| Peso muerto rumano con barra y con mancuernas | Dos opciones separadas para la revisión de las dos entradas llamadas «femorales». |
+| Remo en T inclinado, press de hombros guiado y prensa inclinada con pies altos | Tres opciones de revisión. Falta confirmar la terminología o la configuración del equipo. |
+| Elevación lateral unilateral con mancuerna y con polea | Dos opciones del mismo caso con implementos diferentes. |
+| Curl sentado frente a polea baja | Opción visual para confirmar posición de la polea y accesorio. |
+| Flexiones con manos delante en un banco | Una opción compartida por dos fichas. Se puede contrastar con los fondos del catálogo. |
+| Estocada con pie adelantado elevado y subida al step | Dos opciones de cuatro posiciones del mismo caso. |
+| Dominada cerrada supinada | Rechazada. La altura aparente de la barra cambia y se repiten posiciones. Falta confirmar también la orientación de las palmas. |
+| Pantorrillas en prensa (0273) | Reemplazo rechazado. El apoyo del antepié se confunde con apoyo de toda la suela. Se mantuvieron las tomas existentes con más tiempo para comparar los extremos. |
+| Hack rotativa | Rechazada. Los apoyos y las barras de la máquina cambian de geometría entre poses. Se agregó una hack sobre riel como referencia comparativa de equipo. |
+
+Se generaron 17 composiciones. Se integraron 3 reemplazos con 9 WebP nuevos y se reservaron 11 opciones con 35 WebP para revisión del entrenador. Se rechazaron 3 composiciones. Los hallazgos por secuencia se conservan en el [inventario visual](../public/revision/auditoria.json).

@@ -4,14 +4,9 @@ Web pública estática, independiente de la administración. Incluye las **14 ru
 40 días/sesiones y 301 entradas de ejercicios** de `RUTINAS.pdf`, con la clasificación,
 orden y dosis originales. Sin registro, backend, base de datos ni dependencias de producción.
 
-La navegación, las demostraciones disponibles y el avance local funcionan. **La cobertura
-visual todavía no es total**: ver `docs/MEDIOS_PENDIENTES.json` y las preguntas de
-`docs/REVISION_ENTRENADOR.md`. No se inventan descansos ni variantes sin definir.
-El código de esta vista previa está en la rama `main` del repositorio independiente.
-**[Abrir la web navegable](https://calderondante.github.io/Shelby-Gym-Rutinas/) · [Probar la rutina de adaptación](https://calderondante.github.io/Shelby-Gym-Rutinas/?rutina=rutina-de-adaptacion-para-hombres-y-mujeres&dia=sesion)**
+La rama de trabajo es `catalogo-visual`. El catálogo actual muestra 258 de 301 entradas con demostración completa, 3 parciales y 40 pendientes. La [guía de revisión](docs/REVISION_ENTRENADOR.md) reúne las dudas que debe resolver el entrenador.
 
-GitHub Pages confirmó la publicación de la vista previa. [Despliegue correcto](https://github.com/calderondante/Shelby-Gym-Rutinas/actions/runs/40587339073).
-Netlify continúa disponible como opción separada; no se modificó la administración.
+[Abrir la vista previa de rutinas](https://calderondante.github.io/Shelby-Gym-Rutinas/preview/catalogo-visual/) · [Abrir la revisión del entrenador](https://calderondante.github.io/Shelby-Gym-Rutinas/preview/entrenador/) · [Abrir la versión estable](https://calderondante.github.io/Shelby-Gym-Rutinas/)
 
 ## Vista previa
 
@@ -41,6 +36,7 @@ QA funcional, con Playwright para Python y Chromium ya instalados en este entorn
 
 ```sh
 python scripts/qa-browser.py
+python scripts/qa-review.py
 ```
 
 Los resultados y capturas se generan en `/tmp/shelby-qa`; se puede cambiar con
@@ -135,24 +131,15 @@ secretos, datos de socios ni archivos Git. No hay un enlace público creado auto
 Netlify requiere iniciar sesión en la cuenta que será dueña de ese sitio.
 
 
-## Vista previa en GitHub Pages
+## Vista previa y publicación definitiva
 
-El usuario autorizó publicar esta vista previa en el repositorio independiente.
-La rutina de adaptación contiene sus siete ejercicios con demostraciones y es el
-acceso principal. La prescripción se conserva tal como está en el PDF; los descansos
-no indicados se consultan al entrenador.
+Las vistas de rutinas y revisión se publican en dos subdirectorios independientes de Pages. Para actualizar la vista previa con un commit ya confirmado en `catalogo-visual`, ejecutá `python scripts/publish-preview.py`. El script compara la versión estable con `5be6495`, comprueba la referencia remota y actualiza ambas carpetas mediante un push normal a `gh-pages`. El flujo **Verificar el catálogo de prueba en Pages** prueba las rutas públicas, comprueba sus archivos por HTTP y confirma la integridad de la raíz estable. La revisión del entrenador también está disponible en `public/revision/` al servir el sitio por HTTP.
 
-`scripts/publish-pages.py` crea o actualiza `gh-pages` con los archivos de `public/`
-y `.nojekyll`, sin worktrees ni copia de la administración. No hace push con fuerza.
-La rama preparada no demuestra por sí sola que GitHub Pages esté activado.
+Para preparar la publicación definitiva después de la aprobación del entrenador:
 
-Si todavía no está habilitado: Settings → Pages → Source: **Deploy from a branch** →
-Branch: **gh-pages**, carpeta **/ (root)** → Save. Esto se configura exclusivamente
-en `calderondante/Shelby-Gym-Rutinas`, sin modificar `Shelby-Gym`.
+1. Importá al registro editorial las respuestas exportadas del entrenador. Confirmá las variantes y dejá las dudas que sigan abiertas con su aviso.
+2. Regenerá el catálogo, ejecutá las pruebas y verificá en Pages las imágenes, la navegación y los CSV del commit final de `catalogo-visual`.
+3. Con autorización de publicación, creá un commit derivado del `gh-pages` remoto vigente. Sustituí los archivos del alumno en la raíz por los de `public/` del commit aprobado. Conservá `.nojekyll` y los directorios `preview/catalogo-visual/` y `preview/entrenador/`. Dejá la herramienta del entrenador en su propio prefijo.
+4. Compará el árbol del commit preparado con el catálogo aprobado y revisá los dos prefijos. Hacé push normal, comprobá el despliegue en Actions y verificá la raíz por HTTP. Si la validación falla, revertí el commit de publicación.
 
-Publicación confirmada por GitHub Pages: https://calderondante.github.io/Shelby-Gym-Rutinas/
-El despliegue `40587339073` terminó con estado Success y anunció esa URL.
-La rama publicada corresponde al commit `5be649503bb3bd43347d620d17d7838da01d6f31`.
-La comprobación HTTP directa desde este entorno continúa limitada por su política de red;
-la navegación se validó localmente bajo el mismo prefijo y la disponibilidad se documenta
-con el resultado del servicio de publicación.
+La publicación definitiva requiere una referencia estable nueva en las comprobaciones que hoy fijan `5be6495`. El script histórico `scripts/publish-pages.py` prepara la raíz completa y requiere conservar explícitamente los prefijos para este flujo.

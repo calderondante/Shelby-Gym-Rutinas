@@ -97,7 +97,10 @@ def has_photo(key, movement_id):
     return bool(photo and ('keys' not in photo or key in photo['keys']))
 
 with_demo = sum(bool(ids) for _, ids in mapped)
-with_photos = sum(bool(ids) and all(has_photo(key, id_) for id_ in ids) for key, ids in mapped)
+with_photos = sum(
+    key not in library.get('partial', {}) and bool(ids) and all(has_photo(key, id_) for id_ in ids)
+    for key, ids in mapped
+)
 (OUT / 'LEEME.txt').write_text(
     'SHELBY GYM · DEMOSTRACIÓN\n\n'
     'PARA VER EN EL NAVEGADOR\n'

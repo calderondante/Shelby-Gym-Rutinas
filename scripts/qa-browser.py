@@ -11,7 +11,8 @@ OUT = Path(os.environ.get('SHELBY_QA_OUTPUT', '/tmp/shelby-qa'))
 OUT.mkdir(parents=True, exist_ok=True)
 catalog = json.loads((ROOT / 'public/data/routines.json').read_text())
 library = json.loads((ROOT / 'public/data/movements.json').read_text())
-report = {'engine': 'Chromium headless', 'physicalDevices': False, 'viewports': [], 'sessions': 0, 'checks': []}
+engine = os.environ.get('SHELBY_ENGINE', 'chromium')
+report = {'engine': engine, 'physicalDevices': False, 'viewports': [], 'sessions': 0, 'checks': []}
 
 def route(routine, day):
     return BASE + '/?rutina=' + routine['id'] + '&dia=' + day['id']
@@ -23,7 +24,8 @@ def no_overflow(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Overflow horizontal'
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path='/usr/bin/chromium', headless=True, args=['--no-sandbox'])
+    options = {'executable_path': os.environ.get('SHELBY_CHROMIUM', '/usr/bin/chromium'), 'args': ['--no-sandbox']} if engine == 'chromium' else {}
+    browser = getattr(p, engine).launch(**options)
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -173,11 +175,16 @@ with sync_playwright() as p:
             expect(player.locator('.frame-gallery li')).to_have_count(len(photo['frames']))
             for frame_image in player.locator('.frame-gallery img').all():
                 frame_image.evaluate('(el)=>el.decode()')
+            thumbnail = player.locator('.frame-gallery button').last
+            thumbnail.click()
+            expect(image).to_have_attribute('src', photo['frames'][-1])
+            expect(thumbnail).to_have_attribute('aria-current', 'true')
             player.locator('.play-toggle').click()
-            expect(image).to_have_attribute('src', photo['frames'][1])
+            automatic = photo['frames'][0] if photo.get('cycle') else photo['frames'][-2]
+            expect(image).to_have_attribute('src', automatic)
             player.locator('.play-toggle').click()
             photo_page.wait_for_timeout(1700)
-            assert image.get_attribute('src') == photo['frames'][1]
+            assert image.get_attribute('src') == automatic
             no_overflow(photo_page)
             photo_page.screenshot(path=str(OUT / 'secuencia-fotorrealista-390.png'))
             break
@@ -204,7 +211,14 @@ with sync_playwright() as p:
         page.emulate_media(reduced_motion='reduce')
         page.screenshot(path=str(OUT / f'day-{width}.png'), full_page=True)
         no_overflow(page)
-        report['viewports'].append({'width': width, 'overflow': False, 'keyboardSkip': True})
+        checked = 0
+        for routine in catalog['routines']:
+            for day in routine['days']:
+                assert page.goto(route(routine, day), wait_until='domcontentloaded').ok
+                expect(page.locator('.exercise h3')).to_have_text([e['name'] for e in day['exercises']])
+                no_overflow(page)
+                checked += len(day['exercises'])
+        report['viewports'].append({'width': width, 'overflow': False, 'keyboardSkip': True, 'entries': checked})
     assert not errors, errors
     report['javascriptErrors'] = errors
     report['webkitAvailable'] = Path(p.webkit.executable_path).exists()

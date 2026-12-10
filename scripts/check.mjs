@@ -52,6 +52,10 @@ for (const [id, photo] of Object.entries(photos)) {
   assert(photo.frames.length >= 3 && photo.frames.length <= 5);
   assert.equal(photo.phases.length, photo.frames.length);
   assert(photo.phases.every((phase) => typeof phase === 'string' && phase.trim()));
+  if (photo.holdMs) {
+    assert.equal(photo.holdMs.length, photo.frames.length, id);
+    assert(photo.holdMs.every((duration) => Number.isInteger(duration) && duration >= 750 && duration <= 3000), id);
+  }
   assert(Number.isInteger(photo.width) && photo.width > 0 && Number.isInteger(photo.height) && photo.height > 0);
   assert(photo.author && photo.license && photo.source && photo.provenance);
   assert(Object.keys(media.mapping).some((key) => media.mapping[key].includes(id) && (!photo.keys || photo.keys.includes(key))));
@@ -71,15 +75,25 @@ const coveredBy = (entry) => (media.mapping[entry.key] ?? []).filter((id) =>
 const full = entries.filter((entry) => !media.partial?.[entry.key] && coveredBy(entry).length && coveredBy(entry).length === media.mapping[entry.key].length);
 const partial = entries.filter((entry) => coveredBy(entry).length && !full.includes(entry));
 const reviewCases = JSON.parse(read('public/revision/casos.json'));
+const audit = JSON.parse(read('public/revision/auditoria.json'));
+assert.deepEqual(Object.keys(audit).sort(), Object.keys(photos).sort());
+assert(Object.values(audit).every((entry) => entry.status && entry.note));
+const candidateFiles = new Set();
 assert.deepEqual(Object.keys(reviewCases).sort(), Object.keys(JSON.parse(read('docs/MEDIOS_PENDIENTES.json'))).sort());
 for (const [key, review] of Object.entries(reviewCases)) {
   assert(['B', 'C'].includes(review.certainty) && review.interpretations && review.question, key);
   for (const id of review.references ?? []) assert(photos[id], id);
   for (const option of review.candidates ?? []) {
     assert(option.title && option.frames.length >= 3 && option.frames.length <= 5 && option.frames.length === option.phases.length, key);
+    assert(option.width > 0 && option.height > 0, key);
     for (const frame of option.frames) {
       assert(frame.startsWith('media/') && frame.endsWith('.webp'), frame);
-      assert(existsSync(resolve(root, 'public/revision', frame)), frame);
+      if (candidateFiles.has(frame)) continue;
+      candidateFiles.add(frame);
+      const bytes = readFileSync(resolve(root, 'public/revision', frame));
+      assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', frame);
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', frame);
+      assert(bytes.length <= 100_000, frame);
     }
   }
 }
@@ -90,3 +104,4 @@ const mappedKeys = [...uniqueKeys].filter((key) => media.mapping[key]);
 const canonicalIds = new Set(mappedKeys.flatMap((key) => media.mapping[key]));
 console.log(`Inventario: ${uniqueKeys.size} nombres normalizados; ${canonicalIds.size} movimientos canónicos; ${uniqueKeys.size - mappedKeys.length} nombres sin correspondencia.`);
 console.log(`Catálogo fotorrealista: ${Object.keys(photos).length} secuencias, ${generatedFiles.size} imágenes, ${full.length} entradas completas y ${partial.length} con cobertura parcial.`);
+console.log(`Revisión técnica: ${Object.keys(audit).length} fichas auditadas, ${Object.keys(reviewCases).length} nombres por aclarar y ${candidateFiles.size} imágenes candidatas.`);
