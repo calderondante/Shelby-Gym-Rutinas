@@ -2,6 +2,7 @@
 import base64
 import json
 import mimetypes
+import os
 import re
 import shutil
 import zipfile
@@ -9,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'public'
-OUT = Path('/workspace/entrega-shelby')
-OUT.mkdir(exist_ok=True)
+OUT = Path(os.environ.get('SHELBY_DEMO_OUTPUT', '/workspace/entrega-shelby'))
+OUT.mkdir(parents=True, exist_ok=True)
 catalog = json.loads((PUBLIC / 'data/routines.json').read_text())
 library = json.loads((PUBLIC / 'data/movements.json').read_text())
 paths = {'images/shelby-reference.jpg', 'source/RUTINAS.pdf', 'licenses/everkinetic-CC-BY-SA-4.0.txt', 'data/movements.json'}

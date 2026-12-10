@@ -2,7 +2,7 @@
 
 Rama de trabajo [catalogo-visual](https://github.com/calderondante/Shelby-Gym-Rutinas/tree/catalogo-visual). El último commit de respaldo se consulta en el [historial remoto de la rama](https://github.com/calderondante/Shelby-Gym-Rutinas/commits/catalogo-visual/). Base verificada en GitHub: `main` en `8752e97` y la publicación existente en `gh-pages` en `5be6495`.
 
-## Inventario
+## Punto de partida en 2de3609
 
 - La planilla conserva **14 rutinas, 40 sesiones y 301 entradas**. Hay **187 nombres normalizados**. De esos, 152 tienen una correspondencia en el catálogo de **78 movimientos canónicos**. Los 35 nombres sin correspondencia aparecen en 45 entradas y mantienen el seguimiento en [Revisión con el entrenador](docs/REVISION_ENTRENADOR.md).
 - Un movimiento puede aparecer con varios nombres. Una combinación puede requerir más de un movimiento. La cobertura completa exige una secuencia fotorrealista para cada componente de la entrada.
@@ -137,6 +137,14 @@ Once secuencias integradas. La sentadilla guiada, la prensa a 45° y el curl con
 
 **Acumulado del lote 9:** 79 secuencias, 238 WebP, 247 de 301 entradas completas (82,1 %) y 1 parcial. Chromium decodificó los 238 archivos y axe-core pasó en las cuatro rutas comprobadas.
 
+## Lote 10
+
+Ocho secuencias nuevas para pantorrillas en prensa, dominada abierta, hiperextensiones, abdominal en banco declinado, estocada de cuatro fases, remo unilateral guiado, abducción y aducción en máquina multicadera. Se extendió la secuencia de dorsalera al sinónimo «Tirones al pecho», con la trayectoria frontal que explicita la entrada. Se renovaron también el tirón con triángulo y la extensión de tríceps de pie para distinguir mejor la fase intermedia.
+
+**Fase final:** 66 composiciones generadas. La revisión aceptó 49 secuencias nuevas y dos reemplazos. Los 149 fotogramas nuevos y los seis de reemplazo se guardaron en WebP. Quedan **87 movimientos canónicos con demostración fotorrealista** y **263 WebP** en el catálogo. Las **258 de 301 entradas completas** representan el **85,7 %**. Hay cero entradas parciales y 43 sin demostración que corresponden a 32 nombres por aclarar. Las 87 secuencias requieren validación técnica del entrenador.
+
+**Próxima tarea.** Pedir las precisiones del [documento de revisión](docs/REVISION_ENTRENADOR.md), empezando por «Femorales con mancuernas», «Femorales con barra» y «Curl parado», que suman 11 apariciones.
+
 ## Agregar una secuencia
 
 Generar una hoja de 3 a 5 paneles con el mismo encuadre, atleta y equipo. Comprobar manualmente cada posición y cortar los paneles sin modificar los apoyos o el cuerpo. Guardar WebP de las mismas dimensiones en `public/media/fotorrealista/<id>/`. Registrar archivos, etiquetas, dimensiones, procedencia y alcance en `data/photographic-sequences.json`. Ejecutar `node scripts/build.mjs`, `node scripts/check.mjs` y el QA documentado en [README](README.md). Hacer commit y push del lote a `catalogo-visual`.
@@ -157,55 +165,38 @@ La medición de referencia compara `8752e97` con el lote 5 en la ruta de adaptac
 
 La secuencia empieza a solicitar archivos al entrar en pantalla. La aplicación precarga solo la primera imagen del siguiente movimiento y omite esa precarga con ahorro de datos o conexiones 2G. Se comprobó que la ruta de adaptación solicita cero WebP fotorrealistas antes de desplazarse y que, con movimiento reducido, solicita uno con ahorro de datos y dos sin ahorro al mostrar el primer ejercicio.
 
-## Movimientos pendientes de secuencia o de ampliar su alcance
+## Rendimiento de la fase final
 
-La tabla cuenta apariciones por movimiento, incluidos los componentes de combinaciones. Si una secuencia existe para ciertas variantes, la fila solo cuenta las variantes sin cubrir. Los nombres sin correspondencia se detallan en [Revisión con el entrenador](docs/REVISION_ENTRENADOR.md).
+Medianas de tres ejecuciones en Chromium a 390 × 844 px, caché fría, movimiento reducido, 150 ms de latencia y descarga simulada de 1,6 Mb/s. En cada prueba se simuló una aproximación a 320 px del ejercicio durante 365 ms y luego se midió la espera al entrar en pantalla.
 
-| Movimiento | ID de catálogo | Apariciones pendientes |
-| --- | --- | ---: |
-| Abdominal corto en colchoneta | `shelby-crunch` | 15 |
-| Elevación de piernas en colchoneta | `shelby-elevacion-piernas` | 13 |
-| Patada de glúteos en máquina | `shelby-gluteos-maquina` | 6 |
-| Tirón a la nuca | `shelby-lat-nuca` | 4 |
-| Press de hombros con mancuernas | `0012` | 3 |
-| Pullover con mancuerna | `0079` | 3 |
-| Patada de tríceps con mancuerna | `0204` | 3 |
-| Pantorrillas en prensa | `0273` | 3 |
-| Abdominal en banco declinado | `0292` | 3 |
-| Remo con mancuerna a un brazo | `original-remo` | 3 |
-| Prensa vertical a 90° | `shelby-prensa-vertical` | 3 |
-| Giro en disco / twister | `shelby-twister` | 3 |
-| Press de hombros en máquina | `0003` | 2 |
-| Encogimiento de hombros | `0005` | 2 |
-| Encogimiento con barra | `0030` | 2 |
-| Press de pecho con barra en banco plano | `0042` | 2 |
-| Apertura declinada con mancuernas | `0053` | 2 |
-| Apertura plana con mancuernas | `0056` | 2 |
-| Dorsalera con agarre invertido | `0093` | 2 |
-| Sentadilla hack en máquina | `0123` | 2 |
-| Abductores sentado en máquina | `0156` | 2 |
-| Aductores sentado en máquina | `0157` | 2 |
-| Fondos en banco para tríceps | `0162` | 2 |
-| Curl concentrado | `0220` | 2 |
-| Scott con mancuerna a un brazo | `0237` | 2 |
-| Press de hombros con barra | `0004` | 1 |
-| Vuelo posterior a un brazo en polea | `0017` | 1 |
-| Remo en polea baja | `0025` | 1 |
-| Fondos en paralelas para pecho | `0054` | 1 |
-| Dominada con agarre abierto | `0087` | 1 |
-| Hiperextensiones | `0103` | 1 |
-| Espinales en colchoneta | `0105` | 1 |
-| Peso muerto con mancuernas | `0107` | 1 |
-| Prensa con pies juntos | `0143` | 1 |
-| Extensión cruzada de tríceps acostado | `0182` | 1 |
-| Francés con barra en banco | `0183` | 1 |
-| Curl Scott en máquina | `0236` | 1 |
-| Abducción de cadera con tobillera | `shelby-abduccion-polea` | 1 |
-| Elevación de pelvis en máquina | `shelby-elevacion-pelvis-maquina` | 1 |
-| Estocada hacia adelante | `shelby-estocada` | 1 |
-| Flexión femoral en polea baja | `shelby-femoral-polea` | 1 |
-| Francés de pie en polea | `shelby-frances-polea` | 1 |
-| Dorsalera alta al pecho | `shelby-lat-pecho` | 1 |
-| Martillo sentado a dos manos | `shelby-martillo-sentado` | 1 |
-| Prensa horizontal | `shelby-prensa-horizontal` | 1 |
-| Remo en polea baja con agarre abierto | `shelby-remo-polea-abierto` | 1 |
+| Métrica | Adaptación, 2de3609 | Adaptación, fase final | Sesión de 13 ejercicios, 2de3609 | Sesión de 13 ejercicios, fase final |
+| --- | ---: | ---: | ---: | ---: |
+| Medios al abrir | 39 kB | 39 kB | 39 kB | 39 kB |
+| WebP fotorrealistas al abrir | 0 | 0 | 0 | 0 |
+| Espera de la primera imagen al llegar | 456 ms | 18 ms | 492 ms | 35 ms |
+| Medios después de llegar | 91 kB | 63 kB | 96 kB | 72 kB |
+| Mayor intervalo entre fotogramas al desplazar, mediana | 17 ms | 17 ms | 17 ms | 17 ms |
+
+La fase final limita la precarga al primer fotograma de una demostración que está a punto de entrar en pantalla. Con ahorro de datos o red 2G espera a que el ejercicio sea visible. Los fotogramas se muestran sin fundidos. Se mantienen más tiempo al inicio y final y el giro en disco y la estocada siguen ciclos de cuatro posiciones.
+
+La validación usa Chromium y axe-core. Firefox y WebKit no estaban instalados y sus servidores de descarga devolvieron un bloqueo de red. Queda pendiente probar dispositivos físicos.
+
+## Cobertura por rutina
+
+| Rutina | Cobertura completa | Sin demostración | Porcentaje |
+| --- | ---: | ---: | ---: |
+| Adaptación | 7/7 | 0 | 100 % |
+| Rutina masculina 1 | 15/17 | 2 | 88,2 % |
+| Rutina femenina 1 | 18/21 | 3 | 85,7 % |
+| Rutina masculina 2 | 24/26 | 2 | 92,3 % |
+| Rutina femenina 2 | 18/23 | 5 | 78,3 % |
+| Rutina masculina 3 | 24/25 | 1 | 96 % |
+| Rutina femenina 3 | 22/26 | 4 | 84,6 % |
+| Rutina masculina 4 | 19/24 | 5 | 79,2 % |
+| Rutina femenina 4 | 15/20 | 5 | 75 % |
+| Rutina masculina 5 | 15/18 | 3 | 83,3 % |
+| Rutina femenina 5 | 18/22 | 4 | 81,8 % |
+| Rutina masculina 6 | 25/29 | 4 | 86,2 % |
+| Rutina femenina 6 | 15/16 | 1 | 93,8 % |
+| Rutina masculina 7 | 23/27 | 4 | 85,2 % |
+| **Total** | **258/301** | **43** | **85,7 %** |

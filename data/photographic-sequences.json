@@ -263,7 +263,8 @@
     "source": "creditos.html#secuencias-fotorrealistas",
     "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente.",
     "keys": [
-      "dorsalera-alta-al-pecho"
+      "dorsalera-alta-al-pecho",
+      "tirones-al-pecho"
     ]
   },
   "0025": {
@@ -454,7 +455,7 @@
     "author": "Shelby Gym · imágenes generadas con IA",
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
-    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
   },
   "shelby-biceps-romana": {
     "frames": [
@@ -500,7 +501,7 @@
     ],
     "phases": [
       "Brazos elevados",
-      "Empuñadura en descenso",
+      "Empuñadura frente a la cara",
       "Empuñadura cerca del pecho"
     ],
     "width": 640,
@@ -508,7 +509,7 @@
     "author": "Shelby Gym · imágenes generadas con IA",
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
-    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
   },
   "0047": {
     "frames": [
@@ -1441,6 +1442,153 @@
       "Brazo extendido",
       "Flexión cruzada intermedia",
       "Mancuerna hacia el hombro opuesto"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "0273": {
+    "frames": [
+      "media/fotorrealista/0273/1.webp",
+      "media/fotorrealista/0273/2.webp",
+      "media/fotorrealista/0273/3.webp"
+    ],
+    "phases": [
+      "Talones hacia abajo",
+      "Tobillos en posición intermedia",
+      "Talones elevados"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "0087": {
+    "frames": [
+      "media/fotorrealista/0087/1.webp",
+      "media/fotorrealista/0087/2.webp",
+      "media/fotorrealista/0087/3.webp"
+    ],
+    "phases": [
+      "Brazos extendidos",
+      "Ascenso intermedio",
+      "Mentón por encima de la barra"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "0103": {
+    "frames": [
+      "media/fotorrealista/0103/1.webp",
+      "media/fotorrealista/0103/2.webp",
+      "media/fotorrealista/0103/3.webp"
+    ],
+    "phases": [
+      "Tronco inclinado",
+      "Ascenso intermedio",
+      "Tronco alineado con las piernas"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "0292": {
+    "frames": [
+      "media/fotorrealista/0292/1.webp",
+      "media/fotorrealista/0292/2.webp",
+      "media/fotorrealista/0292/3.webp"
+    ],
+    "phases": [
+      "Espalda apoyada",
+      "Inicio de la flexión",
+      "Omóplatos elevados"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-estocada": {
+    "frames": [
+      "media/fotorrealista/shelby-estocada/1.webp",
+      "media/fotorrealista/shelby-estocada/2.webp",
+      "media/fotorrealista/shelby-estocada/3.webp",
+      "media/fotorrealista/shelby-estocada/4.webp"
+    ],
+    "phases": [
+      "De pie",
+      "Paso al frente",
+      "Descenso de la rodilla trasera",
+      "Vuelta a la posición inicial"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente.",
+    "cycle": true
+  },
+  "shelby-remo-smith": {
+    "frames": [
+      "media/fotorrealista/shelby-remo-smith/1.webp",
+      "media/fotorrealista/shelby-remo-smith/2.webp",
+      "media/fotorrealista/shelby-remo-smith/3.webp"
+    ],
+    "phases": [
+      "Brazo extendido",
+      "Tirón intermedio",
+      "Barra cerca del torso"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-multicadera-abductores": {
+    "frames": [
+      "media/fotorrealista/shelby-multicadera-abductores/1.webp",
+      "media/fotorrealista/shelby-multicadera-abductores/2.webp",
+      "media/fotorrealista/shelby-multicadera-abductores/3.webp"
+    ],
+    "phases": [
+      "Muslo contra el rodillo",
+      "Separación intermedia",
+      "Pierna separada"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-multicadera-aductores": {
+    "frames": [
+      "media/fotorrealista/shelby-multicadera-aductores/1.webp",
+      "media/fotorrealista/shelby-multicadera-aductores/2.webp",
+      "media/fotorrealista/shelby-multicadera-aductores/3.webp"
+    ],
+    "phases": [
+      "Pierna separada y rodillo por dentro",
+      "Aproximación intermedia",
+      "Pierna junto a la de apoyo"
     ],
     "width": 640,
     "height": 640,

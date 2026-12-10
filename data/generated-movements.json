@@ -423,5 +423,56 @@
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
     "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-remo-smith": {
+    "title": "Remo unilateral en máquina Smith",
+    "steps": [
+      "Colocá los pies firmes junto a la barra guiada e incliná el tronco desde la cadera.",
+      "Tomá la barra con una mano, llevá ese codo hacia atrás y bajá la barra con control."
+    ],
+    "cue": "Usá una carga moderada y acordá la posición y el rango con el entrenador.",
+    "frames": [
+      "media/fotorrealista/shelby-remo-smith/1.webp",
+      "media/fotorrealista/shelby-remo-smith/2.webp",
+      "media/fotorrealista/shelby-remo-smith/3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-multicadera-abductores": {
+    "title": "Abducción de cadera en máquina multicadera",
+    "steps": [
+      "Parate de lado al apoyo y ajustá el rodillo contra el exterior del muslo de la pierna que se mueve.",
+      "Separá esa pierna desde la cadera mientras la otra sostiene el cuerpo y volvé con control."
+    ],
+    "cue": "Ajustá el eje de giro y el rango con el entrenador. Conservá la pelvis estable.",
+    "frames": [
+      "media/fotorrealista/shelby-multicadera-abductores/1.webp",
+      "media/fotorrealista/shelby-multicadera-abductores/2.webp",
+      "media/fotorrealista/shelby-multicadera-abductores/3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-multicadera-aductores": {
+    "title": "Aducción de cadera en máquina multicadera",
+    "steps": [
+      "Ajustá el rodillo contra el lado interno del muslo de la pierna que se mueve.",
+      "Desde una apertura cómoda, acercá esa pierna a la de apoyo, empujá el rodillo y volvé con control."
+    ],
+    "cue": "Ajustá el eje de giro con el entrenador y conservá el apoyo de la otra pierna.",
+    "frames": [
+      "media/fotorrealista/shelby-multicadera-aductores/1.webp",
+      "media/fotorrealista/shelby-multicadera-aductores/2.webp",
+      "media/fotorrealista/shelby-multicadera-aductores/3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
   }
 }

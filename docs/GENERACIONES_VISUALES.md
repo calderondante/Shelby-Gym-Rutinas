@@ -39,3 +39,9 @@ Las secuencias se aceptan tras revisar articulaciones, apoyos, agarre, equipo, r
 - Dorsalera a la nuca, primera toma en tres cuartos. Se eligió la nueva toma posterior porque distingue mejor el agarre, el eje corporal y las tres posiciones de la barra.
 - Pantorrillas en prensa, segundo intento. El talón quedó libre, pero la postura mantuvo una flexión de rodilla mucho mayor que la variante que se quería representar.
 - Dominada abierta, segundo intento. La barra seguía ocultando parte del mentón en la fase alta.
+
+## Lote 10
+
+- Multicadera, abducción. En la primera toma el rodillo quedaba sobre la pierna de apoyo. Se repitió con el rodillo por fuera del muslo que se mueve.
+- Multicadera, aducción. En la primera toma el rodillo presionaba por fuera de la pierna. El segundo intento corrigió el contacto, pero aparecía una marca de color en el muslo que debía permanecer estable. La revisión aceptó la corrección de color, que mantuvo la geometría.
+- Se revisaron también las 38 secuencias del punto de partida. Se reemplazaron solo el tirón con triángulo y el tríceps de pie por pasos intermedios mejor diferenciados. Las demás conservan las imágenes originales.
