@@ -38,6 +38,18 @@ def verify_site(url):
                     raise ValueError(f'No se pudo confirmar la URL pública de {asset}.')
                 if response.read() != (PUBLIC / asset).read_bytes():
                     raise ValueError(f'El sitio publicado tiene una edición distinta para {asset}.')
+        except HTTPError as error:
+            details = ', '.join(
+                f'{name}: {error.headers[name]}'
+                for name in ('Server', 'CF-Ray', 'CF-Mitigated', 'X-Mitmproxy-Blocked-Reason')
+                if name in error.headers
+            )
+            body = error.read(8192).decode('utf-8', errors='replace')
+            title = re.search(r'<title[^>]*>([^<]{1,160})</title>', body, re.IGNORECASE)
+            suffix = f' ({details})' if details else ''
+            if title:
+                suffix += f' [{title[1].strip()}]'
+            raise ValueError(f'Error al abrir {asset}: HTTP {error.code}{suffix}') from error
         except (URLError, TimeoutError) as error:
             raise ValueError(f'Error al abrir {asset}: {error}') from error
     for asset in assets:
