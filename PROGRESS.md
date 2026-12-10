@@ -200,3 +200,9 @@ La validación usa Chromium y axe-core. Firefox y WebKit no estaban instalados y
 | Rutina femenina 6 | 15/16 | 1 | 93,8 % |
 | Rutina masculina 7 | 23/27 | 4 | 85,2 % |
 | **Total** | **258/301** | **43** | **85,7 %** |
+
+## Vista previa en línea
+
+La [vista previa de producción visual](https://calderondante.github.io/Shelby-Gym-Rutinas/preview/catalogo-visual/) se publicó en un subdirectorio de Pages desde `328b32d`. El commit de Pages `f29f4b4` añade exclusivamente archivos del catálogo dentro de ese prefijo. Se comprobó la coincidencia de los 175 archivos de la raíz estable con la publicación anterior. El progreso local de la vista previa usa una clave propia.
+
+La comprobación pública de Pages compara por HTTP el catálogo y cinco recursos de referencia con los archivos de la rama de trabajo. Para validar la vista previa como sitio, la suite completa también se ejecutó en el mismo prefijo de ruta.

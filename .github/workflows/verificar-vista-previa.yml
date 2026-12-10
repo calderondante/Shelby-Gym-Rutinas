@@ -1,0 +1,36 @@
+name: Verificar el catálogo de prueba en Pages
+
+on:
+  push:
+    branches: [catalogo-visual]
+    paths: [.github/workflows/verificar-vista-previa.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Comprobar la versión publicada y sus recursos
+        working-directory: public
+        env:
+          PREVIEW: https://calderondante.github.io/Shelby-Gym-Rutinas/preview/catalogo-visual
+        run: |
+          salida=$(mktemp -d)
+          for intento in {1..24}; do
+            if curl --max-time 10 -fsS "$PREVIEW/data/movements.json" -o "$salida/movements.json" &&
+              cmp --silent data/movements.json "$salida/movements.json"; then
+              break
+            fi
+            sleep 14
+          done
+          cmp data/movements.json "$salida/movements.json"
+          for archivo in index.html app.js style.css data/routines.json media/fotorrealista/0142/1.webp; do
+            curl --max-time 10 -fsS "$PREVIEW/$archivo" -o "$salida/recurso"
+            cmp "$archivo" "$salida/recurso"
+          done
+          printf 'HTTP y contenido de la vista previa verificados.\n'
