@@ -7,6 +7,7 @@ const progressKey = location.pathname.includes('/preview/catalogo-visual/')
   : 'shelby-rutinas-progress-v1';
 let catalog, library, category = 'todas', search = '', players = [], globalPaused = false;
 let renderedQuery = null;
+let disconnectTraining = () => {};
 let saved = {}, canSave = true, undo = null;
 try { saved = JSON.parse(localStorage.getItem(progressKey) || '{}'); if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {}; }
 catch { canSave = false; }
@@ -31,6 +32,7 @@ function focusHeading(id) {
 }
 function render(focus = false) {
   stopPlayers();
+  disconnectTraining();
   renderedQuery = location.search;
   const params = new URLSearchParams(location.search);
   const routine = catalog.routines.find((item) => item.id === params.get('rutina'));
@@ -51,14 +53,18 @@ function render(focus = false) {
   const completed = new Set(Array.isArray(saved[stateKey]) ? saved[stateKey].filter((id) => validIds.has(id)) : []);
   const dayName = day.id === 'sesion' ? 'Sesión de adaptación' : `Día ${day.number}`;
   const view = $('#workout-view');
+  saved.lastSession = { revision: catalog.source.revision, routine: routine.id, day: day.id };
   view.innerHTML = `
     <section class="workout-heading wrap">
       <a class="back-link" href="?" data-route>← Todas las rutinas</a>
-      <p class="eyebrow">TU PLAN DE ENTRENAMIENTO</p>
       <h1 id="workout-title" tabindex="-1">${escape(routine.category === 'adaptacion' ? 'Rutina de adaptación' : routine.title)}</h1>
-      <p class="intro">Elegí el día indicado por tu entrenador y seguí los ejercicios en orden.</p>
+
       <label class="routine-switch">Cambiar rutina<select id="routine-select">${catalog.routines.map((r) => `<option value="${escape(r.id)}" ${r.id === routine.id ? 'selected' : ''}>${escape(r.title)}</option>`).join('')}</select></label>
-      <nav class="day-tabs" aria-label="Días de la rutina">${routine.days.map((d) => `<a href="${address(routine, d)}" data-route ${d.id === day.id ? 'aria-current="page"' : ''}>${d.id === 'sesion' ? 'Sesión' : `Día ${d.number}`}<span>${d.exercises.length} ejercicios</span></a>`).join('')}</nav>
+      <nav class="day-tabs" aria-label="Días de la rutina">${routine.days.map((d) => {
+        const persisted = saved[`${catalog.source.revision}/${routine.id}/${d.id}`];
+        const count = Array.isArray(persisted) ? d.exercises.filter((exercise) => persisted.includes(exercise.id)).length : 0;
+        return `<a href="${address(routine, d)}" data-route data-day="${d.id}" ${d.id === day.id ? 'aria-current="page"' : ''}>${d.id === 'sesion' ? 'Sesión' : `Día ${d.number}`}<span>${count ? `${count}/${d.exercises.length} hechos` : `${d.exercises.length} ejercicios`}</span></a>`;
+      }).join('')}</nav>
     </section>
     <section class="wrap session" aria-labelledby="day-title">
       <div class="session-heading"><div><p class="eyebrow">${escape(dayName)}</p><h2 id="day-title">${escape(day.title)}</h2></div><a class="source-link" href="source/RUTINAS.pdf#page=${day.page}" target="_blank" rel="noopener">Ver planilla ${externalIcon}<span>Página ${day.page} · PDF</span></a></div>
@@ -66,6 +72,12 @@ function render(focus = false) {
       <div class="session-tools"><div><p id="progress-label" class="progress-label" aria-live="polite"></p><progress id="progress" max="${day.exercises.length}" value="0" aria-label="Ejercicios marcados como hechos"></progress><p class="small muted" id="save-status"></p></div><div class="session-actions"><a class="text-button" id="next-exercise">Ir al próximo pendiente</a><button class="text-button" id="pause-all">${globalPaused ? 'Reanudar demostraciones' : 'Pausar demostraciones'}</button><button class="text-button" id="reset-day">Reiniciar día</button><button class="text-button" id="undo-reset" hidden>Deshacer reinicio</button></div></div>
       <nav class="exercise-index" aria-label="Ir a un ejercicio"><ol>${day.exercises.map((e, i) => `<li><a href="#${e.id}"><span>${String(i + 1).padStart(2, '0')}</span>${escape(e.name)}</a></li>`).join('')}</ol></nav>
       <ol class="exercise-list">${day.exercises.map((e, i) => exerciseHTML(e, i, completed.has(e.id))).join('')}</ol>
+      <nav class="training-rail" aria-label="Entrenamiento activo" hidden>
+        <div><span id="active-position"></span><strong id="active-name"></strong></div>
+        <button type="button" id="active-prev" aria-label="Ejercicio anterior">←</button>
+        <button type="button" id="active-done" aria-pressed="false">Hecho</button>
+        <button type="button" id="active-next" aria-label="Ejercicio siguiente">→</button>
+      </nav>
       <div class="session-end"><p id="finish-status" aria-live="polite"></p><a class="button" href="${routine.days[day.number] ? address(routine, routine.days[day.number]) : '?'}" data-route>${routine.days[day.number] ? 'Ver día siguiente →' : 'Volver a las rutinas →'}</a></div>
     </section>`;
   $('#routine-select').addEventListener('change', (event) => { const r = catalog.routines.find((r) => r.id === event.target.value); go(address(r, r.days[0])); });
@@ -75,6 +87,9 @@ function render(focus = false) {
     nextExercise.hidden = !remaining;
     if (remaining) nextExercise.href = `#${remaining.id}`;
     $('#progress').value = completed.size;
+    $('.day-tabs [aria-current="page"] span').textContent = completed.size
+      ? `${completed.size}/${day.exercises.length} hechos` : `${day.exercises.length} ejercicios`;
+    syncTraining();
     $('#progress-label').textContent = `${completed.size} de ${day.exercises.length} ejercicios marcados`;
     $('#finish-status').textContent = completed.size === day.exercises.length ? 'Día marcado como completo. Buen trabajo.' : 'A tu ritmo. Marcá cada ejercicio cuando lo termines.';
     persist();
@@ -103,10 +118,79 @@ function render(focus = false) {
     const e = day.exercises.find((e) => e.id === figure.dataset.player);
     return makePlayer(figure, library.mapping[e.key].map((id) => movementFor(id, e.key)));
   });
+  const { syncTraining, disconnect, jumpTo } = trackTraining(view, day, completed);
+  disconnectTraining = disconnect;
   updateProgress();
-  if (focus) focusHeading('#workout-title');
+  if (params.has('continuar')) {
+    const next = day.exercises.findIndex((exercise) => !completed.has(exercise.id));
+    jumpTo(next === -1 ? 0 : next);
+  } else if (focus) focusHeading('#workout-title');
+}
+function trackTraining(view, day, completed) {
+  const articles = [...view.querySelectorAll('.exercise')];
+  const rail = $('.training-rail', view);
+  const name = $('#active-name', rail);
+  const position = $('#active-position', rail);
+  const prev = $('#active-prev', rail);
+  const mark = $('#active-done', rail);
+  const next = $('#active-next', rail);
+  const mobile = matchMedia('(max-width: 700px)');
+  let current = -1;
+  let queued = 0;
+
+  function jumpTo(index) {
+    const article = articles[index];
+    if (!article) return;
+    const title = $('h3', article);
+    title.focus({ preventScroll: true });
+    article.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  function syncTraining() {
+    if (!mobile.matches || current === -1) return;
+    const entry = day.exercises[current];
+    name.textContent = entry.name;
+    position.textContent = `Ejercicio ${current + 1} de ${articles.length} · ${completed.size} hechos`;
+    mark.setAttribute('aria-pressed', String(completed.has(entry.id)));
+    prev.disabled = current === 0;
+    next.disabled = current === articles.length - 1;
+  }
+  function readPosition() {
+    queued = 0;
+    const list = $('.exercise-list', view).getBoundingClientRect();
+    const line = Math.min(innerHeight * .32, 240);
+    const index = mobile.matches && list.top < line && list.bottom > line
+      ? articles.findIndex((article) => article.getBoundingClientRect().bottom > line)
+      : -1;
+    if (index === current) return;
+    current = index;
+    rail.hidden = index === -1;
+    syncTraining();
+  }
+  function queuePosition() {
+    if (!queued) queued = requestAnimationFrame(readPosition);
+  }
+  prev.addEventListener('click', () => jumpTo(current - 1));
+  next.addEventListener('click', () => jumpTo(current + 1));
+  mark.addEventListener('click', () => $('.done-control input', articles[current])?.click());
+  window.addEventListener('scroll', queuePosition, { passive: true });
+  window.addEventListener('resize', queuePosition);
+  queuePosition();
+  return { syncTraining, jumpTo, disconnect() {
+    cancelAnimationFrame(queued);
+    window.removeEventListener('scroll', queuePosition);
+    window.removeEventListener('resize', queuePosition);
+  } };
 }
 function renderCatalog() {
+  const resume = $('#resume-session');
+  const last = saved.lastSession;
+  const previous = last?.revision === catalog.source.revision && catalog.routines.find((item) => item.id === last.routine);
+  const day = previous && previous.days.find((item) => item.id === last.day);
+  resume.hidden = !day;
+  if (day) {
+    $('a', resume).href = address(previous, day) + '&continuar=1';
+    $('p', resume).textContent = `${previous.title} · ${day.id === 'sesion' ? 'Sesión' : `Día ${day.number}`}`;
+  }
   const results = catalog.routines.filter((r) => (category === 'todas' || r.category === category) && r.title.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().includes(search.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()));
   $('#catalog-count').textContent = `${results.length} ${results.length === 1 ? 'rutina disponible' : 'rutinas disponibles'}`;
   $('#routine-grid').innerHTML = results.length ? results.map((routine) => `<a class="routine-card" href="${address(routine, routine.days[0])}" data-route><div class="card-top"><span class="category">${routine.category === 'adaptacion' ? 'ADAPTACIÓN' : escape(routine.category.toUpperCase())}</span><span class="arrow" aria-hidden="true">${externalIcon}</span></div><h3>${routine.category === 'adaptacion' ? 'Rutina de adaptación' : `Rutina ${routine.title.match(/\d+/)[0]}`}</h3><p>${routine.category === 'adaptacion' ? '7 ejercicios · guía visual completa' : 'Seguí el plan que te asignó el entrenador'}</p><div class="card-bottom"><span>${routine.category === 'adaptacion' ? '1 sesión' : `${routine.days.length} días`}</span><span>Ver rutina →</span></div></a>`).join('') : '<div class="empty"><h3>No encontramos esa rutina</h3><p>Probá otro nombre o elegí “Todas”.</p></div>';
@@ -132,11 +216,13 @@ function movementFor(id, key) {
 
 function exerciseHTML(e, index, done) {
   const ids = library.mapping[e.key];
+  const partial = library.partial?.[e.key];
   const known = ids && ids.length;
   const movement = known ? movementFor(ids[0], e.key) : null;
   return `<li><article class="exercise ${done ? 'is-done' : ''}" id="${e.id}" aria-labelledby="${e.id}-title">
-    <header class="exercise-heading"><div class="exercise-name"><span class="number">${String(index + 1).padStart(2, '0')}</span><div><p class="eyebrow">${known && ids.length > 1 ? 'COMBINACIÓN · EN EL ORDEN DE LA PLANILLA' : 'EJERCICIO'} ${index + 1}</p><h3 id="${e.id}-title">${escape(e.name)}</h3></div></div><label class="done-control"><input type="checkbox" value="${e.id}" ${done ? 'checked' : ''} aria-label="Marcar ${escape(e.name)} como hecho"><span>Hecho</span></label></header>
+    <header class="exercise-heading"><div class="exercise-name"><span class="number">${String(index + 1).padStart(2, '0')}</span><div><p class="eyebrow">${known && (ids.length > 1 || partial) ? 'COMBINACIÓN · EN EL ORDEN DE LA PLANILLA' : 'EJERCICIO'} ${index + 1}</p><h3 id="${e.id}-title" tabindex="-1">${escape(e.name)}</h3></div></div><label class="done-control"><input type="checkbox" value="${e.id}" ${done ? 'checked' : ''} aria-label="Marcar ${escape(e.name)} como hecho"><span>Hecho</span></label></header>
     <div class="dose-strip">${prescriptionHTML(e.prescription)}<div class="rest"><span>Descanso</span><strong>${e.rest ? 'Sin descanso' : 'Consultar'}</strong><small>${e.rest ? 'Indicado en la planilla' : 'No indicado en la planilla'}</small></div></div>
+    ${partial ? `<p class="partial-note">${escape(partial.pending)}</p>` : ''}
     ${known ? `<div class="exercise-layout"><figure class="demonstration" data-player="${e.id}"><div class="visual-stage"></div><figcaption><span class="phase">Posición inicial</span><div class="player-controls"><button type="button" class="step-back" aria-label="Posición anterior">Anterior</button><button type="button" class="play-toggle">Reproducir</button><button type="button" class="step-forward" aria-label="Posición siguiente">Siguiente</button></div></figcaption><span class="sr-only manual-phase" role="status"></span><details class="frame-gallery" hidden><summary>Ver todas las posiciones</summary><ol></ol></details><p class="media-error" role="status" hidden>No se pudo cargar la demostración. Consultá las indicaciones o volvé a intentar con el botón de reproducción.</p></figure><div class="instructions">${ids.length > 1 ? `<label class="part-label">Movimiento de la combinación<select class="part-select" data-for="${e.id}">${ids.map((id, i) => `<option value="${i}">${i + 1}. ${escape(library.movements[id].title)}</option>`).join('')}</select></label>` : ''}<h4>Cómo hacerlo</h4><p class="movement-title">${escape(movement.title)}</p><ol class="movement-steps">${movement.steps.map((step) => `<li>${escape(step)}</li>`).join('')}</ol><p class="cue"><strong>Prestá atención</strong><span>${escape(movement.cue)}</span></p><p class="attribution small">${escape(movement.author)} · ${escape(movement.license)}<br><a href="creditos.html">Fuente y créditos ${externalIcon}</a></p></div></div>` : `<div class="pending-media"><span class="pending-icon" aria-hidden="true">${externalIcon}</span><div><h4>Demostración pendiente</h4><p>Consultá con tu entrenador qué variante y equipo indica la planilla para este ejercicio.</p></div></div>`}
     <details class="source-details"><summary>Ver indicación original · página ${e.page}</summary><p><strong>${escape(e.name)}</strong><br>Repeticiones: ${escape(e.prescription)}</p><a href="source/RUTINAS.pdf#page=${e.page}" target="_blank" rel="noopener">Abrir esta página del PDF ${externalIcon}</a></details>
   </article></li>`;
@@ -258,7 +344,7 @@ function makePlayer(figure, movements) {
     const movement = current();
     const last = movement.frames.length - 1;
     const endpoint = frame === 0 || frame === last;
-    const delay = movement.photographic ? (endpoint ? 1650 : 1050) : 1150;
+    const delay = movement.holdMs?.[frame] ?? (movement.photographic ? (endpoint ? 1650 : 1050) : 1150);
     timer = setTimeout(() => {
       if (!canAnimate()) return;
       if (movement.cycle) {

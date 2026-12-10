@@ -68,8 +68,21 @@ for (const [id, photo] of Object.entries(photos)) {
 }
 const coveredBy = (entry) => (media.mapping[entry.key] ?? []).filter((id) =>
   photos[id] && (!photos[id].keys || photos[id].keys.includes(entry.key)));
-const full = entries.filter((entry) => coveredBy(entry).length && coveredBy(entry).length === media.mapping[entry.key].length);
-const partial = entries.filter((entry) => coveredBy(entry).length && coveredBy(entry).length < media.mapping[entry.key].length);
+const full = entries.filter((entry) => !media.partial?.[entry.key] && coveredBy(entry).length && coveredBy(entry).length === media.mapping[entry.key].length);
+const partial = entries.filter((entry) => coveredBy(entry).length && !full.includes(entry));
+const reviewCases = JSON.parse(read('public/revision/casos.json'));
+assert.deepEqual(Object.keys(reviewCases).sort(), Object.keys(JSON.parse(read('docs/MEDIOS_PENDIENTES.json'))).sort());
+for (const [key, review] of Object.entries(reviewCases)) {
+  assert(['B', 'C'].includes(review.certainty) && review.interpretations && review.question, key);
+  for (const id of review.references ?? []) assert(photos[id], id);
+  for (const option of review.candidates ?? []) {
+    assert(option.title && option.frames.length >= 3 && option.frames.length <= 5 && option.frames.length === option.phases.length, key);
+    for (const frame of option.frames) {
+      assert(frame.startsWith('media/') && frame.endsWith('.webp'), frame);
+      assert(existsSync(resolve(root, 'public/revision', frame)), frame);
+    }
+  }
+}
 assert(existsSync(resolve(root, 'public/source/RUTINAS.pdf')));
 console.log(`Contenido válido: 14 rutinas, 40 sesiones, ${entries.length} entradas; ${entries.filter((e) => media.mapping[e.key]).length} con demostración.`);
 const uniqueKeys = new Set(entries.map((entry) => entry.key));

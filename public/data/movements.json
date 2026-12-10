@@ -2023,6 +2023,12 @@
     "abductores-y-aductores-c-multicaderas": [
       "shelby-multicadera-abductores",
       "shelby-multicadera-aductores"
+    ],
+    "abdominales": [
+      "shelby-crunch"
+    ],
+    "press-inclinado-peck-deck": [
+      "0047"
     ]
   },
   "upstreamCommit": "446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6",
@@ -2047,7 +2053,8 @@
       "keys": [
         "abdominales-en-colchoneta",
         "abdominales-cortos-en-colchoneta",
-        "elevacion-de-piernas-cortos-en-colchoneta"
+        "elevacion-de-piernas-cortos-en-colchoneta",
+        "abdominales"
       ]
     },
     "shelby-elevacion-piernas": {
@@ -3624,6 +3631,20 @@
       "license": "Recurso propio",
       "source": "creditos.html#secuencias-fotorrealistas",
       "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    }
+  },
+  "partial": {
+    "abdominales": {
+      "components": [
+        "shelby-crunch"
+      ],
+      "pending": "La planilla indica cortitos en colchoneta y abdominales en banco. Esta secuencia muestra solo los cortitos. Confirmá con el entrenador cómo hacer la parte en banco."
+    },
+    "press-inclinado-peck-deck": {
+      "components": [
+        "0047"
+      ],
+      "pending": "Esta secuencia muestra el peck deck. Confirmá con el entrenador qué implemento se usa para el press inclinado y hacelo primero, tal como indica la planilla."
     }
   }
 }

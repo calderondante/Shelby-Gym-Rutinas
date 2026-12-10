@@ -206,3 +206,11 @@ La validación usa Chromium y axe-core. Firefox y WebKit no estaban instalados y
 La [vista previa de producción visual](https://calderondante.github.io/Shelby-Gym-Rutinas/preview/catalogo-visual/) se publicó en un subdirectorio de Pages desde `328b32d`. El commit de Pages `f29f4b4` añade exclusivamente archivos del catálogo dentro de ese prefijo. Se comprobó la coincidencia de los 175 archivos de la raíz estable con la publicación anterior. El progreso local de la vista previa usa una clave propia.
 
 La comprobación pública de Pages compara por HTTP el catálogo y cinco recursos de referencia con los archivos de la rama de trabajo. Para validar la vista previa como sitio, la suite completa también se ejecutó en el mismo prefijo de ruta.
+
+## Fase III · revisión técnica y entrenamiento activo
+
+La herramienta independiente de revisión reúne las 87 secuencias y los 32 nombres que requieren confirmación. Registra respuestas y aclaraciones en el dispositivo y las exporta a CSV. La versión técnica de cada ficha cambia cuando se actualizan sus imágenes o indicaciones.
+
+La lectura de las dosis permitió mostrar los cortitos en colchoneta de «Abdominales» y el peck deck de «Press inclinado + peck deck». Son tres apariciones con cobertura parcial. Los componentes por confirmar conservan la nota pendiente y la dosis íntegra de la planilla. Por ahora siguen completas 258 de 301 entradas.
+
+En el recorrido móvil, la barra inferior permite pasar de ejercicio y marcarlo durante la sesión. El inicio recupera la última sesión y el selector de días muestra el progreso. Chromium comprobó los controles táctiles, la reanudación, el formulario del entrenador, el CSV y los cinco anchos. El texto reextraído del PDF reimporta exactamente las rutinas y prescripciones existentes.

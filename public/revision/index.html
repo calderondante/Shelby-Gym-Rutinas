@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d0d10">
+  <title>Revisión técnica · Shelby Gym</title>
+  <link rel="stylesheet" href="revision.css">
+  <script type="module" src="revision.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="mast">
+    <a id="student-site" class="brand" href="../">SHELBY <span>GYM</span></a>
+    <button id="export" class="primary" type="button" disabled>Exportar respuestas</button>
+  </header>
+  <main class="shell" id="contenido">
+    <header class="intro">
+      <h1>Revisión técnica</h1>
+      <p>Revisá las demostraciones y aclaraciones de la planilla. Las respuestas se guardan en este dispositivo y podés exportarlas para compartirlas.</p>
+    </header>
+    <p id="loading" role="status">Cargando el catálogo…</p>
+    <p id="load-error" role="alert" hidden>No pudimos cargar la revisión. Comprobá tu conexión y recargá la página.</p>
+    <div id="workspace" hidden>
+      <section class="filters" aria-label="Buscar y filtrar ejercicios">
+        <div class="modes" role="group" aria-label="Tipo de revisión">
+          <button type="button" data-mode="sequence" aria-pressed="true">Secuencias</button>
+          <button type="button" data-mode="case" aria-pressed="false">Por aclarar</button>
+        </div>
+        <label>Buscar ejercicio<input id="query" type="search" placeholder="Nombre de la planilla…" autocomplete="off"></label>
+        <label>Estado<select id="filter"><option value="">Todos</option><option value="pending">Pendiente de revisión</option><option value="correct">Correcto</option><option value="fix">Requiere corrección</option><option value="different">Ejercicio distinto</option></select></label>
+      </section>
+      <p id="tally" class="muted" role="status"></p>
+      <div class="workbench">
+        <nav aria-label="Ejercicios de revisión"><ul id="entries" class="entries"></ul></nav>
+        <section id="record" class="record" aria-labelledby="record-title" hidden>
+          <header><p id="record-type" class="record-type"></p><h2 id="record-title" tabindex="-1"></h2><p id="detail-note" class="muted" hidden></p></header>
+          <div id="context"></div>
+          <div id="photos"></div>
+          <details id="appearances"><summary>Ver dónde aparece</summary><ul id="occurrences"></ul></details>
+          <form id="review" class="review">
+            <h3>Respuesta del entrenador</h3>
+            <label>Estado<select id="decision"><option value="pending">Pendiente de revisión</option><option value="correct">Correcto</option><option value="fix">Requiere corrección</option><option value="different">Ejercicio distinto</option></select></label>
+            <label id="note-label" for="note">Observaciones técnicas</label>
+            <textarea id="note" rows="4" maxlength="4000"></textarea>
+            <button class="primary" type="submit">Guardar respuesta</button>
+            <p id="save-result" role="status" class="muted"></p>
+          </form>
+        </section>
+      </div>
+    </div>
+    <noscript>Activá JavaScript para revisar las secuencias y guardar observaciones.</noscript>
+  </main>
+</body>
+</html>
