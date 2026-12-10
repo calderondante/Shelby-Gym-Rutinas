@@ -97,21 +97,7 @@ jobs:
               return 1
             fi
           }
-          if ! informar_fallo "$RUNNER_TEMP/shelby-institucional/bin/python" scripts/material-institucional.py "$SHELBY_QA_URL"; then
-            "$RUNNER_TEMP/shelby-institucional/bin/python" - <<'PY'
-          import os
-          import shutil
-          from playwright.sync_api import sync_playwright
-
-          with sync_playwright() as browser_api:
-              browser = browser_api.chromium.launch(executable_path=shutil.which('google-chrome'), args=['--no-sandbox'])
-              page = browser.new_page()
-              response = page.goto(os.environ['SHELBY_QA_URL'], wait_until='domcontentloaded')
-              title = page.title().replace('\n', ' ').replace('\r', ' ')[:120]
-              print(f'::notice title=Acceso desde Chromium::HTTP {response.status} · Título: {title or "sin título"}')
-          PY
-            exit 1
-          fi
+          informar_fallo "$RUNNER_TEMP/shelby-institucional/bin/python" scripts/material-institucional.py "$SHELBY_QA_URL" --chromium "$(command -v google-chrome)"
           SHELBY_QA_URL=$(cat recursos-institucionales/URL-verificada.txt)
           export SHELBY_QA_URL
           SHELBY_CHROMIUM="$(command -v google-chrome)" informar_fallo "$RUNNER_TEMP/shelby-institucional/bin/python" scripts/qa-review.py

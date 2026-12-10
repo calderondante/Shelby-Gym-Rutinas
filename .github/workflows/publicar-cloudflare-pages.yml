@@ -70,7 +70,7 @@ jobs:
             sleep 12
           done
           SHELBY_CHROMIUM="$(command -v google-chrome)" "$RUNNER_TEMP/shelby-cloudflare/bin/python" scripts/qa-review.py
-          "$RUNNER_TEMP/shelby-cloudflare/bin/python" scripts/material-institucional.py "$SHELBY_QA_URL"
+          "$RUNNER_TEMP/shelby-cloudflare/bin/python" scripts/material-institucional.py "$SHELBY_QA_URL" --chromium "$(command -v google-chrome)"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: steps.proyecto.outputs.url != ''
         with:

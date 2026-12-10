@@ -1,5 +1,6 @@
 """Comprueba una edición publicada y exporta QR y carteles de Shelby Gym."""
 import argparse
+import hashlib
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -21,7 +22,44 @@ REGULAR = 'DejaVuSans.ttf'
 PREFERRED_NAMES = ('shelbygym', 'shelby-gym', 'shelbygym-rutinas', 'shelby-rutinas')
 
 
-def verify_site(url):
+def verify_in_browser(url, assets, executable):
+    from playwright.sync_api import sync_playwright
+
+    routes = {
+        asset[:-len('index.html')] if asset.endswith('index.html') else asset:
+        [200, hashlib.sha256((PUBLIC / asset).read_bytes()).hexdigest()]
+        for asset in assets
+    }
+    routes['?rutina=rutina-femenina-2&dia=dia-1'] = routes['']
+    routes['ruta-que-no-existe-shelby'] = [404, hashlib.sha256((PUBLIC / '404.html').read_bytes()).hexdigest()]
+    with sync_playwright() as browser_api:
+        browser = browser_api.chromium.launch(executable_path=executable, args=['--no-sandbox'])
+        page = browser.new_page()
+        response = page.goto(url, wait_until='domcontentloaded')
+        if not response or response.status != 200 or page.url != url:
+            raise ValueError('Chromium no pudo abrir la raíz pública de Shelby Gym.')
+        failures = page.evaluate("""async ({ url, entries }) => {
+          const failures = [];
+          for (let index = 0; index < entries.length; index += 10) {
+            await Promise.all(entries.slice(index, index + 10).map(async ([path, [status, expected]]) => {
+              const response = await fetch(new URL(path, url));
+              if (response.status !== status || !response.url.startsWith(url)) {
+                failures.push(`${path || '/'} · HTTP ${response.status}`);
+                return;
+              }
+              const bytes = await crypto.subtle.digest('SHA-256', await response.arrayBuffer());
+              const hash = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
+              if (hash !== expected) failures.push(`${path || '/'} · contenido distinto al de la edición publicada`);
+            }));
+          }
+          return failures;
+        }""", {'url':url, 'entries':list(routes.items())})
+        if failures:
+            raise ValueError('Chromium detectó diferencias: ' + '; '.join(failures[:8]))
+        print(f'Chromium comprobó {len(routes)} respuestas del sitio publicado.', flush=True)
+
+
+def verify_site(url, chromium=None):
     if not re.fullmatch(r'https://[a-z0-9-]+\.pages\.dev/', url):
         raise ValueError('Usá la raíz HTTPS del proyecto de producción de Cloudflare Pages.')
     library = json.loads((PUBLIC / 'data/movements.json').read_text())
@@ -29,6 +67,9 @@ def verify_site(url):
     assets = ('index.html', 'app.js', 'style.css', 'data/planes.json', 'data/routines.json',
               'data/movements.json', 'app.webmanifest', 'images/shelby-social.jpg',
               'source/RUTINAS.pdf', 'creditos.html', 'revision/index.html')
+    if chromium:
+        verify_in_browser(url, [*assets, *frames], chromium)
+        return
 
     def compare(asset):
         endpoint = url + (asset[:-len('index.html')] if asset.endswith('index.html') else asset)
@@ -145,11 +186,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('url', nargs='?', help='URL en pages.dev. Si se omite, comprueba los cuatro nombres previstos.')
     parser.add_argument('--salida', type=Path, default=Path('recursos-institucionales'))
+    parser.add_argument('--chromium', help='Ruta a Chromium para verificar con un navegador sin sesión.')
     args = parser.parse_args()
     urls = [args.url.rstrip('/') + '/'] if args.url else [f'https://{name}.pages.dev/' for name in PREFERRED_NAMES]
     for url in urls:
         try:
-            verify_site(url)
+            verify_site(url, chromium=args.chromium)
         except (ValueError, URLError, TimeoutError) as error:
             print(f'{url} · {error}', flush=True)
             continue
