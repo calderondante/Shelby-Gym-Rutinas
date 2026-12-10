@@ -1,0 +1,34 @@
+name: Probar Firefox y WebKit
+
+on:
+  push:
+    branches: [catalogo-visual]
+    paths:
+      - PROGRESS.md
+      - .github/workflows/motores-vista-previa.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright/python:v1.52.0-noble
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    env:
+      SHELBY_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Preparar el cliente Playwright
+        run: pip install playwright==1.52.0
+      - name: Probar el sitio y la herramienta del entrenador
+        run: |
+          python -m http.server 4175 --bind 127.0.0.1 --directory public > /tmp/shelby-http.log 2>&1 &
+          python -c 'import time, urllib.request; time.sleep(2); urllib.request.urlopen("http://127.0.0.1:4175/").close()'
+          python scripts/qa-browser.py
+          python scripts/qa-review.py

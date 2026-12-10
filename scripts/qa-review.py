@@ -45,11 +45,13 @@ with sync_playwright() as p:
     viewer = page.locator('.viewer').first
     frame = viewer.locator(':scope > img')
     frame.evaluate('(image) => image.decode()')
+    assert frame.evaluate('(image) => Math.abs(image.height - image.width) < 2')
     initial = frame.get_attribute('src')
     viewer.get_by_role('button', name='Siguiente', exact=True).click()
     assert frame.get_attribute('src') != initial
     viewer.get_by_role('button', name='Reproducir').click()
     expect(viewer.get_by_role('button', name='Pausar')).to_be_visible()
+    expect(frame).not_to_have_attribute('src', frame.get_attribute('src'), timeout=5000)
     viewer.get_by_role('button', name='Pausar').click()
     viewer.locator('summary').click()
     expect(viewer.locator('.photo-grid img').first).to_be_visible()

@@ -61,25 +61,3 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/shelby-qa-env"
           "$RUNNER_TEMP/shelby-qa-env/bin/pip" install playwright==1.52.0
           SHELBY_CHROMIUM="$(command -v google-chrome)" "$RUNNER_TEMP/shelby-qa-env/bin/python" scripts/qa-review.py
-  motores:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        engine: [firefox, webkit]
-    env:
-      SHELBY_ENGINE: ${{ matrix.engine }}
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Instalar el navegador de prueba
-        run: |
-          python3 -m venv "$RUNNER_TEMP/shelby-qa-env"
-          "$RUNNER_TEMP/shelby-qa-env/bin/pip" install playwright==1.52.0
-          "$RUNNER_TEMP/shelby-qa-env/bin/playwright" install --with-deps "$SHELBY_ENGINE"
-      - name: Probar el sitio y la herramienta del entrenador
-        run: |
-          python3 -m http.server 4175 --bind 127.0.0.1 --directory public > "$RUNNER_TEMP/shelby-http.log" 2>&1 &
-          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:4175/ -o /dev/null
-          "$RUNNER_TEMP/shelby-qa-env/bin/python" scripts/qa-browser.py
-          "$RUNNER_TEMP/shelby-qa-env/bin/python" scripts/qa-review.py

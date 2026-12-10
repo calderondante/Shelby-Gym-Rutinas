@@ -56,7 +56,7 @@ label input, label select, textarea { width: 100%; font-size: 1rem }
 #occurrences li + li { margin-top: .55rem }
 #occurrences a { text-underline-offset: .17em }
 .viewer { margin: .7rem 0 1.25rem; max-width: 40rem }
-.viewer > img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #0a0a0d; border-radius: 10px }
+.viewer > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #0a0a0d; border-radius: 10px }
 .viewer figcaption { margin-block: .6rem .45rem; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums }
 .frame-actions { display: flex; flex-wrap: wrap; gap: .4rem }
 .frame-actions button { flex: 1 }
