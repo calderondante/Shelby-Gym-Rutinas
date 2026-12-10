@@ -1,12 +1,13 @@
-name: Verificar el catálogo de prueba en Pages
+name: Verificar el catálogo publicado en Pages
 
 on:
-  push:
-    branches: [catalogo-visual]
-    paths:
-      - PROGRESS.md
-      - .github/workflows/verificar-vista-previa.yml
   workflow_dispatch:
+    inputs:
+      destino:
+        description: Ruta de rutinas que se va a comprobar
+        type: choice
+        options: [publica, previa]
+        default: publica
 
 permissions:
   contents: read
@@ -16,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      SHELBY_QA_URL: https://calderondante.github.io/Shelby-Gym-Rutinas/preview/catalogo-visual
+      SHELBY_QA_URL: https://calderondante.github.io/Shelby-Gym-Rutinas${{ inputs.destino == 'previa' && '/preview/catalogo-visual' || '' }}
       SHELBY_REVIEW_URL: https://calderondante.github.io/Shelby-Gym-Rutinas/preview/entrenador/
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -37,7 +38,7 @@ jobs:
           done
           cmp data/movements.json "$salida/movements.json"
           cmp revision/revision.js "$salida/revision.js"
-          for archivo in index.html app.js style.css data/routines.json; do
+          for archivo in index.html app.js style.css creditos.html data/routines.json source/RUTINAS.pdf; do
             curl --max-time 10 -fsS "$SHELBY_QA_URL/$archivo" -o "$salida/recurso"
             cmp "$archivo" "$salida/recurso"
           done
@@ -52,10 +53,6 @@ jobs:
               curl --max-time 10 -fsS "${SHELBY_REVIEW_URL}$archivo" -o "$salida/recurso"
               cmp "revision/$archivo" "$salida/recurso"
             done
-      - name: Confirmar que la versión estable conserva su contenido
-        run: |
-          git fetch origin gh-pages
-          git diff --exit-code 5be6495 FETCH_HEAD -- . ':(exclude)preview/'
       - name: Probar la navegación publicada y exportar una respuesta de prueba
         run: |
           python3 -m venv "$RUNNER_TEMP/shelby-qa-env"

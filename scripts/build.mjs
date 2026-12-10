@@ -11,6 +11,7 @@ Object.assign(library.movements, read('data/generated-movements.json'));
 library.mapping = Object.fromEntries(Object.entries(read('data/aliases.json')).flatMap(([id, names]) => names.map((name) => [name, [id]])));
 Object.assign(library.mapping, read('data/combinations.json'));
 library.partial = read('data/partial-combinations.json');
+library.illustrative = read('data/illustrative-variants.json');
 for (const [key, value] of Object.entries(library.partial)) {
   if (library.mapping[key]) throw new Error(`La combinación parcial ya tiene cobertura completa: ${key}`);
   library.mapping[key] = value.components;

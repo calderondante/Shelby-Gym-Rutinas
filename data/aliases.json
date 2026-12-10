@@ -24,7 +24,9 @@
     "triceps-con-soga"
   ],
   "0124": [
-    "sentadillas-en-smith"
+    "sentadillas-en-smith",
+    "sentadillas-en-maquina",
+    "sentadilla-en-maquina"
   ],
   "0084": [
     "press-inclinado-en-maquina",
@@ -40,7 +42,9 @@
     "press-c-mancuernas"
   ],
   "0162": [
-    "fondos-para-triceps"
+    "fondos-para-triceps",
+    "triceps-flexiones-en-banco",
+    "flexiones-en-banco"
   ],
   "0279": [
     "pantorrilla-sentada",
@@ -55,12 +59,15 @@
   ],
   "0023": [
     "posteriores-con-mancuernas",
-    "posteriores-c-mancuernas"
+    "posteriores-c-mancuernas",
+    "vuelos-posteriores",
+    "posteriores"
   ],
   "0211": [
     "curl-parado-con-barra",
     "biceps-con-barra",
-    "biceps-c-barra"
+    "biceps-c-barra",
+    "curl-parado"
   ],
   "0213": [
     "alternado-martillo",
@@ -104,7 +111,8 @@
     "copa"
   ],
   "0025": [
-    "remo-polea-baja"
+    "remo-polea-baja",
+    "dorsalera-baja"
   ],
   "0014": [
     "remo-al-menton"
@@ -216,7 +224,8 @@
   ],
   "shelby-lat-pecho": [
     "dorsalera-alta-al-pecho",
-    "tirones-al-pecho"
+    "tirones-al-pecho",
+    "dorsalera-alta"
   ],
   "shelby-crunch": [
     "abdominales-en-colchoneta",
@@ -293,5 +302,29 @@
   ],
   "shelby-multicadera-abductores": [
     "abductores-en-multicadera"
+  ],
+  "shelby-rumano-mancuernas": [
+    "femorales-con-mancuernas"
+  ],
+  "shelby-rumano-barra": [
+    "femorales-con-barra"
+  ],
+  "shelby-prensa-pies-altos": [
+    "prensa-45-para-femorales"
+  ],
+  "shelby-press-guia": [
+    "press-frontal-con-guia"
+  ],
+  "shelby-remo-t-invertido": [
+    "remo-a-caballo-invertido"
+  ],
+  "shelby-estocada-step-frontal": [
+    "estocadas-c-mancuernas-y-step"
+  ],
+  "shelby-lateral-mancuerna": [
+    "laterales-a-1-mano"
+  ],
+  "shelby-curl-polea-sentado": [
+    "biceps-c-polea-sentado"
   ]
 }

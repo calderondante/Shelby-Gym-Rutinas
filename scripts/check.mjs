@@ -37,6 +37,10 @@ for (const ids of Object.values(media.mapping)) {
   assert(ids.length);
   for (const id of ids) assert(media.movements[id], `Referencia visual rota: ${id}`);
 }
+for (const [key, note] of Object.entries(media.illustrative ?? {})) {
+  assert(media.mapping[key] && entries.some(e => e.key === key), key);
+  assert(typeof note === 'string' && note.trim(), key);
+}
 for (const movement of Object.values(media.movements)) {
   assert(movement.title && movement.steps.length >= 2 && movement.author && movement.license && movement.source);
   for (const file of [...(movement.frames || []), movement.video, movement.poster].filter(Boolean)) {

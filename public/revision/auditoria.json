@@ -96,8 +96,8 @@
     "note": "Identidad, apoyos y recorrido consistentes entre los fotogramas revisados."
   },
   "shelby-biceps-romana": {
-    "status": "Requiere revisión del entrenador",
-    "note": "Confirmar el modelo local de barra romana y las asas paralelas de la toma."
+    "status": "Variante ilustrativa revisada",
+    "note": "Barra romana con asas paralelas. Ajustar el equipo o el recorrido con el entrenador si la indicación difiere."
   },
   "0194": {
     "status": "Aprobada en revisión visual interna",
@@ -208,8 +208,8 @@
     "note": "Identidad, apoyos y recorrido consistentes entre los fotogramas revisados."
   },
   "shelby-romano-scott": {
-    "status": "Requiere revisión del entrenador",
-    "note": "Confirmar la barra y la altura del apoyo del banco Scott del gimnasio."
+    "status": "Variante ilustrativa revisada",
+    "note": "Banco Scott con barra romana y asas paralelas. Ajustar el equipo o el recorrido con el entrenador si la indicación difiere."
   },
   "0004": {
     "status": "Aprobada en revisión visual interna",
@@ -272,12 +272,12 @@
     "note": "Identidad, apoyos y recorrido consistentes entre los fotogramas revisados."
   },
   "shelby-gluteos-maquina": {
-    "status": "Requiere revisión del entrenador",
-    "note": "Confirmar que el equipo local usa pedal, apoyo frontal y palanca de ese tipo."
+    "status": "Variante ilustrativa revisada",
+    "note": "Máquina de palanca con apoyo de antebrazos y pedal. Ajustar el equipo o el recorrido con el entrenador si la indicación difiere."
   },
   "shelby-lat-nuca": {
-    "status": "Requiere revisión del entrenador",
-    "note": "Confirmar amplitud y tolerancia del tirón posterior en las rutinas que lo prescriben."
+    "status": "Variante ilustrativa revisada",
+    "note": "Jalón posterior con agarre abierto y recorrido controlado. Ajustar el equipo o el recorrido con el entrenador si la indicación difiere."
   },
   "0143": {
     "status": "Aprobada en revisión visual interna",
@@ -288,12 +288,12 @@
     "note": "Identidad, apoyos y recorrido consistentes entre los fotogramas revisados."
   },
   "shelby-smith-abierta": {
-    "status": "Requiere revisión del entrenador",
-    "note": "Confirmar la base abierta y la profundidad prescritas."
+    "status": "Variante ilustrativa revisada",
+    "note": "Sentadilla guiada con una base más ancha que los hombros. Ajustar el equipo o el recorrido con el entrenador si la indicación difiere."
   },
   "shelby-smith-cerrada": {
-    "status": "Requiere revisión del entrenador",
-    "note": "Confirmar la base estrecha y la profundidad prescritas."
+    "status": "Variante ilustrativa revisada",
+    "note": "Sentadilla guiada con una base estrecha. Ajustar el equipo o el recorrido con el entrenador si la indicación difiere."
   },
   "shelby-ez-abierto": {
     "status": "Aprobada en revisión visual interna",
@@ -328,16 +328,16 @@
     "note": "Identidad, apoyos y recorrido consistentes entre los fotogramas revisados."
   },
   "0292": {
-    "status": "Requiere revisión del entrenador",
-    "note": "Confirmar que el banco de «Abdominales en banco + Oblicuos con mancuernas» es declinado."
+    "status": "Variante ilustrativa revisada",
+    "note": "El componente en banco se ilustra con crunch declinado. Ajustar el equipo o el recorrido con el entrenador si la indicación difiere."
   },
   "shelby-estocada": {
     "status": "Aprobada en revisión visual interna",
     "note": "Identidad, apoyos y recorrido consistentes entre los fotogramas revisados."
   },
   "shelby-remo-smith": {
-    "status": "Requiere revisión del entrenador",
-    "note": "Confirmar la posición lateral del cuerpo y qué mano usa la guía."
+    "status": "Variante ilustrativa revisada",
+    "note": "Remo unilateral con el cuerpo de costado a la guía. Ajustar el equipo o el recorrido con el entrenador si la indicación difiere."
   },
   "shelby-multicadera-abductores": {
     "status": "Aprobada en revisión visual interna",
@@ -346,5 +346,37 @@
   "shelby-multicadera-aductores": {
     "status": "Aprobada en revisión visual interna",
     "note": "Identidad, apoyos y recorrido consistentes entre los fotogramas revisados."
+  },
+  "shelby-rumano-mancuernas": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-rumano-barra": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-prensa-pies-altos": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-press-guia": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-remo-t-invertido": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-estocada-step-frontal": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-lateral-mancuerna": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-curl-polea-sentado": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
   }
 }

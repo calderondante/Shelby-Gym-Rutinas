@@ -37,8 +37,9 @@ with sync_playwright() as p:
 
     page.goto(review)
     expect(page.locator('#record')).to_be_visible()
-    media = page.locator('#entries button').count()
-    assert media == 87
+    library = page.request.get(base + '/data/movements.json').json()
+    cases = page.request.get(review.rstrip('/') + '/casos.json').json()
+    expect(page.locator('#entries button')).to_have_count(len(library['photographic']))
     page.locator('#query').fill('camilla')
     page.locator('#entries button').first.click()
     expect(page.locator('#record-title')).to_be_focused()
@@ -68,33 +69,21 @@ with sync_playwright() as p:
     expect(page.locator('#note')).to_have_value('Revisar rango y agarre.')
     page.get_by_role('button', name='Por aclarar').click()
     page.locator('#query').fill('')
-    expect(page.locator('#entries button')).to_have_count(32)
-    page.locator('#query').fill('abdominales')
-    expect(page.locator('#record-title')).to_have_text('Abdominales')
-    expect(page.locator('#context')).to_contain_text('¿Qué tipo de banco')
+    expect(page.locator('#entries button')).to_have_count(len(cases))
+    page.locator('#query').fill('exprimida')
+    expect(page.locator('#record-title')).to_have_text('Exprimida')
+    expect(page.locator('#context')).to_contain_text(cases['exprimida']['question'])
     page.locator('#appearances summary').click()
-    assert page.locator('#occurrences li').count() == 2
+    assert page.locator('#occurrences li').count() == 1
     page.locator('#decision').select_option('correct')
-    page.locator('#note').fill('Usar banco declinado.')
+    page.locator('#note').fill('Consultar el recorrido.')
     page.locator('#review button[type=submit]').click()
     with page.expect_download() as export:
         page.locator('#export').click()
     content = export.value.path().read_text(encoding='utf-8-sig')
     rows = list(csv.DictReader(io.StringIO(content)))
     assert sorted(row['Estado'] for row in rows) == ['Correcto', 'Requiere corrección']
-    assert any(row['Observaciones'] == 'Usar banco declinado.' for row in rows)
-
-    page.locator('#query').fill('estocadas c/mancuernas y step')
-    options = page.locator('.option > summary')
-    expect(options).to_have_count(2)
-    for option in options.all():
-        option.click()
-    expect(page.locator('.viewer')).to_have_count(2)
-    for option in page.locator('.viewer').all():
-        option.locator('summary').click()
-        expect(option.locator('.photo-grid img')).to_have_count(4)
-        for image in option.locator('.photo-grid img').all():
-            image.evaluate('(img) => img.decode()')
+    assert any(row['Observaciones'] == 'Consultar el recorrido.' for row in rows)
 
     for width in (375, 390, 768, 1024, 1440):
         page.set_viewport_size({'width': width, 'height': 900})

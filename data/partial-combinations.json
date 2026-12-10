@@ -1,10 +1,1 @@
-{
-  "abdominales": {
-    "components": ["shelby-crunch"],
-    "pending": "La planilla indica cortitos en colchoneta y abdominales en banco. Esta secuencia muestra solo los cortitos. Confirmá con el entrenador cómo hacer la parte en banco."
-  },
-  "press-inclinado-peck-deck": {
-    "components": ["0047"],
-    "pending": "Esta secuencia muestra el peck deck. Confirmá con el entrenador qué implemento se usa para el press inclinado y hacelo primero, tal como indica la planilla."
-  }
-}
+{}

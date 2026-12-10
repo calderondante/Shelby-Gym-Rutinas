@@ -474,5 +474,134 @@
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
     "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-rumano-mancuernas": {
+    "title": "Peso muerto rumano con mancuernas",
+    "steps": [
+      "Parate con las mancuernas frente a los muslos y las rodillas apenas flexionadas.",
+      "Llevá la cadera hacia atrás y bajá las mancuernas cerca de las piernas. Volvé a subir extendiendo la cadera."
+    ],
+    "cue": "Frená cuando pierdas una posición estable en la espalda.",
+    "frames": [
+      "media/fotorrealista/shelby-rumano-mancuernas/1.webp",
+      "media/fotorrealista/shelby-rumano-mancuernas/2.webp",
+      "media/fotorrealista/shelby-rumano-mancuernas/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-rumano-barra": {
+    "title": "Peso muerto rumano con barra",
+    "steps": [
+      "Parate con la barra cerca de los muslos y las rodillas apenas flexionadas.",
+      "Llevá la cadera hacia atrás y bajá la barra cerca de las piernas. Extendé la cadera para volver."
+    ],
+    "cue": "Conservá la espalda estable y elegí un recorrido controlable.",
+    "frames": [
+      "media/fotorrealista/shelby-rumano-barra/1.webp",
+      "media/fotorrealista/shelby-rumano-barra/2.webp",
+      "media/fotorrealista/shelby-rumano-barra/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-prensa-pies-altos": {
+    "title": "Prensa inclinada con pies altos",
+    "steps": [
+      "Apoyá ambos pies firmes en la mitad alta de la plataforma y la espalda en el respaldo.",
+      "Flexioná caderas y rodillas con control. Empujá la plataforma hasta recuperar la posición inicial."
+    ],
+    "cue": "Mantené la pelvis en el asiento y evitá trabar las rodillas.",
+    "frames": [
+      "media/fotorrealista/shelby-prensa-pies-altos/1.webp",
+      "media/fotorrealista/shelby-prensa-pies-altos/2.webp",
+      "media/fotorrealista/shelby-prensa-pies-altos/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-press-guia": {
+    "title": "Press de hombros sentado con barra guiada",
+    "steps": [
+      "Sentate con el respaldo colocado y la barra guiada por delante, a la altura de los hombros.",
+      "Empujá hacia arriba y regresá con control."
+    ],
+    "cue": "Ajustá el asiento y los topes con el entrenador.",
+    "frames": [
+      "media/fotorrealista/shelby-press-guia/1.webp",
+      "media/fotorrealista/shelby-press-guia/2.webp",
+      "media/fotorrealista/shelby-press-guia/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-remo-t-invertido": {
+    "title": "Remo en T inclinado con agarre supino",
+    "steps": [
+      "Parate a caballo sobre la barra en T y tomá la empuñadura con las palmas hacia arriba. Incliná el tronco con apoyo firme.",
+      "Tirá de la empuñadura hacia el abdomen y volvé a extender los brazos."
+    ],
+    "cue": "Conservá estable el ángulo del tronco y evitá impulsos.",
+    "frames": [
+      "media/fotorrealista/shelby-remo-t-invertido/1.webp",
+      "media/fotorrealista/shelby-remo-t-invertido/2.webp",
+      "media/fotorrealista/shelby-remo-t-invertido/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-estocada-step-frontal": {
+    "title": "Estocada con pie adelantado sobre el step",
+    "steps": [
+      "Apoyá el pie adelantado completo sobre el step y sostené las mancuernas a los lados.",
+      "Flexioná ambas rodillas con control manteniendo la posición dividida y volvé a subir."
+    ],
+    "cue": "Mantené el pie delantero apoyado y usá un step firme.",
+    "frames": [
+      "media/fotorrealista/shelby-estocada-step-frontal/1.webp",
+      "media/fotorrealista/shelby-estocada-step-frontal/2.webp",
+      "media/fotorrealista/shelby-estocada-step-frontal/3.webp",
+      "media/fotorrealista/shelby-estocada-step-frontal/4.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-lateral-mancuerna": {
+    "title": "Elevación lateral unilateral con mancuerna",
+    "steps": [
+      "Sostené una mancuerna a un costado con el codo apenas flexionado.",
+      "Elevá el brazo hacia el costado hasta una altura cómoda y bajalo con control."
+    ],
+    "cue": "Evitá inclinar el tronco o levantar el hombro.",
+    "frames": [
+      "media/fotorrealista/shelby-lateral-mancuerna/1.webp",
+      "media/fotorrealista/shelby-lateral-mancuerna/2.webp",
+      "media/fotorrealista/shelby-lateral-mancuerna/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-curl-polea-sentado": {
+    "title": "Curl sentado frente a polea baja con barra",
+    "steps": [
+      "Sentate frente a la polea baja y tomá el accesorio con ambas manos.",
+      "Flexioná los codos para acercar el accesorio y extendelos con control al volver."
+    ],
+    "cue": "Mantené el torso quieto y los codos cerca del cuerpo.",
+    "frames": [
+      "media/fotorrealista/shelby-curl-polea-sentado/1.webp",
+      "media/fotorrealista/shelby-curl-polea-sentado/2.webp",
+      "media/fotorrealista/shelby-curl-polea-sentado/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
   }
 }
