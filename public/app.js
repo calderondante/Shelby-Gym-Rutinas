@@ -35,6 +35,7 @@ function render(focus = false) {
   $('#workout-view').hidden = !routine;
   $('#home-link').hidden = !routine;
   if (!routine) {
+    $('#workout-view').replaceChildren();
     document.title = 'Rutinas · Shelby Gym';
     renderCatalog();
     if (focus) focusHeading('#catalog-title');

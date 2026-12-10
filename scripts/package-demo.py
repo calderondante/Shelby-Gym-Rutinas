@@ -87,6 +87,28 @@ with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as package:
         if path.is_file():
             package.write(path, Path(folder.name) / path.relative_to(folder))
 assert not any(part.startswith('.') for path in folder.rglob('*') for part in path.relative_to(folder).parts)
-(OUT / 'LEEME.txt').write_text('SHELBY GYM · DEMOSTRACIÓN\n\nPARA VER AHORA EN PC\nDescargar Shelby-Gym-DEMO.html y abrirlo con Chrome o Edge. No requiere servidor ni instalación. Incluye imágenes, animaciones, planilla y créditos.\n\nPARA OBTENER UN ENLACE COMPARTIBLE\n1. Descomprimir Shelby-Gym-Rutinas-Netlify.zip.\n2. Entrar en https://app.netlify.com/drop con tu cuenta.\n3. Arrastrar la carpeta Shelby-Gym-Rutinas-demo (la que contiene index.html).\n4. Netlify entrega el enlace del nuevo sitio. No seleccionar ni reemplazar el sitio de la administración.\n\nESTADO\n14 rutinas, 40 días/sesiones, 301 entradas. 255 entradas tienen demostración; las demás están identificadas como pendientes. Los descansos no escritos se consultan al entrenador. Es una vista previa, no la entrega final completa.\n')
+entries = [exercise for routine in catalog['routines'] for day in routine['days'] for exercise in day['exercises']]
+mapped = [(entry['key'], library['mapping'].get(entry['key'], [])) for entry in entries]
+photos = library.get('photographic', {})
+
+def has_photo(key, movement_id):
+    photo = photos.get(movement_id)
+    return bool(photo and ('keys' not in photo or key in photo['keys']))
+
+with_demo = sum(bool(ids) for _, ids in mapped)
+with_photos = sum(bool(ids) and all(has_photo(key, id_) for id_ in ids) for key, ids in mapped)
+(OUT / 'LEEME.txt').write_text(
+    'SHELBY GYM · DEMOSTRACIÓN\n\n'
+    'PARA VER EN EL NAVEGADOR\n'
+    'Descargá Shelby-Gym-DEMO.html y abrilo con Chrome o Edge. '
+    'El archivo incluye imágenes, animaciones, planilla y créditos.\n\n'
+    'ESTADO DEL CATÁLOGO\n'
+    f'{len(entries)} entradas. {with_demo} tienen alguna demostración. '
+    f'{with_photos} están cubiertas por secuencias fotorrealistas en todos sus movimientos.\n\n'
+    'PARA PROBAR COMO SITIO ESTÁTICO\n'
+    'El ZIP contiene el sitio público. Serví la carpeta descomprimida por HTTP, '
+    'o abrí un sitio de prueba independiente en el proveedor elegido.\n'
+)
+
 print(f'Demo autocontenida: {standalone} ({standalone.stat().st_size} bytes)')
 print(f'Paquete Netlify: {archive} ({archive.stat().st_size} bytes)')

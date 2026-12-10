@@ -61,7 +61,23 @@ Once secuencias integradas. «Bíceps con romana» se incorporó como un movimie
 
 **Acumulado:** 25 secuencias integradas y 75 imágenes WebP. Cobertura completa en **119 de 301 entradas (39,5 %)**, más 4 combinaciones parciales. Las correspondencias ambiguas conservan los recursos previos hasta confirmar la variante. El press de hombros se limita a la indicación expresa de hombros y a las combinaciones que lo especifican por contexto.
 
-**Próximo lote.** Revisar peck deck, apertura inclinada, tirón al pecho con triángulo, remo con dos mancuernas y sentadilla sumo con disco. Repetir las propuestas que alteren el ángulo de codos, equipamiento o apoyos.
+## Lote 4
+
+Siete secuencias integradas. Se regeneraron las aperturas inclinadas y el peck deck para mantener el ángulo de los codos y los apoyos. El puente de glúteos actualiza un movimiento que ya contaba con un MP4.
+
+| Movimiento | ID |
+| --- | --- |
+| Copa de tríceps con mancuerna | `0194` |
+| Tirón al pecho con triángulo | `0096` |
+| Peck deck | `0047` |
+| Remo con dos mancuernas | `shelby-remo-dos-mancuernas` |
+| Sentadilla sumo con disco | `shelby-sumo-disco` |
+| Apertura inclinada con mancuernas | `0062` |
+| Elevación de pelvis en colchoneta | `original-puente` |
+
+**Acumulado:** 32 secuencias integradas y 96 imágenes WebP. Cobertura completa en **138 de 301 entradas (45,8 %)**, más 4 combinaciones parciales.
+
+**Próximo lote.** Revisar vuelos posteriores, prensa a 45°, Smith, press inclinado en máquina, patada de glúteos y peso libre. Confirmar agarres y apoyos antes de incorporar.
 
 ## Agregar una secuencia
 

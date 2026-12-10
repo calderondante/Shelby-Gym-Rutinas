@@ -469,5 +469,131 @@
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
     "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "0194": {
+    "frames": [
+      "media/fotorrealista/0194/1.webp",
+      "media/fotorrealista/0194/2.webp",
+      "media/fotorrealista/0194/3.webp"
+    ],
+    "phases": [
+      "Mancuerna sobre la cabeza",
+      "Flexión intermedia",
+      "Mancuerna detrás de la cabeza"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "0096": {
+    "frames": [
+      "media/fotorrealista/0096/1.webp",
+      "media/fotorrealista/0096/2.webp",
+      "media/fotorrealista/0096/3.webp"
+    ],
+    "phases": [
+      "Brazos elevados",
+      "Empuñadura en descenso",
+      "Empuñadura cerca del pecho"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "0047": {
+    "frames": [
+      "media/fotorrealista/0047/1.webp",
+      "media/fotorrealista/0047/2.webp",
+      "media/fotorrealista/0047/3.webp"
+    ],
+    "phases": [
+      "Brazos abiertos",
+      "Cierre intermedio",
+      "Apoyos juntos al frente"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "shelby-remo-dos-mancuernas": {
+    "frames": [
+      "media/fotorrealista/shelby-remo-dos-mancuernas/1.webp",
+      "media/fotorrealista/shelby-remo-dos-mancuernas/2.webp",
+      "media/fotorrealista/shelby-remo-dos-mancuernas/3.webp"
+    ],
+    "phases": [
+      "Brazos extendidos",
+      "Tirón intermedio",
+      "Mancuernas cerca de la cintura"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "shelby-sumo-disco": {
+    "frames": [
+      "media/fotorrealista/shelby-sumo-disco/1.webp",
+      "media/fotorrealista/shelby-sumo-disco/2.webp",
+      "media/fotorrealista/shelby-sumo-disco/3.webp"
+    ],
+    "phases": [
+      "De pie",
+      "Descenso intermedio",
+      "Parte baja de la sentadilla"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "0062": {
+    "frames": [
+      "media/fotorrealista/0062/1.webp",
+      "media/fotorrealista/0062/2.webp",
+      "media/fotorrealista/0062/3.webp"
+    ],
+    "phases": [
+      "Mancuernas juntas sobre el pecho",
+      "Apertura intermedia",
+      "Brazos abiertos"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "original-puente": {
+    "frames": [
+      "media/fotorrealista/original-puente/1.webp",
+      "media/fotorrealista/original-puente/2.webp",
+      "media/fotorrealista/original-puente/3.webp"
+    ],
+    "phases": [
+      "Cadera apoyada",
+      "Elevación intermedia",
+      "Cadera elevada"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
   }
 }

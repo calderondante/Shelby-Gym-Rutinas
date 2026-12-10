@@ -47,6 +47,10 @@ Los resultados y capturas se generan en `/tmp/shelby-qa`; se puede cambiar con
 `SHELBY_QA_OUTPUT`. La URL de pruebas se cambia con `SHELBY_QA_URL`.
 Ver alcance y evidencia en [QA actual](docs/QA_ACTUAL.md).
 
+## Catálogo fotorrealista
+
+El [registro de avance](PROGRESS.md) enumera las secuencias integradas, las variantes pendientes y la cobertura de la rama de trabajo. La rutina de adaptación es un recorrido de prueba con secuencias fotorrealistas en sus siete ejercicios. Usá los controles **Anterior** y **Siguiente** para revisar el movimiento a tu ritmo, o **Ver todas las posiciones** para comparar los fotogramas juntos.
+
 ## Actualizar rutinas
 
 - `public/data/routines.json`: contenido separado de la presentación. Cada rutina
