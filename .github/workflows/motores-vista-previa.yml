@@ -30,5 +30,12 @@ jobs:
         run: |
           python -m http.server 4175 --bind 127.0.0.1 --directory public > /tmp/shelby-http.log 2>&1 &
           python -c 'import time, urllib.request; time.sleep(2); urllib.request.urlopen("http://127.0.0.1:4175/").close()'
-          python scripts/qa-browser.py
-          python scripts/qa-review.py
+          for suite in scripts/qa-browser.py scripts/qa-review.py; do
+            if python "$suite" > /tmp/shelby-browser.log 2>&1; then
+              cat /tmp/shelby-browser.log
+            else
+              cat /tmp/shelby-browser.log
+              python -c 'from pathlib import Path; import sys; log=Path("/tmp/shelby-browser.log").read_text(); print("::error title=" + sys.argv[1] + "::" + "\n".join(log.splitlines()[-22:]).replace("%","%25").replace("\n","%0A"))' "$suite"
+              exit 1
+            fi
+          done
