@@ -5,10 +5,16 @@ import { resolve, dirname } from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => readFileSync(resolve(root, file), 'utf8');
 const catalog = JSON.parse(read('public/data/routines.json'));
+const presentation = JSON.parse(read('public/data/planes.json'));
 const media = JSON.parse(read('public/data/movements.json'));
 const source = read('docs/source/RUTINAS.txt');
 const entries = catalog.routines.flatMap((r) => r.days.flatMap((d) => d.exercises));
 assert.equal(catalog.routines.length, 14);
+assert.deepEqual(Object.keys(presentation.levels), ['adaptacion', 'principiante', 'intermedio', 'intermedio-alto', 'avanzado']);
+assert.deepEqual(Object.keys(presentation.plans).sort(), catalog.routines.map(r => r.id).sort());
+for (const item of Object.values(presentation.plans)) {
+  assert(presentation.levels[item.nivel] && item.nombre.trim());
+}
 assert.equal(catalog.routines.reduce((sum, r) => sum + r.days.length, 0), 40);
 assert.equal(entries.length, 301);
 assert.equal((source.match(/Repeticiones:/g) || []).length, entries.length, 'Cada dosis del PDF debe estar importada una sola vez');

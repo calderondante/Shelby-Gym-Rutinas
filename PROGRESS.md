@@ -254,3 +254,9 @@ El primer lote recuperó ocho secuencias candidatas e incorporó 22 nombres. Las
 El lote final agregó ocho secuencias nuevas y resolvió ocho nombres más. La edición quedó en **299 de 301 entradas completas (99,3 %)**, 103 secuencias fotorrealistas y 312 WebP. Adaptación, Femenina 1 a 5 y Masculina 1 a 6 quedaron completas. Femenina 6 mantiene «Exprimida» y Masculina 7 mantiene «Empuje» en consulta. Pantorrillas en prensa recibió una toma de detalle y se corrigió el orden de las posiciones de la prensa con pies altos.
 
 La restauración de la versión anterior parte de la etiqueta remota `rutinas-publica-anterior-2026-12-10`, confirmada sobre `7b7e207`. La publicación utiliza la raíz y conserva las rutas independientes de vista previa y revisión.
+
+## Lanzamiento institucional
+
+La nueva entrada prioriza el acceso desde celular. Presenta la adaptación, niveles orientativos, filtros, búsqueda por nombre original y acceso a la sesión anterior. El entrenamiento conserva las imágenes y simplifica las dosis, los descansos explícitos y las indicaciones esenciales. Las atribuciones están en Créditos. Se agregaron el icono derivado del logo original, metadatos para compartir, manifest y una página 404.
+
+Los [niveles orientativos](docs/NIVELES.md) son metadatos de presentación. La planilla y el JSON de las prescripciones siguen siendo la referencia de los 301 ejercicios. La versión pública anterior se guardó en `rutinas-antes-lanzamiento-institucional-2026-12-10`.

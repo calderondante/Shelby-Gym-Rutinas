@@ -14,7 +14,8 @@ OUT = Path(os.environ.get('SHELBY_DEMO_OUTPUT', '/workspace/entrega-shelby'))
 OUT.mkdir(parents=True, exist_ok=True)
 catalog = json.loads((PUBLIC / 'data/routines.json').read_text())
 library = json.loads((PUBLIC / 'data/movements.json').read_text())
-paths = {'images/shelby-reference.jpg', 'source/RUTINAS.pdf', 'licenses/everkinetic-CC-BY-SA-4.0.txt', 'data/movements.json'}
+presentation = json.loads((PUBLIC / 'data/planes.json').read_text())
+paths = {'images/shelby-logo.webp', 'images/icon-32.png', 'images/icon-180.png', 'source/RUTINAS.pdf', 'licenses/everkinetic-CC-BY-SA-4.0.txt', 'data/movements.json'}
 for movement in (*library['movements'].values(), *library.get('photographic', {}).values()):
     paths.update(movement.get('frames', []))
     paths.update(filter(None, [movement.get('video'), movement.get('poster')]))
@@ -26,8 +27,10 @@ for path in sorted(paths):
 html = (PUBLIC / 'index.html').read_text()
 html = html.replace('<link rel="stylesheet" href="style.css">', '<style>' + (PUBLIC / 'style.css').read_text() + '</style>')
 html = html.replace('<script type="module" src="app.js"></script>', '')
-logo = assets['images/shelby-reference.jpg']
-html = html.replace('src="images/shelby-reference.jpg"', 'src="data:' + logo['mime'] + ';base64,' + logo['base64'] + '"')
+html = html.replace('<link rel="manifest" href="app.webmanifest">', '')
+for file in ('images/shelby-logo.webp', 'images/icon-32.png', 'images/icon-180.png'):
+    asset = assets[file]
+    html = html.replace(f'"{file}"', f'"data:{asset["mime"]};base64,{asset["base64"]}"')
 
 credits = (PUBLIC / 'creditos.html').read_text()
 credits = re.search(r'<main[^>]*>(.*?)</main>', credits, re.S)[1]
@@ -35,11 +38,11 @@ credits = re.sub(r'<a class="back-link".*?</a>', '', credits, count=1, flags=re.
 html = html.replace('</main>', '</main><details id="demo-creditos" class="wrap credit-content"><summary>Créditos y fuentes de la demostración</summary>' + credits + '</details>', 1)
 
 script = (PUBLIC / 'app.js').read_text()
-fetch_block = """const data = await Promise.all(['data/routines.json', 'data/movements.json'].map(async (url) => {
+fetch_block = """const data = await Promise.all(['data/routines.json', 'data/movements.json', 'data/planes.json'].map(async (url) => {
       const response = await fetch(url); if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json();
     }));"""
 assert script.count(fetch_block) == 1, 'Revisar el exportador: cambió la carga del catálogo.'
-script = script.replace(fetch_block, 'const data = [embedded.catalog, embedded.library];')
+script = script.replace(fetch_block, 'const data = [embedded.catalog, embedded.library, embedded.presentation];')
 # El archivo transportable mantiene navegación propia sin depender del historial file://.
 script = script.replace("history.pushState({}, '', url);", 'demoQuery = url;')
 script = script.replace('new URLSearchParams(location.search)', 'new URLSearchParams(demoQuery)')
@@ -70,7 +73,7 @@ document.addEventListener('click', (event) => {
 });
 resolveDemoLinks();
 """
-payload = json.dumps({'catalog': catalog, 'library': library, 'assets': assets}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+payload = json.dumps({'catalog': catalog, 'library': library, 'presentation': presentation, 'assets': assets}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 html = html.replace('</body>', '<script id="shelby-demo-data" type="application/json">' + payload + '</script><script type="module">' + bootstrap + script + '</script></body>')
 standalone = OUT / 'Shelby-Gym-DEMO.html'
 standalone.write_text(html)

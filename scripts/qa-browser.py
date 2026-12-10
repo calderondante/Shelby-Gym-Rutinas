@@ -31,11 +31,14 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(BASE, wait_until='networkidle')
     assert page.locator('.routine-card').count() == 14
+    expect(page.locator('.level-group h2')).to_have_text(['Adaptación', 'Principiante', 'Intermedio', 'Intermedio alto', 'Avanzado'])
     page.get_by_role('button', name='Femeninas', exact=True).click()
     assert page.locator('.routine-card').count() == 6
     page.get_by_role('button', name='Masculinas', exact=True).click()
     assert page.locator('.routine-card').count() == 7
     page.get_by_role('button', name='Todas', exact=True).click()
+    page.locator('#routine-search').fill('principiante')
+    assert page.locator('.routine-card').count() == 3
     page.locator('#routine-search').fill('femenina 6')
     assert page.locator('.routine-card').count() == 1
     page.locator('#routine-search').fill('no existe esta rutina')
@@ -83,6 +86,7 @@ with sync_playwright() as p:
     assert page.locator('#next-exercise').get_attribute('href') == '#' + routine['days'][0]['exercises'][1]['id']
     page.reload(wait_until='networkidle')
     assert page.locator('.done-control input').first.is_checked()
+    page.get_by_text('Opciones', exact=True).click()
     page.get_by_role('button', name='Reiniciar día', exact=True).click()
     assert not page.locator('.done-control input').first.is_checked()
     page.get_by_role('button', name='Deshacer reinicio', exact=True).click()

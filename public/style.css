@@ -117,3 +117,116 @@
   }
   .training-rail button:active:not(:disabled), .player-controls button:active { transform: scale(.97) }
 }
+
+/* Entrada institucional */
+.site-header { border-color: #28282d; }
+.header-inner { min-height: 68px; justify-content: space-between; }
+.gym-logo { display: block; width: 44px; height: 44px; border-radius: 50%; }
+.brand-name { font-size: 15px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.header-action { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 4px; color: var(--muted); }
+.catalog-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 22px; align-items: end; padding-block: clamp(32px, 5vw, 67px) 28px; }
+.catalog-intro h1 { font-size: clamp(38px, 6.3vw, 84px); font-weight: 800; letter-spacing: -.072em; line-height: 1; text-wrap: initial; }
+.catalog-intro h1 span { color: #ef3e51; }
+.catalog-intro > div:first-child p { margin-top: 12px; font-size: clamp(16px, 2.4vw, 21px); color: var(--muted); }
+.catalog-intro .resume-session { margin: 0; padding: 12px 14px; background: #151518; border-color: #313136; border-radius: 8px; gap: 12px; }
+.resume-session strong { font-size: 12px; color: var(--muted); }
+.resume-session p { font-size: 14px; line-height: 1.35; }
+.resume-session .button { min-height: 44px; padding: 9px 12px; line-height: 1.2; }
+.catalog { padding-block: 0 58px; }
+.catalog-tools { align-items: center; padding-block: 13px; border-top: 1px solid #2b2b30; }
+.catalog-tools .filters { padding: 3px; background: #151518; border-radius: 8px; gap: 4px; }
+.catalog-tools .filters button { min-height: 44px; border: 0; border-radius: 5px; padding: 9px 15px; }
+.catalog-tools .filters button[aria-pressed="true"] { background: #333338; color: #fff; }
+.catalog-tools .search-label { border-color: #35353b; border-radius: 6px; min-height: 48px; }
+.catalog-tools input { font-size: 16px; }
+.level-note { margin-block: 0 17px; }
+.level-group { display: grid; grid-template-columns: minmax(150px, .28fr) minmax(0, 1fr); align-items: start; gap: 18px; padding-block: 19px; border-top: 1px solid #2b2b30; }
+.level-group h2 { font-size: 19px; line-height: 1.2; letter-spacing: -.035em; padding-block: 14px 0; }
+.level-routines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; }
+.level-routines .routine-card {
+  display: flex; flex-direction: row; justify-content: space-between; align-items: center;
+  min-height: 67px; gap: 14px; padding: 12px 15px; border: 1px solid transparent;
+  background: #151518; border-radius: 7px;
+}
+.level-routines .routine-card h3 { margin: 0; font-size: 16px; line-height: 1.28; letter-spacing: -.015em; text-wrap: initial; }
+.level-routines .routine-card p { margin: 4px 0 0; font-size: 12px; line-height: 1.25; }
+.plan-arrow { flex: none; color: var(--muted); font-size: 20px; }
+.level-adaptation h2 { color: #ff818a; }
+.level-adaptation .level-routines .routine-card { color: #fff; background: #bd192d; min-height: 72px; }
+.level-adaptation .routine-card p, .level-adaptation .plan-arrow { color: #fff; }
+.site-footer { align-items: center; gap: 14px 25px; border-color: #2b2b30; }
+.site-footer > p { width: auto; border: 0; padding: 0; flex: 1; line-height: 1.45; }
+.site-footer > div:last-child { display: flex; flex-wrap: wrap; gap: 16px; }
+.footer-brand { font-size: 14px; letter-spacing: .035em; text-transform: uppercase; }
+
+/* Entrenamiento y demostraciones */
+.workout-heading { padding-block: clamp(26px, 4vw, 45px) 0; }
+.workout-level { color: var(--accent); font-size: 14px; font-weight: 700; }
+.workout-heading .workout-plan h1 { margin: 5px 0; max-width: 830px; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; letter-spacing: -.06em; text-wrap: initial; }
+.workout-original { color: var(--muted); font-size: 14px; }
+.workout-heading .day-tabs { margin-block: 18px 0; }
+.session-heading { margin-bottom: 12px; }
+.session-heading h2 { font-size: clamp(24px, 4vw, 40px); }
+.warmup { background: transparent; border: 1px solid #35353b; border-radius: 6px; }
+.warmup summary { min-height: 46px; justify-content: start; }
+.warmup-time { margin-left: auto; }
+.warmup summary::after { content: '+'; font-size: 17px; color: var(--muted); }
+.warmup[open] summary::after { content: '−'; }
+.session-tools { gap: 13px; margin-block: 19px 8px; }
+.session-actions { align-items: start; }
+.session-settings > summary, .exercise-jump > summary, .technique > summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 650; color: var(--muted); }
+.session-settings > summary { font-size: 13px; padding: 0 10px; }
+.session-settings > div { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.exercise-jump { margin-bottom: 7px; }
+.exercise-jump .exercise-index { margin-block: 0 14px; }
+.exercise { padding-block: 23px 34px; }
+.exercise-heading { gap: 9px; margin-bottom: 12px; }
+.exercise-heading .eyebrow { margin: 0; color: var(--muted); text-transform: uppercase; }
+.exercise-name { gap: 11px; }
+.exercise-name .number { margin-top: 2px; font-size: 14px; color: var(--muted); }
+.exercise-heading h3 { margin-top: 4px; }
+.dose-strip { margin-bottom: 12px; background: #161619; border: 0; border-radius: 7px; }
+.dose-strip > div { padding-block: 9px; }
+.dose-strip span { margin-bottom: 1px; }
+.dose-strip strong { font-size: 25px; }
+.dose-strip .complex-dose strong { font-size: clamp(16px, 3vw, 21px); }
+.exercise .part-label { display: flex; flex-wrap: wrap; align-items: center; font-size: 13px; gap: 8px 12px; margin-block: 0 12px; }
+.exercise .part-select { width: min(100%, 460px); min-height: 44px; margin: 0; }
+.exercise-layout { grid-template-columns: minmax(0, 1.45fr) minmax(0, .75fr); gap: clamp(15px, 3vw, 34px); }
+.demonstration { border-radius: 9px; overflow: hidden; }
+.instructions .cue { padding: 0; margin: 6px 0 8px; border: 0; background: transparent; color: var(--muted); line-height: 1.5; }
+.instructions .variant-note { margin-block: 8px 0; color: var(--muted); }
+.instructions .technique li { margin-bottom: 7px; }
+.exercise .source-details { margin-top: 8px; }
+.done-control { min-height: 44px; }
+.is-done .done-control { background: #29292f; }
+
+@media (hover: hover) and (pointer: fine) {
+  .level-routines .routine-card:hover { background: #242428; border-color: #55555b; color: var(--ink); }
+  .level-adaptation .level-routines .routine-card:hover { background: #a31425; color: #fff; }
+}
+@media (max-width: 700px) {
+  .header-inner { min-height: 62px; }
+  .catalog-intro { grid-template-columns: minmax(0, 1fr); padding-block: 31px 18px; gap: 15px; }
+  .catalog-intro h1 { font-size: clamp(34px, 10.4vw, 62px); }
+  .catalog-intro > div:first-child p { margin-top: 7px; }
+  .catalog-tools { align-items: stretch; gap: 9px; padding-block: 10px; }
+  .catalog-tools .filters button { flex: 1; }
+  .level-note { font-size: 12px; margin-bottom: 11px; }
+  .level-group { grid-template-columns: minmax(0, 1fr); gap: 9px; padding-block: 14px; }
+  .level-group h2 { padding: 0; font-size: 17px; }
+  .level-routines { grid-template-columns: minmax(0, 1fr); }
+  .level-routines .routine-card { padding: 10px 13px; min-height: 61px; }
+  .level-adaptation .level-routines .routine-card { min-height: 65px; }
+  .site-footer { align-items: start; flex-direction: column; gap: 7px; }
+  .session-tools { gap: 7px; }
+  .exercise-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .exercise-heading h3 { font-size: clamp(20px, 6vw, 30px); }
+  .workout-heading .day-tabs a { min-width: 45px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-tools button, .level-routines .routine-card, .resume-session .button {
+    transition: transform 125ms var(--ease), color 125ms ease, background-color 125ms ease;
+  }
+  .catalog-tools button:active, .level-routines .routine-card:active, .resume-session .button:active { transform: scale(.985); }
+}
