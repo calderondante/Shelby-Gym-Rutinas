@@ -1,0 +1,68 @@
+{
+  "decoded": 312,
+  "accessibility": {
+    "/": {
+      "violations": [],
+      "manual": [
+        [
+          ".level-adaptation > .level-routines > .routine-card[data-route=\"\"] > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          "section[aria-labelledby=\"nivel-principiante\"] > .level-routines > .routine-card[data-route=\"\"]:nth-child(1) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          "section[aria-labelledby=\"nivel-principiante\"] > .level-routines > .routine-card[data-route=\"\"]:nth-child(2) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          "section[aria-labelledby=\"nivel-principiante\"] > .level-routines > .routine-card[data-route=\"\"]:nth-child(3) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          "section[aria-labelledby=\"nivel-intermedio\"] > .level-routines > .routine-card[data-route=\"\"]:nth-child(1) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          "section[aria-labelledby=\"nivel-intermedio\"] > .level-routines > .routine-card[data-route=\"\"]:nth-child(2) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          "section[aria-labelledby=\"nivel-intermedio\"] > .level-routines > .routine-card[data-route=\"\"]:nth-child(3) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          "section[aria-labelledby=\"nivel-intermedio-alto\"] > .level-routines > .routine-card[data-route=\"\"]:nth-child(1) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          "section[aria-labelledby=\"nivel-intermedio-alto\"] > .level-routines > .routine-card[data-route=\"\"]:nth-child(2) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          "section[aria-labelledby=\"nivel-intermedio-alto\"] > .level-routines > .routine-card[data-route=\"\"]:nth-child(3) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          ".routine-card[data-route=\"\"]:nth-child(4) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          ".routine-card[data-route=\"\"]:nth-child(5) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          "section[aria-labelledby=\"nivel-avanzado\"] > .level-routines > .routine-card[data-route=\"\"]:nth-child(1) > .plan-arrow[aria-hidden=\"true\"]"
+        ],
+        [
+          "section[aria-labelledby=\"nivel-avanzado\"] > .level-routines > .routine-card[data-route=\"\"]:nth-child(2) > .plan-arrow[aria-hidden=\"true\"]"
+        ]
+      ]
+    },
+    "/?rutina=rutina-femenina-2&dia=dia-1": {
+      "violations": [],
+      "manual": []
+    },
+    "/?rutina=rutina-masculina-3&dia=dia-1": {
+      "violations": [],
+      "manual": []
+    },
+    "/revision/": {
+      "violations": [],
+      "manual": [
+        [
+          "#note"
+        ]
+      ]
+    }
+  }
+}
