@@ -82,10 +82,25 @@ jobs:
           "$RUNNER_TEMP/shelby-institucional/bin/pip" install 'pillow>=11,<13' 'segno>=1.6,<2' 'reportlab>=4,<5' 'zxing-cpp>=2.3,<3' playwright==1.52.0
       - name: Verificar la publicación y generar los archivos institucionales
         run: |
-          "$RUNNER_TEMP/shelby-institucional/bin/python" scripts/material-institucional.py "$SHELBY_QA_URL"
+          informar_fallo() {
+            local registro detalle
+            registro=$(mktemp)
+            if "$@" > "$registro" 2>&1; then
+              cat "$registro"
+            else
+              cat "$registro"
+              detalle=$(tail -20 "$registro")
+              detalle=${detalle//%/%25}
+              detalle=${detalle//$'\r'/%0D}
+              detalle=${detalle//$'\n'/%0A}
+              printf '::error title=Verificación institucional::%s\n' "$detalle"
+              return 1
+            fi
+          }
+          informar_fallo "$RUNNER_TEMP/shelby-institucional/bin/python" scripts/material-institucional.py "$SHELBY_QA_URL"
           SHELBY_QA_URL=$(cat recursos-institucionales/URL-verificada.txt)
           export SHELBY_QA_URL
-          SHELBY_CHROMIUM="$(command -v google-chrome)" "$RUNNER_TEMP/shelby-institucional/bin/python" scripts/qa-review.py
+          SHELBY_CHROMIUM="$(command -v google-chrome)" informar_fallo "$RUNNER_TEMP/shelby-institucional/bin/python" scripts/qa-review.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: Shelby-Gym-material-institucional

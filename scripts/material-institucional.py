@@ -32,11 +32,14 @@ def verify_site(url):
 
     def compare(asset):
         endpoint = url + (asset[:-len('index.html')] if asset.endswith('index.html') else asset)
-        with urlopen(endpoint, timeout=20) as response:
-            if response.status != 200 or not response.url.startswith(url):
-                raise ValueError(f'No se pudo confirmar la URL pública de {asset}.')
-            if response.read() != (PUBLIC / asset).read_bytes():
-                raise ValueError(f'El sitio publicado tiene una edición distinta para {asset}.')
+        try:
+            with urlopen(endpoint, timeout=20) as response:
+                if response.status != 200 or not response.url.startswith(url):
+                    raise ValueError(f'No se pudo confirmar la URL pública de {asset}.')
+                if response.read() != (PUBLIC / asset).read_bytes():
+                    raise ValueError(f'El sitio publicado tiene una edición distinta para {asset}.')
+        except (URLError, TimeoutError) as error:
+            raise ValueError(f'Error al abrir {asset}: {error}') from error
     for asset in assets:
         compare(asset)
     with ThreadPoolExecutor(max_workers=8) as workers:
