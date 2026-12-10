@@ -2,14 +2,17 @@ const externalIcon = '<svg class="external-icon" aria-hidden="true" width="12" h
 const $ = (selector, root = document) => root.querySelector(selector);
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const progressKey = location.pathname.includes('/preview/catalogo-visual/')
+  ? 'shelby-rutinas-progress-preview-v1'
+  : 'shelby-rutinas-progress-v1';
 let catalog, library, category = 'todas', search = '', players = [], globalPaused = false;
 let renderedQuery = null;
 let saved = {}, canSave = true, undo = null;
-try { saved = JSON.parse(localStorage.getItem('shelby-rutinas-progress-v1') || '{}'); if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {}; }
+try { saved = JSON.parse(localStorage.getItem(progressKey) || '{}'); if (!saved || typeof saved !== 'object' || Array.isArray(saved)) saved = {}; }
 catch { canSave = false; }
 
 function persist() {
-  try { localStorage.setItem('shelby-rutinas-progress-v1', JSON.stringify(saved)); }
+  try { localStorage.setItem(progressKey, JSON.stringify(saved)); }
   catch { canSave = false; }
   const status = $('#save-status');
   if (status) status.textContent = canSave ? 'Tu avance se guarda en este dispositivo.' : 'Tu avance se conserva solo durante esta sesión.';
@@ -96,10 +99,9 @@ function render(focus = false) {
     $('#pause-all').textContent = globalPaused ? 'Reanudar demostraciones' : 'Pausar demostraciones';
     players.forEach((player) => player.refresh());
   };
-  players = [...view.querySelectorAll('[data-player]')].map((figure, index) => {
+  players = [...view.querySelectorAll('[data-player]')].map((figure) => {
     const e = day.exercises.find((e) => e.id === figure.dataset.player);
-    return makePlayer(figure, library.mapping[e.key].map((id) => movementFor(id, e.key)),
-      () => players[index + 1]?.preload());
+    return makePlayer(figure, library.mapping[e.key].map((id) => movementFor(id, e.key)));
   });
   updateProgress();
   if (focus) focusHeading('#workout-title');
@@ -140,7 +142,7 @@ function exerciseHTML(e, index, done) {
   </article></li>`;
 }
 
-function makePlayer(figure, movements, preloadNext) {
+function makePlayer(figure, movements) {
   let part = 0, frame = 0, direction = 1, visible = false;
   let paused = false, manualPlay = false, timer, stopped = false;
   let loadVersion = 0, sequence, ready = false, video, img;
@@ -155,6 +157,10 @@ function makePlayer(figure, movements, preloadNext) {
   const article = figure.closest('.exercise');
   const partSelect = $('.part-select', article);
   const current = () => movements[part];
+  const allowsPrefetch = () => {
+    const connection = navigator.connection;
+    return !document.hidden && !connection?.saveData && !connection?.effectiveType?.includes('2g');
+  };
   const canAnimate = () => visible && !document.hidden && !paused && !globalPaused && !gallery.open && (!reduced.matches || manualPlay);
   const positionName = (index) => current().phases?.[index] ??
     (index === 0 ? 'Inicio' : index === current().frames.length - 1 ? 'Final' : 'Recorrido');
@@ -248,8 +254,26 @@ function makePlayer(figure, movements, preloadNext) {
     return sequence;
   }
 
+  function scheduleFrame() {
+    const movement = current();
+    const last = movement.frames.length - 1;
+    const endpoint = frame === 0 || frame === last;
+    const delay = movement.photographic ? (endpoint ? 1650 : 1050) : 1150;
+    timer = setTimeout(() => {
+      if (!canAnimate()) return;
+      if (movement.cycle) {
+        showFrame((frame + 1) % movement.frames.length);
+      } else {
+        if (frame === 0) direction = 1;
+        if (frame === last) direction = -1;
+        showFrame(frame + direction);
+      }
+      scheduleFrame();
+    }, delay);
+  }
+
   function refresh() {
-    clearInterval(timer);
+    clearTimeout(timer);
     const playing = canAnimate();
     toggle.textContent = playing ? 'Pausar' : 'Reproducir';
     toggle.setAttribute('aria-label', `${playing ? 'Pausar' : 'Reproducir'} demostración de ${current().title}`);
@@ -270,11 +294,7 @@ function makePlayer(figure, movements, preloadNext) {
         }
       });
     } else {
-      timer = setInterval(() => {
-        if (frame === 0) direction = 1;
-        if (frame === current().frames.length - 1) direction = -1;
-        showFrame(frame + direction);
-      }, current().photographic ? 1550 : 1150);
+      scheduleFrame();
     }
   }
 
@@ -351,28 +371,31 @@ function makePlayer(figure, movements, preloadNext) {
   };
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting && entry.intersectionRatio >= .2;
-    if (visible) {
-      preload('high');
-      const connection = navigator.connection;
-      if (!connection?.saveData && !connection?.effectiveType?.includes('2g')) preloadNext();
-    }
+    if (visible) preload('high');
     refresh();
   }, { threshold: [0, .2] });
+  const nearObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || !allowsPrefetch() || !current().photographic || img.hasAttribute('src')) return;
+    preload('low');
+    void img.decode().catch(() => {});
+  }, { rootMargin: '0px 0px 380px 0px' });
   observer.observe(stage);
+  nearObserver.observe(stage);
   const motionChange = () => { manualPlay = false; refresh(); };
   reduced.addEventListener('change', motionChange);
   document.addEventListener('visibilitychange', refresh);
   configureStage();
-  return { preload, refresh, destroy() {
+  return { refresh, destroy() {
     stopped = true;
     loadVersion++;
-    clearInterval(timer);
+    clearTimeout(timer);
     if (video) {
       video.pause();
       video.removeAttribute('src');
       video.load();
     }
     observer.disconnect();
+    nearObserver.disconnect();
     reduced.removeEventListener('change', motionChange);
     document.removeEventListener('visibilitychange', refresh);
   } };

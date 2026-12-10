@@ -6,7 +6,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = os.environ.get('SHELBY_QA_URL', 'http://127.0.0.1:4175')
+BASE = os.environ.get('SHELBY_QA_URL', 'http://127.0.0.1:4175').rstrip('/')
 OUT = Path(os.environ.get('SHELBY_QA_OUTPUT', '/tmp/shelby-qa'))
 OUT.mkdir(parents=True, exist_ok=True)
 catalog = json.loads((ROOT / 'public/data/routines.json').read_text())
@@ -95,6 +95,12 @@ with sync_playwright() as p:
     assert player.locator('img').get_attribute('src') == before
     report['checks'].append('Pausa fuera de pantalla')
 
+    # Probar también las demos legadas con los archivos del catálogo local.
+    legacy_catalog = {**library, 'photographic': {}}
+    def legacy_media(request):
+        request.fulfill(json=legacy_catalog)
+
+    page.route('**/data/movements.json', legacy_media)
     # Sprite: un único panel visible, recorrido de ida y vuelta y control manual.
     legacy_routine = next(r for r in catalog['routines'] if r['id'] == 'rutina-masculina-2')
     page.goto(route(legacy_routine, legacy_routine['days'][1]), wait_until='networkidle')
@@ -129,6 +135,7 @@ with sync_playwright() as p:
     assert video.evaluate('(el)=>el.muted && el.loop && el.playsInline')
     report['checks'].append('MP4 del GIF original: reproducción, silencio y pausa')
 
+    page.unroute('**/data/movements.json', legacy_media)
     photos = library.get('photographic', {})
     if photos:
         context = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce', has_touch=True)

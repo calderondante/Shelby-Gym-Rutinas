@@ -1,0 +1,24 @@
+# Registro de generaciones visuales
+
+Las secuencias se aceptan tras revisar articulaciones, apoyos, agarre, equipo, recorrido y continuidad. La interpretación final de la técnica corresponde al entrenador.
+
+## Diez composiciones fuera de la selección del 2de3609
+
+| Movimiento | Problema observado | Resultado |
+| --- | --- | --- |
+| Remo en polea baja, primera toma | Las dos últimas poses apenas cambiaban. | Se integró la segunda toma en la fase anterior. |
+| Pantorrillas de pie, primera toma | Mostraba apoyo manual en vez de la máquina. | Se repitió con almohadillas y se integró. |
+| Peck deck, primera toma | El contacto de los antebrazos y la flexión de codo cambiaban durante el cierre. | Se integró la segunda toma. |
+| Apertura inclinada, primera toma | Cambiaba la flexión de codo y se parecía a un press. | Se integró la segunda toma. |
+| Press plano con barra, primera toma | La barra descendía hacia la cara. | Se repitió en tres cuartos con inicio sobre el pecho. |
+| Press plano con barra, segunda toma | El perfil ocultaba el segundo agarre y la barra parecía una mancuerna. | Se integró una tercera toma en el lote 6. |
+| Pullover con mancuerna | El codo se doblaba demasiado al llegar detrás de la cabeza. | Se integró una nueva toma con flexión leve y estable en el lote 6. |
+| Patada de tríceps | La rodilla en banco cambiaba la variante de pie. | Se integró la versión con ambos pies plantados en el lote 6. |
+| Curl en polea | La toma era de pie. La planilla pendiente indica ejecución sentada. | Se conserva pendiente el implemento y la configuración de la variante sentada. |
+| Patada de glúteos en máquina | Los brazos de palanca cambiaban de longitud entre poses. | Se solicitó otra toma de perfil, con pivote y palanca visibles. |
+
+## Lote 6
+
+- Patada de glúteos en máquina, primer reintento. El pivote quedó visible, pero la distancia al pedal todavía cambiaba entre fases.
+- Pantorrillas en prensa, primer intento. Se modificó la flexión de rodillas y no se veía con claridad que el talón quedaba libre.
+- Abdominal en banco declinado, primer intento. El anclaje de los tobillos no era claro y la toma inicial ya mostraba elevación de hombros.

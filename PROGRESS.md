@@ -94,6 +94,25 @@ Seis secuencias integradas después de revisar sostén, recorrido y corresponden
 
 **Próxima tarea.** Regenerar la patada de glúteos en máquina con una palanca fija y un punto de giro visible, y confirmar qué variantes describen «Abdominales» y «Elevación de piernas cortos en colchoneta» en la planilla. Esas variantes reúnen 28 apariciones y conservan sus demostraciones previas.
 
+## Lote 6
+
+Ocho secuencias integradas. Se resolvieron dos patrones de alias consultando la dosificación y el orden de la planilla. «Elevación de piernas + cortos en colchoneta» nombra dos ejercicios, separados por el signo más en el PDF. Se aplican las dos demostraciones existentes a sus 13 apariciones. En los días mixtos, «Press con mancuernas» aparece después del bloque de pecho y antes de vuelos laterales, dentro del bloque de hombros. «Press c/mancuernas» también se indica en un día dedicado a hombros.
+
+| Movimiento | ID |
+| --- | --- |
+| Pullover con mancuerna | `0079` |
+| Press plano con barra | `0042` |
+| Patada de tríceps de pie | `0204` |
+| Remo con mancuerna a un brazo | `original-remo` |
+| Prensa vertical a 90° | `shelby-prensa-vertical` |
+| Sentadilla hack en máquina | `0123` |
+| Dorsalera con agarre invertido | `0093` |
+| Press de hombros en máquina | `0003` |
+
+**Acumulado del lote 6:** 46 secuencias, 138 WebP, 200 de 301 entradas completas (66,4 %) y 2 parciales. Se retiraron las demostraciones asignadas por suposición a «Abdominales», «Flexiones en banco», «Tríceps flexiones en banco» y «Dorsalera baja». Sus prescripciones se conservan y las variantes deben confirmarse.
+
+Los intentos rechazados y sus motivos se detallan en [Generaciones visuales](docs/GENERACIONES_VISUALES.md).
+
 ## Agregar una secuencia
 
 Generar una hoja de 3 a 5 paneles con el mismo encuadre, atleta y equipo. Comprobar manualmente cada posición y cortar los paneles sin modificar los apoyos o el cuerpo. Guardar WebP de las mismas dimensiones en `public/media/fotorrealista/<id>/`. Registrar archivos, etiquetas, dimensiones, procedencia y alcance en `data/photographic-sequences.json`. Ejecutar `node scripts/build.mjs`, `node scripts/check.mjs` y el QA documentado en [README](README.md). Hacer commit y push del lote a `catalogo-visual`.

@@ -18,7 +18,8 @@
     "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente.",
     "keys": [
       "abdominales-en-colchoneta",
-      "abdominales-cortos-en-colchoneta"
+      "abdominales-cortos-en-colchoneta",
+      "elevacion-de-piernas-cortos-en-colchoneta"
     ]
   },
   "shelby-elevacion-piernas": {
@@ -39,7 +40,8 @@
     "source": "creditos.html#secuencias-fotorrealistas",
     "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente.",
     "keys": [
-      "elevacion-de-piernas-en-colchoneta"
+      "elevacion-de-piernas-en-colchoneta",
+      "elevacion-de-piernas-cortos-en-colchoneta"
     ]
   },
   "0205": {
@@ -323,7 +325,9 @@
     "keys": [
       "press-con-mancuerna-para-hombros",
       "press-c-mancuernas-vuelos-laterales",
-      "posterior-press-c-mancuernas"
+      "posterior-press-c-mancuernas",
+      "press-con-mancuernas",
+      "press-c-mancuernas"
     ]
   },
   "0010": {
@@ -703,5 +707,149 @@
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
     "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "0079": {
+    "frames": [
+      "media/fotorrealista/0079/1.webp",
+      "media/fotorrealista/0079/2.webp",
+      "media/fotorrealista/0079/3.webp"
+    ],
+    "phases": [
+      "Mancuerna sobre el pecho",
+      "Descenso intermedio",
+      "Mancuerna detrás de la cabeza"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "0042": {
+    "frames": [
+      "media/fotorrealista/0042/1.webp",
+      "media/fotorrealista/0042/2.webp",
+      "media/fotorrealista/0042/3.webp"
+    ],
+    "phases": [
+      "Barra junto al pecho",
+      "Empuje intermedio",
+      "Brazos extendidos"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "0204": {
+    "frames": [
+      "media/fotorrealista/0204/1.webp",
+      "media/fotorrealista/0204/2.webp",
+      "media/fotorrealista/0204/3.webp"
+    ],
+    "phases": [
+      "Codo flexionado",
+      "Extensión intermedia",
+      "Brazo extendido hacia atrás"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "original-remo": {
+    "frames": [
+      "media/fotorrealista/original-remo/1.webp",
+      "media/fotorrealista/original-remo/2.webp",
+      "media/fotorrealista/original-remo/3.webp"
+    ],
+    "phases": [
+      "Brazo extendido",
+      "Tirón intermedio",
+      "Mancuerna junto a las costillas"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-prensa-vertical": {
+    "frames": [
+      "media/fotorrealista/shelby-prensa-vertical/1.webp",
+      "media/fotorrealista/shelby-prensa-vertical/2.webp",
+      "media/fotorrealista/shelby-prensa-vertical/3.webp"
+    ],
+    "phases": [
+      "Rodillas flexionadas",
+      "Empuje vertical intermedio",
+      "Piernas casi extendidas"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "0123": {
+    "frames": [
+      "media/fotorrealista/0123/1.webp",
+      "media/fotorrealista/0123/2.webp",
+      "media/fotorrealista/0123/3.webp"
+    ],
+    "phases": [
+      "De pie en la máquina",
+      "Descenso intermedio",
+      "Parte baja de la sentadilla"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "0093": {
+    "frames": [
+      "media/fotorrealista/0093/1.webp",
+      "media/fotorrealista/0093/2.webp",
+      "media/fotorrealista/0093/3.webp"
+    ],
+    "phases": [
+      "Barra elevada",
+      "Tirón intermedio",
+      "Barra cerca del pecho"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "0003": {
+    "frames": [
+      "media/fotorrealista/0003/1.webp",
+      "media/fotorrealista/0003/2.webp",
+      "media/fotorrealista/0003/3.webp"
+    ],
+    "phases": [
+      "Empuñaduras junto a los hombros",
+      "Empuje intermedio",
+      "Brazos elevados"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
   }
 }
