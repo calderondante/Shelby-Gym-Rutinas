@@ -304,5 +304,22 @@
     "license": "Ilustración secuencial",
     "source": "creditos.html#ilustraciones-shelby",
     "provenance": "Creada con image_gen en esta tarea y revisada visualmente; tres posiciones sin interpolar anatomía."
+  },
+  "shelby-biceps-romana": {
+    "title": "Curl de bíceps con barra romana",
+    "steps": [
+      "Parate con la barra romana delante de los muslos y tomá sus asas paralelas con las palmas enfrentadas.",
+      "Flexioná los codos para subir la barra sin balancearte y bajala con control."
+    ],
+    "cue": "Conservá el agarre neutro y mantené los codos cerca del tronco.",
+    "frames": [
+      "media/fotorrealista/shelby-biceps-romana/1.webp",
+      "media/fotorrealista/shelby-biceps-romana/2.webp",
+      "media/fotorrealista/shelby-biceps-romana/3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
   }
 }

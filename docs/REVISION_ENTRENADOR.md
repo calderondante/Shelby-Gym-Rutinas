@@ -38,7 +38,6 @@ diferenciada; no se afirma que el entrenador haya hecho una revisión posterior 
 | Remo a caballo invertido | 19 | 1 |
 | Vuelos posteriores | 20 | 1 |
 | Femorales con barra | 20, 30, 36 | 3 |
-| Bíceps con romana | 21 | 1 |
 | Estocadas c/mancuernas y step | 22 | 1 |
 | Remo hammer | 22 | 1 |
 | Abductores y aductores c/multicaderas | 23 | 1 |
@@ -60,3 +59,7 @@ diferenciada; no se afirma que el entrenador haya hecho una revisión posterior 
 | Bíceps con barra Z (abierto y cerrado) | 37 | 1 |
 | Empuje | 37 | 1 |
 | Frontales + remo parado | 38 | 1 |
+
+## Secuencias fotorrealistas por confirmar
+
+- Bíceps con romana (página 21) se ilustra como curl de pie con asas paralelas. Confirmar que la barra y el agarre coinciden con los del gimnasio.

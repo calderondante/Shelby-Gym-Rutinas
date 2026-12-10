@@ -4,7 +4,7 @@ Rama de trabajo [catalogo-visual](https://github.com/calderondante/Shelby-Gym-Ru
 
 ## Inventario
 
-- La planilla conserva **14 rutinas, 40 sesiones y 301 entradas**. Hay **187 nombres normalizados**. De esos, 151 tienen una correspondencia en el catálogo de **77 movimientos canónicos**. Los 36 nombres sin correspondencia aparecen en 46 entradas y mantienen el seguimiento en [Revisión con el entrenador](docs/REVISION_ENTRENADOR.md).
+- La planilla conserva **14 rutinas, 40 sesiones y 301 entradas**. Hay **187 nombres normalizados**. De esos, 152 tienen una correspondencia en el catálogo de **78 movimientos canónicos**. Los 35 nombres sin correspondencia aparecen en 45 entradas y mantienen el seguimiento en [Revisión con el entrenador](docs/REVISION_ENTRENADOR.md).
 - Un movimiento puede aparecer con varios nombres. Una combinación puede requerir más de un movimiento. La cobertura completa exige una secuencia fotorrealista para cada componente de la entrada.
 - La correspondencia existente está en `data/aliases.json` y `data/combinations.json`. Las secuencias aprobadas en la revisión visual del proyecto se declaran por movimiento en `data/photographic-sequences.json`. El campo opcional `keys` limita la secuencia a variantes de la planilla identificadas con suficiente precisión.
 - “Elevación de piernas cortos en colchoneta”, “Abdominales” y “Flexiones en banco” conservan sus recursos previos. Confirmar la variante antes de extender las secuencias nuevas a esos nombres.
@@ -41,7 +41,27 @@ Cuatro secuencias integradas tras comprobar la trayectoria, el agarre y el equip
 
 **Acumulado:** 14 secuencias integradas y 42 imágenes WebP. Cobertura completa en **79 de 301 entradas (26,2 %)**, más 5 combinaciones parciales. La propuesta de pantorrillas de pie con apoyo manual se descartó porque el movimiento documentado usa una máquina con almohadillas.
 
-**Próximo lote.** Revisar el remo en polea baja, las pantorrillas de pie en máquina, el press de hombros, el peck deck y las variantes de elevación frontal. Confirmar con el entrenador los nombres ambiguos antes de asignar equipo o recorrido.
+## Lote 3
+
+Once secuencias integradas. «Bíceps con romana» se incorporó como un movimiento propio con barra de asas paralelas. El agarre y el implemento se incluyen en la revisión pendiente del entrenador. Se mantuvo separado de la variante con banco Scott.
+
+| Movimiento | ID |
+| --- | --- |
+| Remo en polea baja | `0025` |
+| Pantorrillas de pie en máquina | `0282` |
+| Press de hombros con mancuernas | `0012` |
+| Elevación frontal con mancuernas | `0010` |
+| Elevación frontal con barra | `0007` |
+| Curl martillo alternado | `0213` |
+| Press inclinado con barra | `0043` |
+| Peso muerto con barra | `0099` |
+| Inclinación lateral con mancuerna | `0294` |
+| Extensión de tríceps con mancuerna de pie | `0198` |
+| Curl de bíceps con barra romana | `shelby-biceps-romana` |
+
+**Acumulado:** 25 secuencias integradas y 75 imágenes WebP. Cobertura completa en **119 de 301 entradas (39,5 %)**, más 4 combinaciones parciales. Las correspondencias ambiguas conservan los recursos previos hasta confirmar la variante. El press de hombros se limita a la indicación expresa de hombros y a las combinaciones que lo especifican por contexto.
+
+**Próximo lote.** Revisar peck deck, apertura inclinada, tirón al pecho con triángulo, remo con dos mancuernas y sentadilla sumo con disco. Repetir las propuestas que alteren el ángulo de codos, equipamiento o apoyos.
 
 ## Agregar una secuencia
 
