@@ -134,7 +134,7 @@ function exerciseHTML(e, index, done) {
   return `<li><article class="exercise ${done ? 'is-done' : ''}" id="${e.id}" aria-labelledby="${e.id}-title">
     <header class="exercise-heading"><div class="exercise-name"><span class="number">${String(index + 1).padStart(2, '0')}</span><div><p class="eyebrow">${known && ids.length > 1 ? 'COMBINACIÓN · EN EL ORDEN DE LA PLANILLA' : 'EJERCICIO'} ${index + 1}</p><h3 id="${e.id}-title">${escape(e.name)}</h3></div></div><label class="done-control"><input type="checkbox" value="${e.id}" ${done ? 'checked' : ''} aria-label="Marcar ${escape(e.name)} como hecho"><span>Hecho</span></label></header>
     <div class="dose-strip">${prescriptionHTML(e.prescription)}<div class="rest"><span>Descanso</span><strong>${e.rest ? 'Sin descanso' : 'Consultar'}</strong><small>${e.rest ? 'Indicado en la planilla' : 'No indicado en la planilla'}</small></div></div>
-    ${known ? `<div class="exercise-layout"><figure class="demonstration" data-player="${e.id}"><div class="visual-stage"></div><figcaption><span class="phase">Posición inicial</span><div class="player-controls"><button type="button" class="step-back" aria-label="Posición anterior">←</button><button type="button" class="play-toggle">Reproducir</button><button type="button" class="step-forward" aria-label="Posición siguiente">→</button></div></figcaption><details class="frame-gallery" hidden><summary>Ver todas las posiciones</summary><ol></ol></details><p class="media-error" role="status" hidden>No se pudo cargar la demostración. Consultá las indicaciones o volvé a intentar con el botón de reproducción.</p></figure><div class="instructions">${ids.length > 1 ? `<label class="part-label">Movimiento de la combinación<select class="part-select" data-for="${e.id}">${ids.map((id, i) => `<option value="${i}">${i + 1}. ${escape(library.movements[id].title)}</option>`).join('')}</select></label>` : ''}<h4>Cómo hacerlo</h4><p class="movement-title">${escape(movement.title)}</p><ol class="movement-steps">${movement.steps.map((step) => `<li>${escape(step)}</li>`).join('')}</ol><p class="cue"><strong>Prestá atención</strong><span>${escape(movement.cue)}</span></p><p class="attribution small">${escape(movement.author)} · ${escape(movement.license)}<br><a href="creditos.html">Fuente y créditos ${externalIcon}</a></p></div></div>` : `<div class="pending-media"><span class="pending-icon" aria-hidden="true">${externalIcon}</span><div><h4>Demostración por completar</h4><p>La planilla indica “${escape(e.name)}”. Conservamos el ejercicio y su dosis; falta una secuencia que corresponda a esta variante.</p><p>Pedí al entrenador que te muestre el recorrido antes de hacerlo.</p></div></div>`}
+    ${known ? `<div class="exercise-layout"><figure class="demonstration" data-player="${e.id}"><div class="visual-stage"></div><figcaption><span class="phase">Posición inicial</span><div class="player-controls"><button type="button" class="step-back" aria-label="Posición anterior">Anterior</button><button type="button" class="play-toggle">Reproducir</button><button type="button" class="step-forward" aria-label="Posición siguiente">Siguiente</button></div></figcaption><span class="sr-only manual-phase" role="status"></span><details class="frame-gallery" hidden><summary>Ver todas las posiciones</summary><ol></ol></details><p class="media-error" role="status" hidden>No se pudo cargar la demostración. Consultá las indicaciones o volvé a intentar con el botón de reproducción.</p></figure><div class="instructions">${ids.length > 1 ? `<label class="part-label">Movimiento de la combinación<select class="part-select" data-for="${e.id}">${ids.map((id, i) => `<option value="${i}">${i + 1}. ${escape(library.movements[id].title)}</option>`).join('')}</select></label>` : ''}<h4>Cómo hacerlo</h4><p class="movement-title">${escape(movement.title)}</p><ol class="movement-steps">${movement.steps.map((step) => `<li>${escape(step)}</li>`).join('')}</ol><p class="cue"><strong>Prestá atención</strong><span>${escape(movement.cue)}</span></p><p class="attribution small">${escape(movement.author)} · ${escape(movement.license)}<br><a href="creditos.html">Fuente y créditos ${externalIcon}</a></p></div></div>` : `<div class="pending-media"><span class="pending-icon" aria-hidden="true">${externalIcon}</span><div><h4>Demostración por completar</h4><p>La planilla indica “${escape(e.name)}”. Conservamos el ejercicio y su dosis; falta una secuencia que corresponda a esta variante.</p><p>Pedí al entrenador que te muestre el recorrido antes de hacerlo.</p></div></div>`}
     <details class="source-details"><summary>Ver indicación original · página ${e.page}</summary><p><strong>${escape(e.name)}</strong><br>Repeticiones: ${escape(e.prescription)}</p><a href="source/RUTINAS.pdf#page=${e.page}" target="_blank" rel="noopener">Abrir esta página del PDF ${externalIcon}</a></details>
   </article></li>`;
 }
@@ -148,6 +148,7 @@ function makePlayer(figure, movements, preloadNext) {
   const previous = $('.step-back', figure);
   const next = $('.step-forward', figure);
   const phase = $('.phase', figure);
+  const manualPhase = $('.manual-phase', figure);
   const gallery = $('.frame-gallery', figure);
   const error = $('.media-error', figure);
   const article = figure.closest('.exercise');
@@ -172,6 +173,7 @@ function makePlayer(figure, movements, preloadNext) {
     sequence = null;
     ready = false;
     error.hidden = true;
+    manualPhase.textContent = '';
     const movement = current();
     const oldVideo = video;
     if (oldVideo) {
@@ -292,14 +294,24 @@ function makePlayer(figure, movements, preloadNext) {
     const version = loadVersion;
     if (!await load() || version !== loadVersion || stopped) return;
     if (video) {
-      const { currentTime, duration } = video;
-      if (Number.isFinite(duration) && duration > 0) {
-        video.currentTime = (currentTime + delta * duration / 4 + duration) % duration;
+      const active = video;
+      const seek = () => {
+        if (active !== video || stopped) return;
+        const { currentTime, duration } = active;
+        if (Number.isFinite(duration) && duration > 0) {
+          active.currentTime = (currentTime + delta * duration / 4 + duration) % duration;
+        }
+      };
+      if (active.readyState >= 1) seek();
+      else {
+        active.preload = 'metadata';
+        active.addEventListener('loadedmetadata', seek, { once: true });
       }
       return;
     }
     const count = current().frames.length;
     showFrame((frame + delta + count) % count);
+    manualPhase.textContent = phase.textContent;
   }
 
   previous.onclick = () => step(-1);

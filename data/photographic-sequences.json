@@ -188,5 +188,80 @@
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
     "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "0223": {
+    "frames": [
+      "media/fotorrealista/0223/1.webp",
+      "media/fotorrealista/0223/2.webp",
+      "media/fotorrealista/0223/3.webp"
+    ],
+    "phases": [
+      "Mancuernas a los costados",
+      "Flexión unilateral intermedia",
+      "Mancuerna cerca del hombro"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "0206": {
+    "frames": [
+      "media/fotorrealista/0206/1.webp",
+      "media/fotorrealista/0206/2.webp",
+      "media/fotorrealista/0206/3.webp"
+    ],
+    "phases": [
+      "Codos flexionados",
+      "Extensión intermedia",
+      "Manos cerca de los muslos"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "0279": {
+    "frames": [
+      "media/fotorrealista/0279/1.webp",
+      "media/fotorrealista/0279/2.webp",
+      "media/fotorrealista/0279/3.webp"
+    ],
+    "phases": [
+      "Talones bajos",
+      "Elevación intermedia",
+      "Talones elevados"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "shelby-lat-pecho": {
+    "frames": [
+      "media/fotorrealista/shelby-lat-pecho/1.webp",
+      "media/fotorrealista/shelby-lat-pecho/2.webp",
+      "media/fotorrealista/shelby-lat-pecho/3.webp"
+    ],
+    "phases": [
+      "Brazos elevados",
+      "Tirón intermedio",
+      "Barra cerca del pecho"
+    ],
+    "width": 640,
+    "height": 640,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente.",
+    "keys": [
+      "dorsalera-alta-al-pecho"
+    ]
   }
 }

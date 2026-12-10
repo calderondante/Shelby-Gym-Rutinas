@@ -28,7 +28,20 @@ Rama de trabajo [catalogo-visual](https://github.com/calderondante/Shelby-Gym-Ru
 
 La revisión comparó postura, articulaciones, agarres, equipo y continuidad de los paneles con las indicaciones del catálogo. Las secuencias incorporadas quedan pendientes de revisión de un entrenador. La primera propuesta de remo en polea baja se descartó por escasa diferencia entre las dos últimas posiciones.
 
-**Próximo lote.** Revisar dorsalera al pecho, curl alternado, tríceps con soga y pantorrillas en máquina. Después priorizar los movimientos canónicos por apariciones y confirmar con el entrenador los nombres ambiguos antes de asignar equipo o recorrido.
+## Lote 2
+
+Cuatro secuencias integradas tras comprobar la trayectoria, el agarre y el equipo. Las siete entradas de adaptación ya tienen secuencia fotorrealista.
+
+| Movimiento | ID |
+| --- | --- |
+| Dorsalera alta al pecho | `shelby-lat-pecho` |
+| Curl alternado con mancuernas | `0223` |
+| Tríceps con soga en polea | `0206` |
+| Pantorrillas sentado en máquina | `0279` |
+
+**Acumulado:** 14 secuencias integradas y 42 imágenes WebP. Cobertura completa en **79 de 301 entradas (26,2 %)**, más 5 combinaciones parciales. La propuesta de pantorrillas de pie con apoyo manual se descartó porque el movimiento documentado usa una máquina con almohadillas.
+
+**Próximo lote.** Revisar el remo en polea baja, las pantorrillas de pie en máquina, el press de hombros, el peck deck y las variantes de elevación frontal. Confirmar con el entrenador los nombres ambiguos antes de asignar equipo o recorrido.
 
 ## Agregar una secuencia
 

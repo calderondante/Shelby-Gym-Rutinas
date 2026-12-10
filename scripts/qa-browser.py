@@ -96,7 +96,9 @@ with sync_playwright() as p:
     report['checks'].append('Pausa fuera de pantalla')
 
     # Sprite: un único panel visible, recorrido de ida y vuelta y control manual.
-    sprite = page.locator('.sequence-window').last
+    legacy_routine = next(r for r in catalog['routines'] if r['id'] == 'rutina-masculina-1')
+    page.goto(route(legacy_routine, legacy_routine['days'][1]), wait_until='networkidle')
+    sprite = page.locator('.sequence-window').first
     sprite.scroll_into_view_if_needed()
     figure = sprite.locator('..').locator('..')
     page.wait_for_timeout(1300)
