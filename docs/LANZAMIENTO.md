@@ -2,6 +2,8 @@
 
 La guía es un sitio estático. Cloudflare Pages puede servir `public/` directamente desde `catalogo-visual`. La herramienta del entrenador queda en `/revision/` y se verifica junto con el catálogo. GitHub Pages también conserva las rutas `/preview/catalogo-visual/` y `/preview/entrenador/` en su propio alojamiento.
 
+La versión institucional se publicó por carga directa el 10 de diciembre de 2026. GitHub Actions comprobó con Chromium el catálogo, las 312 imágenes WebP y la navegación desde la dirección de producción. [Sitio público](https://shelby-gym-rutinas.pages.dev/) · [Revisión del entrenador](https://shelby-gym-rutinas.pages.dev/revision/) · [Verificación](https://github.com/calderondante/Shelby-Gym-Rutinas/actions/runs/48641337384) · [QR y carteles](https://raw.githubusercontent.com/calderondante/Shelby-Gym-Rutinas/5caf9a0c1d1c95a065fe81e0e3af7cf233ff2548/Shelby-Gym-QR-y-Carteles.zip)
+
 ## Alta en Cloudflare Pages
 
 1. Abrí [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) en la cuenta de Shelby Gym. Si ya hay un proyecto Pages para `calderondante/Shelby-Gym-Rutinas`, abrí su configuración.
