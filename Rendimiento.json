@@ -1,0 +1,202 @@
+[
+  {
+    "label": "Adaptación",
+    "id": "rutina-de-adaptacion-para-hombres-y-mujeres",
+    "day": "sesion",
+    "entries": 7,
+    "port": 4194,
+    "initial_media_bytes": 39117,
+    "initial_photo_requests": 0,
+    "after_media_bytes": 63089,
+    "decode_ms": 54,
+    "raf_max_gap_ms": 17,
+    "runs": [
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 63089
+        },
+        "decode_ms": 76,
+        "raf_max_gap_ms": 17
+      },
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 63089
+        },
+        "decode_ms": 21,
+        "raf_max_gap_ms": 17
+      },
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 63089
+        },
+        "decode_ms": 54,
+        "raf_max_gap_ms": 33
+      }
+    ]
+  },
+  {
+    "label": "Adaptación",
+    "id": "rutina-de-adaptacion-para-hombres-y-mujeres",
+    "day": "sesion",
+    "entries": 7,
+    "port": 4193,
+    "initial_media_bytes": 39117,
+    "initial_photo_requests": 0,
+    "after_media_bytes": 63089,
+    "decode_ms": 29,
+    "raf_max_gap_ms": 17,
+    "runs": [
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 63089
+        },
+        "decode_ms": 29,
+        "raf_max_gap_ms": 17
+      },
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 63089
+        },
+        "decode_ms": 18,
+        "raf_max_gap_ms": 17
+      },
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 63089
+        },
+        "decode_ms": 31,
+        "raf_max_gap_ms": 17
+      }
+    ]
+  },
+  {
+    "label": "Sesión más larga",
+    "id": "rutina-masculina-2",
+    "day": "dia-1",
+    "entries": 13,
+    "port": 4194,
+    "initial_media_bytes": 39117,
+    "initial_photo_requests": 0,
+    "after_media_bytes": 72117,
+    "decode_ms": 38,
+    "raf_max_gap_ms": 17,
+    "runs": [
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 72117
+        },
+        "decode_ms": 35,
+        "raf_max_gap_ms": 17
+      },
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 72117
+        },
+        "decode_ms": 60,
+        "raf_max_gap_ms": 17
+      },
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 72117
+        },
+        "decode_ms": 38,
+        "raf_max_gap_ms": 17
+      }
+    ]
+  },
+  {
+    "label": "Sesión más larga",
+    "id": "rutina-masculina-2",
+    "day": "dia-1",
+    "entries": 13,
+    "port": 4193,
+    "initial_media_bytes": 39117,
+    "initial_photo_requests": 0,
+    "after_media_bytes": 72117,
+    "decode_ms": 28,
+    "raf_max_gap_ms": 17,
+    "runs": [
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 72117
+        },
+        "decode_ms": 36,
+        "raf_max_gap_ms": 17
+      },
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 72117
+        },
+        "decode_ms": 28,
+        "raf_max_gap_ms": 17
+      },
+      {
+        "initial": {
+          "photos": 0,
+          "media": 39117
+        },
+        "after": {
+          "photos": 1,
+          "media": 72117
+        },
+        "decode_ms": 27,
+        "raf_max_gap_ms": 33
+      }
+    ]
+  }
+]

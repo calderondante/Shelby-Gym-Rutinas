@@ -1,0 +1,25 @@
+{
+  "decoded": 312,
+  "accessibility": {
+    "/": {
+      "violations": [],
+      "manual": []
+    },
+    "/?rutina=rutina-femenina-2&dia=dia-1": {
+      "violations": [],
+      "manual": []
+    },
+    "/?rutina=rutina-masculina-3&dia=dia-1": {
+      "violations": [],
+      "manual": []
+    },
+    "/revision/": {
+      "violations": [],
+      "manual": [
+        [
+          "#note"
+        ]
+      ]
+    }
+  }
+}
