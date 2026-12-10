@@ -1,18 +1,23 @@
 """QA funcional. Requiere playwright de desarrollo y Chromium, no son dependencias del sitio."""
 import json
 import os
+import re
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get('SHELBY_QA_URL', 'http://127.0.0.1:4175')
 OUT = Path(os.environ.get('SHELBY_QA_OUTPUT', '/tmp/shelby-qa'))
 OUT.mkdir(parents=True, exist_ok=True)
 catalog = json.loads((ROOT / 'public/data/routines.json').read_text())
+library = json.loads((ROOT / 'public/data/movements.json').read_text())
 report = {'engine': 'Chromium headless', 'physicalDevices': False, 'viewports': [], 'sessions': 0, 'checks': []}
 
 def route(routine, day):
     return BASE + '/?rutina=' + routine['id'] + '&dia=' + day['id']
+
+def hero_dimensions(image):
+    return image.evaluate('(el) => [el.naturalWidth, el.naturalHeight]')
 
 def no_overflow(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Overflow horizontal'
@@ -53,6 +58,7 @@ with sync_playwright() as p:
     page.goto(route(routine, routine['days'][0]), wait_until='networkidle')
     first = page.locator('.done-control input').first
     first.check()
+    assert page.locator('#next-exercise').get_attribute('href') == '#' + routine['days'][0]['exercises'][1]['id']
     page.reload(wait_until='networkidle')
     assert page.locator('.done-control input').first.is_checked()
     page.get_by_role('button', name='Reiniciar día', exact=True).click()
@@ -65,8 +71,9 @@ with sync_playwright() as p:
     player.scroll_into_view_if_needed()
     page.wait_for_function('document.querySelector("[data-player] .play-toggle").textContent === "Pausar"')
     before = player.locator('img').get_attribute('src')
-    page.wait_for_timeout(1250)
-    assert player.locator('img').get_attribute('src') != before
+    page.wait_for_function(
+        'previous => document.querySelector("[data-player] .visual-stage img").getAttribute("src") !== previous',
+        arg=before, timeout=6000)
     player.locator('.play-toggle').click()
     before = player.locator('img').get_attribute('src')
     page.wait_for_timeout(1250)
@@ -120,6 +127,56 @@ with sync_playwright() as p:
     assert video.evaluate('(el)=>el.muted && el.loop && el.playsInline')
     report['checks'].append('MP4 del GIF original: reproducción, silencio y pausa')
 
+    photos = library.get('photographic', {})
+    if photos:
+        context = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce', has_touch=True)
+        photo_page = context.new_page()
+        requests = []
+        photo_page.on('request', lambda request: requests.append(request.url))
+        photo_page.on('pageerror', lambda error: errors.append(str(error)))
+        candidates = [
+            (routine, day, exercise, photo)
+            for routine in catalog['routines']
+            for day in routine['days']
+            for exercise in day['exercises']
+            for ids in [library['mapping'].get(exercise['key'], [])] if len(ids) == 1
+            for photo in [photos.get(ids[0])]
+            if photo and (not photo.get('keys') or exercise['key'] in photo['keys'])
+        ]
+        for photo_routine, photo_day, exercise, photo in candidates:
+            photo_page.goto(route(photo_routine, photo_day), wait_until='networkidle')
+            assert not any('/fotorrealista/' in url for url in requests)
+            player = photo_page.locator(f'[data-player="{exercise["id"]}"]')
+            player.locator('.visual-stage').scroll_into_view_if_needed()
+            image = player.locator('.visual-stage img')
+            expect(image).to_have_attribute('src', photo['frames'][0])
+            image.evaluate('(el)=>el.decode()')
+            assert image.get_attribute('src') == photo['frames'][0]
+            assert hero_dimensions(image) == [photo['width'], photo['height']]
+            for url in requests:
+                assert not any(url.endswith(frame) for frame in photo['frames'][1:])
+            player.get_by_role('button', name='Posición siguiente').focus()
+            photo_page.keyboard.press('Enter')
+            expect(image).to_have_attribute('src', photo['frames'][1])
+            player.get_by_role('button', name='Posición anterior').click()
+            expect(image).to_have_attribute('src', photo['frames'][0])
+            player.get_by_text('Ver todas las posiciones').click()
+            expect(player.locator('.frame-gallery li')).to_have_count(len(photo['frames']))
+            for frame_image in player.locator('.frame-gallery img').all():
+                frame_image.evaluate('(el)=>el.decode()')
+            player.locator('.play-toggle').click()
+            expect(image).to_have_attribute('src', photo['frames'][1])
+            player.locator('.play-toggle').click()
+            photo_page.wait_for_timeout(1700)
+            assert image.get_attribute('src') == photo['frames'][1]
+            no_overflow(photo_page)
+            photo_page.screenshot(path=str(OUT / 'secuencia-fotorrealista-390.png'))
+            break
+        else:
+            raise AssertionError('Falta un ejercicio con secuencia fotorrealista para verificar')
+        context.close()
+        report['checks'].append('Secuencia fotorrealista: carga diferida, movimiento reducido, teclado, galería y pausa')
+
     for width in [375, 390, 768, 1024, 1440]:
         page.set_viewport_size({'width': width, 'height': 900})
         page.goto(BASE, wait_until='networkidle')
@@ -132,7 +189,8 @@ with sync_playwright() as p:
         no_overflow(page)
         for figure in page.locator('[data-player]').all():
             figure.scroll_into_view_if_needed()
-            for image in figure.locator('img').all():
+            for image in figure.locator('.visual-stage img').all():
+                expect(image).to_have_attribute('src', re.compile('.+'))
                 image.evaluate('(el)=>el.decode()')
         page.emulate_media(reduced_motion='reduce')
         page.screenshot(path=str(OUT / f'day-{width}.png'), full_page=True)

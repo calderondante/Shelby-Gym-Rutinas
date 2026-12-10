@@ -12,6 +12,7 @@ Object.assign(library.mapping, read('data/combinations.json'));
 for (const [name, ids] of Object.entries(library.mapping)) {
   for (const id of ids) if (!library.movements[id]) throw new Error(`Falta demostración ${id} para ${name}`);
 }
+library.photographic = read('data/photographic-sequences.json');
 write('public/data/movements.json', library);
 const entries = read('public/data/routines.json').routines.flatMap((r) => r.days.flatMap((d) => d.exercises));
 write('docs/MEDIOS_PENDIENTES.json', Object.fromEntries(entries.filter((e) => !library.mapping[e.key]).map((e) => [e.key, e.name])));

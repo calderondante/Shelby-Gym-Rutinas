@@ -14,7 +14,7 @@ OUT.mkdir(exist_ok=True)
 catalog = json.loads((PUBLIC / 'data/routines.json').read_text())
 library = json.loads((PUBLIC / 'data/movements.json').read_text())
 paths = {'images/shelby-reference.jpg', 'source/RUTINAS.pdf', 'licenses/everkinetic-CC-BY-SA-4.0.txt', 'data/movements.json'}
-for movement in library['movements'].values():
+for movement in (*library['movements'].values(), *library.get('photographic', {}).values()):
     paths.update(movement.get('frames', []))
     paths.update(filter(None, [movement.get('video'), movement.get('poster')]))
 assets = {}
@@ -51,7 +51,7 @@ for (const [path, asset] of Object.entries(embedded.assets)) {
   const bytes = Uint8Array.from(atob(asset.base64), (c) => c.charCodeAt(0));
   demoUrls[path] = URL.createObjectURL(new Blob([bytes], {type: asset.mime}));
 }
-for (const movement of Object.values(embedded.library.movements)) {
+for (const movement of [...Object.values(embedded.library.movements), ...Object.values(embedded.library.photographic ?? {})]) {
   if (movement.frames) movement.frames = movement.frames.map((path) => demoUrls[path]);
   if (movement.video) movement.video = demoUrls[movement.video];
   if (movement.poster) movement.poster = demoUrls[movement.poster];

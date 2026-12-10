@@ -59,13 +59,17 @@ function render(focus = false) {
     <section class="wrap session" aria-labelledby="day-title">
       <div class="session-heading"><div><p class="eyebrow">${escape(dayName)}</p><h2 id="day-title">${escape(day.title)}</h2></div><a class="source-link" href="source/RUTINAS.pdf#page=${day.page}" target="_blank" rel="noopener">Ver planilla ${externalIcon}<span>Página ${day.page} · PDF</span></a></div>
       <details class="warmup"><summary><span><span class="warmup-icon" aria-hidden="true">${externalIcon}</span> Precalentamiento</span><span class="warmup-time">30 min <span aria-hidden="true">＋</span></span></summary><p>${escape(routine.warmup)}</p><p class="muted small">Indicación de la planilla original del gimnasio.</p></details>
-      <div class="session-tools"><div><p id="progress-label" class="progress-label" aria-live="polite"></p><progress id="progress" max="${day.exercises.length}" value="0" aria-label="Ejercicios marcados como hechos"></progress><p class="small muted" id="save-status"></p></div><div class="session-actions"><button class="text-button" id="pause-all">${globalPaused ? 'Reanudar demostraciones' : 'Pausar demostraciones'}</button><button class="text-button" id="reset-day">Reiniciar día</button><button class="text-button" id="undo-reset" hidden>Deshacer reinicio</button></div></div>
+      <div class="session-tools"><div><p id="progress-label" class="progress-label" aria-live="polite"></p><progress id="progress" max="${day.exercises.length}" value="0" aria-label="Ejercicios marcados como hechos"></progress><p class="small muted" id="save-status"></p></div><div class="session-actions"><a class="text-button" id="next-exercise">Ir al próximo pendiente</a><button class="text-button" id="pause-all">${globalPaused ? 'Reanudar demostraciones' : 'Pausar demostraciones'}</button><button class="text-button" id="reset-day">Reiniciar día</button><button class="text-button" id="undo-reset" hidden>Deshacer reinicio</button></div></div>
       <nav class="exercise-index" aria-label="Ir a un ejercicio"><ol>${day.exercises.map((e, i) => `<li><a href="#${e.id}"><span>${String(i + 1).padStart(2, '0')}</span>${escape(e.name)}</a></li>`).join('')}</ol></nav>
       <ol class="exercise-list">${day.exercises.map((e, i) => exerciseHTML(e, i, completed.has(e.id))).join('')}</ol>
       <div class="session-end"><p id="finish-status" aria-live="polite"></p><a class="button" href="${routine.days[day.number] ? address(routine, routine.days[day.number]) : '?'}" data-route>${routine.days[day.number] ? 'Ver día siguiente →' : 'Volver a las rutinas →'}</a></div>
     </section>`;
   $('#routine-select').addEventListener('change', (event) => { const r = catalog.routines.find((r) => r.id === event.target.value); go(address(r, r.days[0])); });
   function updateProgress() {
+    const remaining = day.exercises.find((exercise) => !completed.has(exercise.id));
+    const nextExercise = $('#next-exercise');
+    nextExercise.hidden = !remaining;
+    if (remaining) nextExercise.href = `#${remaining.id}`;
     $('#progress').value = completed.size;
     $('#progress-label').textContent = `${completed.size} de ${day.exercises.length} ejercicios marcados`;
     $('#finish-status').textContent = completed.size === day.exercises.length ? 'Día marcado como completo. Buen trabajo.' : 'A tu ritmo. Marcá cada ejercicio cuando lo termines.';
@@ -91,9 +95,10 @@ function render(focus = false) {
     $('#pause-all').textContent = globalPaused ? 'Reanudar demostraciones' : 'Pausar demostraciones';
     players.forEach((player) => player.refresh());
   };
-  view.querySelectorAll('[data-player]').forEach((figure) => {
+  players = [...view.querySelectorAll('[data-player]')].map((figure, index) => {
     const e = day.exercises.find((e) => e.id === figure.dataset.player);
-    players.push(makePlayer(figure, library.mapping[e.key].map((id) => library.movements[id])));
+    return makePlayer(figure, library.mapping[e.key].map((id) => movementFor(id, e.key)),
+      () => players[index + 1]?.preload());
   });
   updateProgress();
   if (focus) focusHeading('#workout-title');
@@ -115,108 +120,249 @@ function prescriptionHTML(raw) {
   if (series) return `<div class="complex-dose"><span>${series.length} series · repeticiones en orden</span><strong>${series.map(escape).join(' · ')}</strong><small class="dose-help">Una serie con cada cantidad de repeticiones.</small></div>`;
   return `<div class="complex-dose"><span>Series y repeticiones · según planilla</span><strong>${escape(raw)}</strong></div>`;
 }
+function movementFor(id, key) {
+  const movement = library.movements[id];
+  const photo = library.photographic?.[id];
+  if (!photo || (photo.keys && !photo.keys.includes(key))) return movement;
+  return { ...movement, ...photo, photographic: true, sprite: false, video: null, poster: null };
+}
+
 function exerciseHTML(e, index, done) {
   const ids = library.mapping[e.key];
   const known = ids && ids.length;
-  const movement = known ? library.movements[ids[0]] : null;
+  const movement = known ? movementFor(ids[0], e.key) : null;
   return `<li><article class="exercise ${done ? 'is-done' : ''}" id="${e.id}" aria-labelledby="${e.id}-title">
     <header class="exercise-heading"><div class="exercise-name"><span class="number">${String(index + 1).padStart(2, '0')}</span><div><p class="eyebrow">${known && ids.length > 1 ? 'COMBINACIÓN · EN EL ORDEN DE LA PLANILLA' : 'EJERCICIO'} ${index + 1}</p><h3 id="${e.id}-title">${escape(e.name)}</h3></div></div><label class="done-control"><input type="checkbox" value="${e.id}" ${done ? 'checked' : ''} aria-label="Marcar ${escape(e.name)} como hecho"><span>Hecho</span></label></header>
     <div class="dose-strip">${prescriptionHTML(e.prescription)}<div class="rest"><span>Descanso</span><strong>${e.rest ? 'Sin descanso' : 'Consultar'}</strong><small>${e.rest ? 'Indicado en la planilla' : 'No indicado en la planilla'}</small></div></div>
-    ${known ? `<div class="exercise-layout"><figure class="demonstration" data-player="${e.id}"><div class="visual-stage">${movement.video ? `<video muted loop playsinline preload="none" poster="${movement.poster}" aria-label="Demostración de ${escape(movement.title)}"></video>` : `<img src="${movement.frames[0]}" width="640" height="640" alt="${escape(movement.title)}: posición inicial" loading="lazy">`}</div><figcaption><span class="phase">Posición inicial</span><div class="player-controls"><button type="button" class="play-toggle" aria-label="Pausar demostración de ${escape(e.name)}">Pausar</button><button type="button" class="step-forward" aria-label="Ver la posición siguiente de ${escape(e.name)}">Paso siguiente →</button></div></figcaption><p class="media-error" role="status" hidden>No se pudo cargar la demostración. Consultá las indicaciones y volvé a intentar al recargar.</p></figure><div class="instructions">${ids.length > 1 ? `<label class="part-label">Movimiento de la combinación<select class="part-select" data-for="${e.id}">${ids.map((id, i) => `<option value="${i}">${i + 1}. ${escape(library.movements[id].title)}</option>`).join('')}</select></label>` : ''}<h4>Cómo hacerlo</h4><p class="movement-title">${escape(movement.title)}</p><ol class="movement-steps">${movement.steps.map((step) => `<li>${escape(step)}</li>`).join('')}</ol><p class="cue"><strong>Prestá atención</strong><span>${escape(movement.cue)}</span></p><p class="attribution small">${escape(movement.author)} · ${escape(movement.license)}<br><a href="creditos.html">Fuente y créditos ${externalIcon}</a></p></div></div>` : `<div class="pending-media"><span class="pending-icon" aria-hidden="true">${externalIcon}</span><div><h4>Demostración por completar</h4><p>La planilla indica “${escape(e.name)}”. Conservamos el ejercicio y su dosis; falta una secuencia que corresponda a esta variante.</p><p>Pedí al entrenador que te muestre el recorrido antes de hacerlo.</p></div></div>`}
+    ${known ? `<div class="exercise-layout"><figure class="demonstration" data-player="${e.id}"><div class="visual-stage"></div><figcaption><span class="phase">Posición inicial</span><div class="player-controls"><button type="button" class="step-back" aria-label="Posición anterior">←</button><button type="button" class="play-toggle">Reproducir</button><button type="button" class="step-forward" aria-label="Posición siguiente">→</button></div></figcaption><details class="frame-gallery" hidden><summary>Ver todas las posiciones</summary><ol></ol></details><p class="media-error" role="status" hidden>No se pudo cargar la demostración. Consultá las indicaciones o volvé a intentar con el botón de reproducción.</p></figure><div class="instructions">${ids.length > 1 ? `<label class="part-label">Movimiento de la combinación<select class="part-select" data-for="${e.id}">${ids.map((id, i) => `<option value="${i}">${i + 1}. ${escape(library.movements[id].title)}</option>`).join('')}</select></label>` : ''}<h4>Cómo hacerlo</h4><p class="movement-title">${escape(movement.title)}</p><ol class="movement-steps">${movement.steps.map((step) => `<li>${escape(step)}</li>`).join('')}</ol><p class="cue"><strong>Prestá atención</strong><span>${escape(movement.cue)}</span></p><p class="attribution small">${escape(movement.author)} · ${escape(movement.license)}<br><a href="creditos.html">Fuente y créditos ${externalIcon}</a></p></div></div>` : `<div class="pending-media"><span class="pending-icon" aria-hidden="true">${externalIcon}</span><div><h4>Demostración por completar</h4><p>La planilla indica “${escape(e.name)}”. Conservamos el ejercicio y su dosis; falta una secuencia que corresponda a esta variante.</p><p>Pedí al entrenador que te muestre el recorrido antes de hacerlo.</p></div></div>`}
     <details class="source-details"><summary>Ver indicación original · página ${e.page}</summary><p><strong>${escape(e.name)}</strong><br>Repeticiones: ${escape(e.prescription)}</p><a href="source/RUTINAS.pdf#page=${e.page}" target="_blank" rel="noopener">Abrir esta página del PDF ${externalIcon}</a></details>
   </article></li>`;
 }
 
-function makePlayer(figure, movements) {
-  let part = 0, frame = 0, direction = 1, visible = false, ready = false, paused = false, manualPlay = false, timer = null, disposed = false;
-  let loadVersion = 0;
-  const toggle = $('.play-toggle', figure), next = $('.step-forward', figure), phase = $('.phase', figure);
-  const video = $('video', figure);
-  let img = $('img', figure);
+function makePlayer(figure, movements, preloadNext) {
+  let part = 0, frame = 0, direction = 1, visible = false;
+  let paused = false, manualPlay = false, timer, stopped = false;
+  let loadVersion = 0, sequence, ready = false, video, img;
+  const stage = $('.visual-stage', figure);
+  const toggle = $('.play-toggle', figure);
+  const previous = $('.step-back', figure);
+  const next = $('.step-forward', figure);
+  const phase = $('.phase', figure);
+  const gallery = $('.frame-gallery', figure);
+  const error = $('.media-error', figure);
   const article = figure.closest('.exercise');
   const partSelect = $('.part-select', article);
   const current = () => movements[part];
-  const mayPlay = () => ready && visible && !document.hidden && !paused && !globalPaused && (!reduced.matches || manualPlay);
-  function displayType() {
-    if (video) return;
-    const stage = $('.visual-stage', figure);
-    stage.innerHTML = current().sprite ? '<div class="sequence-window"><img width="2172" height="724" alt=""></div>' : '<img width="640" height="640" alt="">';
-    img = $('img', figure);
+  const canAnimate = () => visible && !document.hidden && !paused && !globalPaused && !gallery.open && (!reduced.matches || manualPlay);
+  const positionName = (index) => current().phases?.[index] ??
+    (index === 0 ? 'Inicio' : index === current().frames.length - 1 ? 'Final' : 'Recorrido');
+
+  function showFrame(index, loadImage = true) {
+    frame = index;
+    const movement = current();
+    const name = positionName(frame);
+    phase.textContent = `${frame + 1} / ${movement.frames.length} · ${name}`;
+    img.alt = `${movement.title}: ${name.toLowerCase()}`;
+    if (loadImage) img.src = movement.frames[frame];
+    if (movement.sprite) img.style.transform = `translateX(-${frame * 100 / movement.frames.length}%)`;
   }
-  function showFrame() {
-    const name = frame === 0 ? 'Inicio' : (frame === current().frames.length - 1 ? 'Final' : 'Recorrido');
-    if (img) {
-      img.src = current().frames[frame]; img.alt = `${current().title}: ${name.toLowerCase()}`;
-      img.style.transform = current().sprite ? `translateX(-${frame * 100 / current().frames.length}%)` : '';
+
+  function configureStage() {
+    loadVersion++;
+    sequence = null;
+    ready = false;
+    error.hidden = true;
+    const movement = current();
+    const oldVideo = video;
+    if (oldVideo) {
+      oldVideo.pause();
+      oldVideo.removeAttribute('src');
+      oldVideo.load();
     }
-    phase.textContent = video ? 'Movimiento en bucle' : `${frame + 1} / ${current().frames.length} · ${name}`;
+    stage.classList.toggle('photo-stage', !!movement.photographic);
+    gallery.hidden = !movement.photographic;
+    gallery.open = false;
+    $('ol', gallery).replaceChildren();
+    if (movement.video) {
+      stage.innerHTML = '<video muted loop playsinline preload="none"></video>';
+      video = $('video', stage);
+      video.setAttribute('aria-label', `Demostración de ${movement.title}`);
+      video.addEventListener('error', () => { error.hidden = false; });
+      img = null;
+      phase.textContent = 'Movimiento en bucle';
+    } else {
+      const width = movement.sprite ? 2172 : movement.width ?? 640;
+      const height = movement.sprite ? 724 : movement.height ?? 640;
+      const image = `<img width="${width}" height="${height}" alt="" decoding="async">`;
+      stage.innerHTML = movement.sprite ? `<div class="sequence-window">${image}</div>` : image;
+      video = null;
+      img = $('img', stage);
+      if (!movement.photographic) img.loading = 'lazy';
+      stage.style.setProperty('--frame-ratio', `${width} / ${height}`);
+      direction = 1;
+      showFrame(0, !movement.photographic);
+    }
+    refresh();
   }
-  function advance() {
-    frame += direction;
-    if (frame === current().frames.length - 1 || frame === 0) direction *= -1;
-    showFrame();
+
+  function preload(priority = 'low') {
+    if (video && !video.poster) video.poster = current().poster;
+    if (img && !img.hasAttribute('src')) {
+      img.fetchPriority = priority;
+      img.src = current().frames[frame];
+    }
   }
+
   async function load() {
-    if (ready || disposed) return;
-    const version = ++loadVersion;
-    try {
-      if (video) {
-        if (!video.getAttribute('src')) { video.src = current().video; video.load(); }
-      } else {
-        await Promise.all(current().frames.map((src) => { const image = new Image(); image.src = src; return image.decode(); }));
-      }
-      if (disposed || version !== loadVersion) return;
-      ready = true; $('.media-error', figure).hidden = true; refresh();
-    } catch {
-      if (!disposed) { $('.media-error', figure).hidden = false; toggle.disabled = true; next.disabled = true; }
+    preload('auto');
+    if (ready) return true;
+    if (video) {
+      if (!video.hasAttribute('src')) video.src = current().video;
+      ready = true;
+      return true;
     }
+    if (sequence) return sequence;
+    const version = loadVersion;
+    sequence = Promise.all([...new Set(current().frames)].map((src) => {
+      const image = new Image();
+      image.src = src;
+      return image.decode();
+    })).then(() => {
+      if (stopped || version !== loadVersion) return false;
+      ready = true;
+      error.hidden = true;
+      refresh();
+      return true;
+    }, () => {
+      if (!stopped && version === loadVersion) {
+        sequence = null;
+        error.hidden = false;
+        paused = true;
+        refresh();
+      }
+      return false;
+    });
+    return sequence;
   }
+
   function refresh() {
-    clearInterval(timer); timer = null;
-    const playing = mayPlay();
+    clearInterval(timer);
+    const playing = canAnimate();
     toggle.textContent = playing ? 'Pausar' : 'Reproducir';
     toggle.setAttribute('aria-label', `${playing ? 'Pausar' : 'Reproducir'} demostración de ${current().title}`);
-    toggle.setAttribute('aria-pressed', String(playing));
+    if (!playing) {
+      video?.pause();
+      return;
+    }
+    if (!ready) {
+      void load().then((loaded) => { if (loaded && video && !stopped) refresh(); });
+      return;
+    }
     if (video) {
-      if (playing) video.play().catch(() => { paused = true; refresh(); });
-      else video.pause();
-    } else if (playing) {
-      timer = setInterval(advance, 1150);
+      const active = video;
+      active.play().catch(() => {
+        if (active === video && canAnimate()) {
+          paused = true;
+          refresh();
+        }
+      });
+    } else {
+      timer = setInterval(() => {
+        if (frame === 0) direction = 1;
+        if (frame === current().frames.length - 1) direction = -1;
+        showFrame(frame + direction);
+      }, current().photographic ? 1550 : 1150);
     }
   }
+
   toggle.onclick = () => {
-    if (mayPlay()) { paused = true; }
-    else { paused = false; manualPlay = true; if (globalPaused) { globalPaused = false; $('#pause-all').textContent = 'Pausar demostraciones'; players.forEach((player) => player.refresh()); } }
-    load(); refresh();
-  };
-  next.onclick = () => {
-    paused = true;
-    if (video && Number.isFinite(video.duration)) video.currentTime = (video.currentTime + video.duration / 4) % video.duration;
-    else if (img && ready) advance();
+    paused = canAnimate();
+    if (!paused) {
+      manualPlay = true;
+      gallery.open = false;
+      if (globalPaused) $('#pause-all').click();
+      if (!visible) void load();
+    }
     refresh();
   };
+
+  async function step(delta) {
+    paused = true;
+    refresh();
+    const version = loadVersion;
+    if (!await load() || version !== loadVersion || stopped) return;
+    if (video) {
+      const { currentTime, duration } = video;
+      if (Number.isFinite(duration) && duration > 0) {
+        video.currentTime = (currentTime + delta * duration / 4 + duration) % duration;
+      }
+      return;
+    }
+    const count = current().frames.length;
+    showFrame((frame + delta + count) % count);
+  }
+
+  previous.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  gallery.addEventListener('toggle', () => {
+    if (!gallery.open) return;
+    paused = true;
+    refresh();
+    const list = $('ol', gallery);
+    if (list.childElementCount) return;
+    current().frames.forEach((src, index) => {
+      const name = positionName(index);
+      const item = document.createElement('li');
+      const thumbnail = new Image(current().width, current().height);
+      thumbnail.loading = 'lazy';
+      thumbnail.decoding = 'async';
+      thumbnail.src = src;
+      thumbnail.alt = `${current().title}: ${name.toLowerCase()}`;
+      const label = document.createElement('span');
+      label.textContent = `${index + 1}. ${name}`;
+      item.append(thumbnail, label);
+      list.append(item);
+    });
+  });
+
   if (partSelect) partSelect.onchange = () => {
-    part = Number(partSelect.value); frame = 0; direction = 1; ready = false; manualPlay = false;
-    const m = current(); $('.movement-title', article).textContent = m.title;
-    $('.movement-steps', article).innerHTML = m.steps.map((step) => `<li>${escape(step)}</li>`).join('');
-    $('.cue span', article).textContent = m.cue;
-    $('.attribution', article).innerHTML = `${escape(m.author)} · ${escape(m.license)}<br><a href="creditos.html">Fuente y créditos ${externalIcon}</a>`;
-    displayType(); showFrame(); refresh(); load();
+    part = Number(partSelect.value);
+    manualPlay = false;
+    const movement = current();
+    $('.movement-title', article).textContent = movement.title;
+    $('.movement-steps', article).innerHTML = movement.steps.map((step) => `<li>${escape(step)}</li>`).join('');
+    $('.cue span', article).textContent = movement.cue;
+    $('.attribution', article).innerHTML = `${escape(movement.author)} · ${escape(movement.license)}<br><a href="creditos.html">Fuente y créditos ${externalIcon}</a>`;
+    configureStage();
+    if (visible) preload();
   };
-  const observer = new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting && entries[0].intersectionRatio >= .2;
-    if (visible) load();
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= .2;
+    if (visible) {
+      preload('high');
+      const connection = navigator.connection;
+      if (!connection?.saveData && !connection?.effectiveType?.includes('2g')) preloadNext();
+    }
     refresh();
   }, { threshold: [0, .2] });
-  observer.observe(figure);
+  observer.observe(stage);
   const motionChange = () => { manualPlay = false; refresh(); };
   reduced.addEventListener('change', motionChange);
   document.addEventListener('visibilitychange', refresh);
-  if (video) video.addEventListener('error', () => { $('.media-error', figure).hidden = false; });
-  if (current().sprite) displayType();
-  if (!video) showFrame();
-  refresh();
-  return { refresh, destroy() { disposed = true; loadVersion++; clearInterval(timer); if (video) { video.pause(); video.removeAttribute('src'); video.load(); } observer.disconnect(); reduced.removeEventListener('change', motionChange); document.removeEventListener('visibilitychange', refresh); } };
+  configureStage();
+  return { preload, refresh, destroy() {
+    stopped = true;
+    loadVersion++;
+    clearInterval(timer);
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    observer.disconnect();
+    reduced.removeEventListener('change', motionChange);
+    document.removeEventListener('visibilitychange', refresh);
+  } };
 }
 
 document.addEventListener('click', (event) => {

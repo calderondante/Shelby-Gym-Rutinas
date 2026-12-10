@@ -44,5 +44,32 @@ for (const movement of Object.values(media.movements)) {
     if (file.endsWith('.svg')) assert(!/<script|<foreignObject|\bonload=|\bonerror=|https?:\/\//i.test(read(`public/${file}`).replace(/xmlns="http:\/\/www.w3.org\/2000\/svg"/, '')), `SVG activo: ${file}`);
   }
 }
+const photos = media.photographic ?? {};
+assert.deepEqual(photos, JSON.parse(read('data/photographic-sequences.json')), 'Regenerá el catálogo con node scripts/build.mjs');
+const generatedFiles = new Set();
+for (const [id, photo] of Object.entries(photos)) {
+  assert(media.movements[id], `Movimiento fotorrealista desconocido: ${id}`);
+  assert(photo.frames.length >= 3 && photo.frames.length <= 5);
+  assert.equal(photo.phases.length, photo.frames.length);
+  assert(photo.phases.every((phase) => typeof phase === 'string' && phase.trim()));
+  assert(Number.isInteger(photo.width) && photo.width > 0 && Number.isInteger(photo.height) && photo.height > 0);
+  assert(photo.author && photo.license && photo.source && photo.provenance);
+  assert(Object.keys(media.mapping).some((key) => media.mapping[key].includes(id) && (!photo.keys || photo.keys.includes(key))));
+  for (const key of photo.keys ?? []) assert(media.mapping[key]?.includes(id), `Variante sin correspondencia: ${key}`);
+  for (const file of photo.frames) {
+    assert(file.startsWith(`media/fotorrealista/${id}/`) && file.endsWith('.webp'));
+    assert(!generatedFiles.has(file), `Fotograma duplicado: ${file}`);
+    generatedFiles.add(file);
+    const bytes = readFileSync(resolve(root, 'public', file));
+    assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', file);
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', file);
+    assert(bytes.length <= 100_000, `Fotograma supera 100 kB: ${file}`);
+  }
+}
+const coveredBy = (entry) => (media.mapping[entry.key] ?? []).filter((id) =>
+  photos[id] && (!photos[id].keys || photos[id].keys.includes(entry.key)));
+const full = entries.filter((entry) => coveredBy(entry).length && coveredBy(entry).length === media.mapping[entry.key].length);
+const partial = entries.filter((entry) => coveredBy(entry).length && coveredBy(entry).length < media.mapping[entry.key].length);
 assert(existsSync(resolve(root, 'public/source/RUTINAS.pdf')));
 console.log(`Contenido válido: 14 rutinas, 40 sesiones, ${entries.length} entradas; ${entries.filter((e) => media.mapping[e.key]).length} con demostración.`);
+console.log(`Catálogo fotorrealista: ${Object.keys(photos).length} secuencias, ${generatedFiles.size} imágenes, ${full.length} entradas completas y ${partial.length} combinaciones parciales.`);
