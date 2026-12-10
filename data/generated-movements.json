@@ -338,5 +338,90 @@
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
     "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-prensa-45-abierta": {
+    "title": "Prensa de piernas a 45° con base abierta",
+    "steps": [
+      "Apoyá la espalda y la pelvis y separá los pies sobre la plataforma.",
+      "Flexioná las rodillas en la dirección de los pies y empujá con toda la planta para volver."
+    ],
+    "cue": "Ajustá los topes y la amplitud con el entrenador.",
+    "frames": [
+      "media/fotorrealista/shelby-prensa-45-abierta/1.webp",
+      "media/fotorrealista/shelby-prensa-45-abierta/2.webp",
+      "media/fotorrealista/shelby-prensa-45-abierta/3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-smith-abierta": {
+    "title": "Sentadilla en Smith con base abierta",
+    "steps": [
+      "Ubicá la barra guiada sobre la espalda alta y separá los pies más allá del ancho de caderas.",
+      "Flexioná caderas y rodillas y empujá el piso para volver a subir."
+    ],
+    "cue": "Las rodillas siguen la dirección de los pies. Ajustá los topes con el entrenador.",
+    "frames": [
+      "media/fotorrealista/shelby-smith-abierta/1.webp",
+      "media/fotorrealista/shelby-smith-abierta/2.webp",
+      "media/fotorrealista/shelby-smith-abierta/3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-smith-cerrada": {
+    "title": "Sentadilla en Smith con base estrecha",
+    "steps": [
+      "Ubicá la barra guiada sobre la espalda alta y colocá los pies aproximadamente al ancho de caderas.",
+      "Descendé flexionando caderas y rodillas y subí con ambos talones apoyados."
+    ],
+    "cue": "Ajustá la separación y los topes con el entrenador.",
+    "frames": [
+      "media/fotorrealista/shelby-smith-cerrada/1.webp",
+      "media/fotorrealista/shelby-smith-cerrada/2.webp",
+      "media/fotorrealista/shelby-smith-cerrada/3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-ez-abierto": {
+    "title": "Curl con barra Z y agarre abierto",
+    "steps": [
+      "Tomá las secciones exteriores de la barra Z con las palmas hacia arriba.",
+      "Flexioná ambos codos para elevar la barra y bajala con control."
+    ],
+    "cue": "Evitá balancear el tronco o levantar los hombros.",
+    "frames": [
+      "media/fotorrealista/shelby-ez-abierto/1.webp",
+      "media/fotorrealista/shelby-ez-abierto/2.webp",
+      "media/fotorrealista/shelby-ez-abierto/3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+  },
+  "shelby-ez-cerrado": {
+    "title": "Curl con barra Z y agarre cerrado",
+    "steps": [
+      "Tomá las secciones interiores de la barra Z con las palmas hacia arriba.",
+      "Flexioná ambos codos para elevar la barra y bajala con control."
+    ],
+    "cue": "Elegí un agarre cómodo para las muñecas.",
+    "frames": [
+      "media/fotorrealista/shelby-ez-cerrado/1.webp",
+      "media/fotorrealista/shelby-ez-cerrado/2.webp",
+      "media/fotorrealista/shelby-ez-cerrado/3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
   }
 }

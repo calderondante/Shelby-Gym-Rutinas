@@ -54,5 +54,17 @@
   "espinales-en-colchoneta-twister": [
     "0105",
     "shelby-twister"
+  ],
+  "prensa-45-abierto-y-cerrado": [
+    "shelby-prensa-45-abierta",
+    "0143"
+  ],
+  "sentadilla-c-guia-abierto-y-cerrado": [
+    "shelby-smith-abierta",
+    "shelby-smith-cerrada"
+  ],
+  "biceps-con-barra-z-abierto-y-cerrado": [
+    "shelby-ez-abierto",
+    "shelby-ez-cerrado"
   ]
 }

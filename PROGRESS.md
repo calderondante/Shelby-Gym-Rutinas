@@ -129,6 +129,14 @@ Once secuencias integradas. El giro en disco usa cuatro fotogramas en orden cíc
 
 **Acumulado del lote 8:** 68 secuencias, 205 WebP, 228 de 301 entradas completas (75,7 %) y 2 parciales. La suite de Chromium pasó las 40 sesiones en cinco anchos.
 
+## Lote 9
+
+Once secuencias integradas. La sentadilla guiada, la prensa a 45° y el curl con barra Z muestran por separado las variantes abiertas y cerradas indicadas en la planilla. El nuevo encuadre de la patada de glúteos muestra la palanca y su pivote de forma consistente.
+
+- `shelby-gluteos-maquina`, `shelby-lat-nuca`, `0143`, `shelby-prensa-45-abierta`, `shelby-smith-abierta`, `shelby-smith-cerrada`, `shelby-ez-abierto`, `shelby-ez-cerrado`, `0056`, `0053` y `0182`.
+
+**Acumulado del lote 9:** 79 secuencias, 238 WebP, 247 de 301 entradas completas (82,1 %) y 1 parcial. Chromium decodificó los 238 archivos y axe-core pasó en las cuatro rutas comprobadas.
+
 ## Agregar una secuencia
 
 Generar una hoja de 3 a 5 paneles con el mismo encuadre, atleta y equipo. Comprobar manualmente cada posición y cortar los paneles sin modificar los apoyos o el cuerpo. Guardar WebP de las mismas dimensiones en `public/media/fotorrealista/<id>/`. Registrar archivos, etiquetas, dimensiones, procedencia y alcance en `data/photographic-sequences.json`. Ejecutar `node scripts/build.mjs`, `node scripts/check.mjs` y el QA documentado en [README](README.md). Hacer commit y push del lote a `catalogo-visual`.

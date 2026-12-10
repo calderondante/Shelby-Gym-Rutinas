@@ -33,3 +33,9 @@ Las secuencias se aceptan tras revisar articulaciones, apoyos, agarre, equipo, r
 ## Lote 8
 
 - Estocada, primera toma de cuatro paneles. El pie trasero cambia de lugar al bajar. Se pidió un nuevo encuadre que use una referencia fija en el piso.
+
+## Lote 9
+
+- Dorsalera a la nuca, primera toma en tres cuartos. Se eligió la nueva toma posterior porque distingue mejor el agarre, el eje corporal y las tres posiciones de la barra.
+- Pantorrillas en prensa, segundo intento. El talón quedó libre, pero la postura mantuvo una flexión de rodilla mucho mayor que la variante que se quería representar.
+- Dominada abierta, segundo intento. La barra seguía ocultando parte del mentón en la fase alta.
