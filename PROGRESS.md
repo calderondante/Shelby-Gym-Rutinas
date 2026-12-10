@@ -121,6 +121,14 @@ Once secuencias integradas para hombros, pecho, espalda baja, cadera y brazos. S
 
 **Acumulado del lote 7:** 57 secuencias, 171 WebP, 216 de 301 entradas completas (71,8 %) y 2 parciales. Chromium decodificó los 171 archivos. Axe-core volvió a pasar en las cuatro rutas revisadas.
 
+## Lote 8
+
+Once secuencias integradas. El giro en disco usa cuatro fotogramas en orden cíclico para mostrar el centro y ambos lados. La selección conserva fases bien diferenciadas, continuidad de apoyo y una pausa más larga en los extremos del recorrido.
+
+- `0105`, `0183`, `0236`, `shelby-femoral-polea`, `shelby-frances-polea`, `shelby-prensa-horizontal`, `shelby-elevacion-pelvis-maquina`, `shelby-martillo-sentado`, `shelby-remo-polea-abierto`, `shelby-abduccion-polea` y `shelby-twister`.
+
+**Acumulado del lote 8:** 68 secuencias, 205 WebP, 228 de 301 entradas completas (75,7 %) y 2 parciales. La suite de Chromium pasó las 40 sesiones en cinco anchos.
+
 ## Agregar una secuencia
 
 Generar una hoja de 3 a 5 paneles con el mismo encuadre, atleta y equipo. Comprobar manualmente cada posición y cortar los paneles sin modificar los apoyos o el cuerpo. Guardar WebP de las mismas dimensiones en `public/media/fotorrealista/<id>/`. Registrar archivos, etiquetas, dimensiones, procedencia y alcance en `data/photographic-sequences.json`. Ejecutar `node scripts/build.mjs`, `node scripts/check.mjs` y el QA documentado en [README](README.md). Hacer commit y push del lote a `catalogo-visual`.

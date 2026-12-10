@@ -29,3 +29,7 @@ Las secuencias se aceptan tras revisar articulaciones, apoyos, agarre, equipo, r
 - Dominada abierta, primera toma. El mentón no superaba la barra.
 - Hiperextensión, primera toma. Las dos posiciones de mayor elevación eran casi iguales.
 - Tríceps cruzado, primera toma. El brazo superior rotaba hacia el pecho en el descenso.
+
+## Lote 8
+
+- Estocada, primera toma de cuatro paneles. El pie trasero cambia de lugar al bajar. Se pidió un nuevo encuadre que use una referencia fija en el piso.

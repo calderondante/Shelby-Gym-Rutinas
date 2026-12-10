@@ -2919,6 +2919,207 @@
       "license": "Recurso propio",
       "source": "creditos.html#secuencias-fotorrealistas",
       "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "0105": {
+      "frames": [
+        "media/fotorrealista/0105/1.webp",
+        "media/fotorrealista/0105/2.webp",
+        "media/fotorrealista/0105/3.webp"
+      ],
+      "phases": [
+        "Boca abajo en la colchoneta",
+        "Despegue suave",
+        "Brazos y piernas ligeramente elevados"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "0183": {
+      "frames": [
+        "media/fotorrealista/0183/1.webp",
+        "media/fotorrealista/0183/2.webp",
+        "media/fotorrealista/0183/3.webp"
+      ],
+      "phases": [
+        "Barra sobre el pecho",
+        "Flexión intermedia",
+        "Barra cerca de la cabeza"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "0236": {
+      "frames": [
+        "media/fotorrealista/0236/1.webp",
+        "media/fotorrealista/0236/2.webp",
+        "media/fotorrealista/0236/3.webp"
+      ],
+      "phases": [
+        "Brazos casi extendidos",
+        "Flexión intermedia",
+        "Empuñaduras elevadas"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "shelby-femoral-polea": {
+      "frames": [
+        "media/fotorrealista/shelby-femoral-polea/1.webp",
+        "media/fotorrealista/shelby-femoral-polea/2.webp",
+        "media/fotorrealista/shelby-femoral-polea/3.webp"
+      ],
+      "phases": [
+        "Pierna extendida",
+        "Flexión intermedia",
+        "Talón elevado"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "shelby-frances-polea": {
+      "frames": [
+        "media/fotorrealista/shelby-frances-polea/1.webp",
+        "media/fotorrealista/shelby-frances-polea/2.webp",
+        "media/fotorrealista/shelby-frances-polea/3.webp"
+      ],
+      "phases": [
+        "Codos flexionados detrás de la cabeza",
+        "Extensión intermedia",
+        "Brazos extendidos hacia delante"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "shelby-prensa-horizontal": {
+      "frames": [
+        "media/fotorrealista/shelby-prensa-horizontal/1.webp",
+        "media/fotorrealista/shelby-prensa-horizontal/2.webp",
+        "media/fotorrealista/shelby-prensa-horizontal/3.webp"
+      ],
+      "phases": [
+        "Rodillas flexionadas",
+        "Empuje intermedio",
+        "Piernas casi extendidas"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "shelby-elevacion-pelvis-maquina": {
+      "frames": [
+        "media/fotorrealista/shelby-elevacion-pelvis-maquina/1.webp",
+        "media/fotorrealista/shelby-elevacion-pelvis-maquina/2.webp",
+        "media/fotorrealista/shelby-elevacion-pelvis-maquina/3.webp"
+      ],
+      "phases": [
+        "Pelvis baja",
+        "Elevación intermedia",
+        "Pelvis elevada"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "shelby-martillo-sentado": {
+      "frames": [
+        "media/fotorrealista/shelby-martillo-sentado/1.webp",
+        "media/fotorrealista/shelby-martillo-sentado/2.webp",
+        "media/fotorrealista/shelby-martillo-sentado/3.webp"
+      ],
+      "phases": [
+        "Mancuernas a los lados",
+        "Flexión simultánea intermedia",
+        "Mancuernas a la altura de los hombros"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "shelby-remo-polea-abierto": {
+      "frames": [
+        "media/fotorrealista/shelby-remo-polea-abierto/1.webp",
+        "media/fotorrealista/shelby-remo-polea-abierto/2.webp",
+        "media/fotorrealista/shelby-remo-polea-abierto/3.webp"
+      ],
+      "phases": [
+        "Brazos extendidos",
+        "Tirón intermedio",
+        "Barra cerca del abdomen"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "shelby-abduccion-polea": {
+      "frames": [
+        "media/fotorrealista/shelby-abduccion-polea/1.webp",
+        "media/fotorrealista/shelby-abduccion-polea/2.webp",
+        "media/fotorrealista/shelby-abduccion-polea/3.webp"
+      ],
+      "phases": [
+        "Pies juntos",
+        "Separación intermedia",
+        "Pierna separada"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "shelby-twister": {
+      "frames": [
+        "media/fotorrealista/shelby-twister/1.webp",
+        "media/fotorrealista/shelby-twister/2.webp",
+        "media/fotorrealista/shelby-twister/3.webp",
+        "media/fotorrealista/shelby-twister/4.webp"
+      ],
+      "phases": [
+        "Posición central",
+        "Giro hacia la izquierda",
+        "Regreso al centro",
+        "Giro hacia la derecha"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente.",
+      "cycle": true
     }
   }
 }
