@@ -321,5 +321,22 @@
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
     "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+  },
+  "shelby-romano-scott": {
+    "title": "Curl Scott con barra romana",
+    "steps": [
+      "Sentate con ambos brazos sobre el banco Scott y tomá las asas paralelas de la barra romana con las palmas enfrentadas.",
+      "Flexioná los codos para levantar la barra y bajala con control, conservando el apoyo de los brazos."
+    ],
+    "cue": "Ajustá la altura del asiento para evitar levantar los hombros durante el recorrido.",
+    "frames": [
+      "media/fotorrealista/shelby-romano-scott/1.webp",
+      "media/fotorrealista/shelby-romano-scott/2.webp",
+      "media/fotorrealista/shelby-romano-scott/3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
   }
 }

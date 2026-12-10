@@ -113,6 +113,14 @@ Ocho secuencias integradas. Se resolvieron dos patrones de alias consultando la 
 
 Los intentos rechazados y sus motivos se detallan en [Generaciones visuales](docs/GENERACIONES_VISUALES.md).
 
+## Lote 7
+
+Once secuencias integradas para hombros, pecho, espalda baja, cadera y brazos. Se incorporó el **Curl Scott con barra romana** como movimiento propio y se mantuvo separado del curl de pie. Los apoyos internos distinguen la máquina de aducción de la de abducción.
+
+- `0005`, `0030`, `0156`, `0157`, `0220`, `0237`, `shelby-romano-scott`, `0004`, `0017`, `0054`, `0107`.
+
+**Acumulado del lote 7:** 57 secuencias, 171 WebP, 216 de 301 entradas completas (71,8 %) y 2 parciales. Chromium decodificó los 171 archivos. Axe-core volvió a pasar en las cuatro rutas revisadas.
+
 ## Agregar una secuencia
 
 Generar una hoja de 3 a 5 paneles con el mismo encuadre, atleta y equipo. Comprobar manualmente cada posición y cortar los paneles sin modificar los apoyos o el cuerpo. Guardar WebP de las mismas dimensiones en `public/media/fotorrealista/<id>/`. Registrar archivos, etiquetas, dimensiones, procedencia y alcance en `data/photographic-sequences.json`. Ejecutar `node scripts/build.mjs`, `node scripts/check.mjs` y el QA documentado en [README](README.md). Hacer commit y push del lote a `catalogo-visual`.

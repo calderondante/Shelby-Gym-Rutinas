@@ -22,3 +22,10 @@ Las secuencias se aceptan tras revisar articulaciones, apoyos, agarre, equipo, r
 - Patada de glúteos en máquina, primer reintento. El pivote quedó visible, pero la distancia al pedal todavía cambiaba entre fases.
 - Pantorrillas en prensa, primer intento. Se modificó la flexión de rodillas y no se veía con claridad que el talón quedaba libre.
 - Abdominal en banco declinado, primer intento. El anclaje de los tobillos no era claro y la toma inicial ya mostraba elevación de hombros.
+
+## Lote 7
+
+- Aperturas plana y declinada, primeras tomas. La flexión de codos cambiaba entre posiciones y convertía parte del recorrido en press.
+- Dominada abierta, primera toma. El mentón no superaba la barra.
+- Hiperextensión, primera toma. Las dos posiciones de mayor elevación eran casi iguales.
+- Tríceps cruzado, primera toma. El brazo superior rotaba hacia el pecho en el descenso.
