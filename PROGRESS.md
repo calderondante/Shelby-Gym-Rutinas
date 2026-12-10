@@ -77,8 +77,92 @@ Siete secuencias integradas. Se regeneraron las aperturas inclinadas y el peck d
 
 **Acumulado:** 32 secuencias integradas y 96 imágenes WebP. Cobertura completa en **138 de 301 entradas (45,8 %)**, más 4 combinaciones parciales.
 
-**Próximo lote.** Revisar vuelos posteriores, prensa a 45°, Smith, press inclinado en máquina, patada de glúteos y peso libre. Confirmar agarres y apoyos antes de incorporar.
+## Lote 5
+
+Seis secuencias integradas después de revisar sostén, recorrido y correspondencia. Quedaron pendientes el press plano con barra por falta de una vista clara del agarre y el recorrido, el pullover por variación del ángulo de codos, y la patada de glúteos en máquina por discontinuidad del mecanismo. La patada de tríceps generada usaba apoyo en banco. Se reserva para una variante que indique ese apoyo.
+
+| Movimiento | ID |
+| --- | --- |
+| Vuelos posteriores con mancuernas en banco | `0023` |
+| Prensa de piernas a 45° | `0127` |
+| Sentadilla en Smith | `0124` |
+| Press inclinado en máquina | `0084` |
+| Remo al mentón con barra | `0014` |
+| Patada de glúteos en polea baja | `0112` |
+
+**Acumulado:** 48 composiciones de tres paneles generadas, 38 secuencias revisadas e integradas y 114 WebP publicados en la rama. Cobertura completa en **165 de 301 entradas (54,8 %)**, más una combinación parcial. Las 14 rutinas tienen al menos una entrada fotorrealista. Los archivos nuevos suman 2,97 MB, con un máximo de 41,8 kB por fotograma.
+
+**Próxima tarea.** Regenerar la patada de glúteos en máquina con una palanca fija y un punto de giro visible, y confirmar qué variantes describen «Abdominales» y «Elevación de piernas cortos en colchoneta» en la planilla. Esas variantes reúnen 28 apariciones y conservan sus demostraciones previas.
 
 ## Agregar una secuencia
 
 Generar una hoja de 3 a 5 paneles con el mismo encuadre, atleta y equipo. Comprobar manualmente cada posición y cortar los paneles sin modificar los apoyos o el cuerpo. Guardar WebP de las mismas dimensiones en `public/media/fotorrealista/<id>/`. Registrar archivos, etiquetas, dimensiones, procedencia y alcance en `data/photographic-sequences.json`. Ejecutar `node scripts/build.mjs`, `node scripts/check.mjs` y el QA documentado en [README](README.md). Hacer commit y push del lote a `catalogo-visual`.
+
+## Validación y rendimiento
+
+Se verificaron las 40 rutas de sesión y las 301 entradas en Chromium. La comprobación de interfaz cubre anchos de 375, 390, 768, 1024 y 1440 px, teclado, reflujo con zoom CSS al 200 %, reproducción, pausa, galería, movimiento reducido, cambio de componente y guardado local. La inspección visual usa capturas reales de Chromium. La auditoría automática usa axe-core 4.11.0 en inicio, adaptación, una sesión con combinaciones y créditos. Terminó sin infracciones ni comprobaciones incompletas en esas rutas. Chromium decodificó los 114 WebP. La demo HTML pasó la prueba sin conexión y el ZIP pasó la verificación de integridad. Falta validar en WebKit y en dispositivos físicos.
+
+La medición de referencia compara `8752e97` con el lote 5 en la ruta de adaptación. Son medianas de tres ejecuciones a 390 × 844 px, caché fría, movimiento reducido, 150 ms de latencia y 1,6 Mb/s de descarga. Los bytes corresponden al cuerpo codificado de los recursos HTTP.
+
+| Métrica | Base | Lote 5 |
+| --- | ---: | ---: |
+| Medios descargados antes de desplazarse | 210 kB | 39 kB |
+| Descarga inicial de recursos | 408 kB | 269 kB |
+| Tiempo hasta que aparece la ficha del primer ejercicio | 2.090 ms | 2.002 ms |
+| Tiempo desde desplazarse hasta decodificar la primera imagen | 44 ms | 447 ms |
+| Medios tras llevar el primer ejercicio a pantalla | 210 kB | 63 kB |
+
+La secuencia empieza a solicitar archivos al entrar en pantalla. La aplicación precarga solo la primera imagen del siguiente movimiento y omite esa precarga con ahorro de datos o conexiones 2G. Se comprobó que la ruta de adaptación solicita cero WebP fotorrealistas antes de desplazarse y que, con movimiento reducido, solicita uno con ahorro de datos y dos sin ahorro al mostrar el primer ejercicio.
+
+## Movimientos pendientes de secuencia o de ampliar su alcance
+
+La tabla cuenta apariciones por movimiento, incluidos los componentes de combinaciones. Si una secuencia existe para ciertas variantes, la fila solo cuenta las variantes sin cubrir. Los nombres sin correspondencia se detallan en [Revisión con el entrenador](docs/REVISION_ENTRENADOR.md).
+
+| Movimiento | ID de catálogo | Apariciones pendientes |
+| --- | --- | ---: |
+| Abdominal corto en colchoneta | `shelby-crunch` | 15 |
+| Elevación de piernas en colchoneta | `shelby-elevacion-piernas` | 13 |
+| Patada de glúteos en máquina | `shelby-gluteos-maquina` | 6 |
+| Tirón a la nuca | `shelby-lat-nuca` | 4 |
+| Press de hombros con mancuernas | `0012` | 3 |
+| Pullover con mancuerna | `0079` | 3 |
+| Patada de tríceps con mancuerna | `0204` | 3 |
+| Pantorrillas en prensa | `0273` | 3 |
+| Abdominal en banco declinado | `0292` | 3 |
+| Remo con mancuerna a un brazo | `original-remo` | 3 |
+| Prensa vertical a 90° | `shelby-prensa-vertical` | 3 |
+| Giro en disco / twister | `shelby-twister` | 3 |
+| Press de hombros en máquina | `0003` | 2 |
+| Encogimiento de hombros | `0005` | 2 |
+| Encogimiento con barra | `0030` | 2 |
+| Press de pecho con barra en banco plano | `0042` | 2 |
+| Apertura declinada con mancuernas | `0053` | 2 |
+| Apertura plana con mancuernas | `0056` | 2 |
+| Dorsalera con agarre invertido | `0093` | 2 |
+| Sentadilla hack en máquina | `0123` | 2 |
+| Abductores sentado en máquina | `0156` | 2 |
+| Aductores sentado en máquina | `0157` | 2 |
+| Fondos en banco para tríceps | `0162` | 2 |
+| Curl concentrado | `0220` | 2 |
+| Scott con mancuerna a un brazo | `0237` | 2 |
+| Press de hombros con barra | `0004` | 1 |
+| Vuelo posterior a un brazo en polea | `0017` | 1 |
+| Remo en polea baja | `0025` | 1 |
+| Fondos en paralelas para pecho | `0054` | 1 |
+| Dominada con agarre abierto | `0087` | 1 |
+| Hiperextensiones | `0103` | 1 |
+| Espinales en colchoneta | `0105` | 1 |
+| Peso muerto con mancuernas | `0107` | 1 |
+| Prensa con pies juntos | `0143` | 1 |
+| Extensión cruzada de tríceps acostado | `0182` | 1 |
+| Francés con barra en banco | `0183` | 1 |
+| Curl Scott en máquina | `0236` | 1 |
+| Abducción de cadera con tobillera | `shelby-abduccion-polea` | 1 |
+| Elevación de pelvis en máquina | `shelby-elevacion-pelvis-maquina` | 1 |
+| Estocada hacia adelante | `shelby-estocada` | 1 |
+| Flexión femoral en polea baja | `shelby-femoral-polea` | 1 |
+| Francés de pie en polea | `shelby-frances-polea` | 1 |
+| Dorsalera alta al pecho | `shelby-lat-pecho` | 1 |
+| Martillo sentado a dos manos | `shelby-martillo-sentado` | 1 |
+| Prensa horizontal | `shelby-prensa-horizontal` | 1 |
+| Remo en polea baja con agarre abierto | `shelby-remo-polea-abierto` | 1 |

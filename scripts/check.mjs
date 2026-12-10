@@ -72,4 +72,8 @@ const full = entries.filter((entry) => coveredBy(entry).length && coveredBy(entr
 const partial = entries.filter((entry) => coveredBy(entry).length && coveredBy(entry).length < media.mapping[entry.key].length);
 assert(existsSync(resolve(root, 'public/source/RUTINAS.pdf')));
 console.log(`Contenido válido: 14 rutinas, 40 sesiones, ${entries.length} entradas; ${entries.filter((e) => media.mapping[e.key]).length} con demostración.`);
-console.log(`Catálogo fotorrealista: ${Object.keys(photos).length} secuencias, ${generatedFiles.size} imágenes, ${full.length} entradas completas y ${partial.length} combinaciones parciales.`);
+const uniqueKeys = new Set(entries.map((entry) => entry.key));
+const mappedKeys = [...uniqueKeys].filter((key) => media.mapping[key]);
+const canonicalIds = new Set(mappedKeys.flatMap((key) => media.mapping[key]));
+console.log(`Inventario: ${uniqueKeys.size} nombres normalizados; ${canonicalIds.size} movimientos canónicos; ${uniqueKeys.size - mappedKeys.length} nombres sin correspondencia.`);
+console.log(`Catálogo fotorrealista: ${Object.keys(photos).length} secuencias, ${generatedFiles.size} imágenes, ${full.length} entradas completas y ${partial.length} con cobertura parcial.`);
