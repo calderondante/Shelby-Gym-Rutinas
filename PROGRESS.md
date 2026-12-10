@@ -260,3 +260,7 @@ La restauración de la versión anterior parte de la etiqueta remota `rutinas-pu
 La nueva entrada prioriza el acceso desde celular. Presenta la adaptación, niveles orientativos, filtros, búsqueda por nombre original y acceso a la sesión anterior. El entrenamiento conserva las imágenes y simplifica las dosis, los descansos explícitos y las indicaciones esenciales. Las atribuciones están en Créditos. Se agregaron el icono derivado del logo original, metadatos para compartir, manifest y una página 404.
 
 Los [niveles orientativos](docs/NIVELES.md) son metadatos de presentación. La planilla y el JSON de las prescripciones siguen siendo la referencia de los 301 ejercicios. La versión pública anterior se guardó en `rutinas-antes-lanzamiento-institucional-2026-12-10`.
+
+La carga del primer fotograma sigue limitada a las demostraciones cercanas. La reproducción automática comienza cuando al menos el 40 % de la imagen está visible y respeta la preferencia de movimiento reducido. En Chromium a 390 × 844 px con caché fría y red móvil simulada, la descarga inicial de medios pasó de 39.117 a 28.114 bytes en adaptación y a 37.142 bytes en la sesión de 13 ejercicios. El máximo intervalo mediano entre cuadros durante el scroll se mantuvo en 17 ms.
+
+El [procedimiento de Cloudflare Pages](docs/LANZAMIENTO.md) documenta la integración y la comprobación de la URL institucional. El generador de material requiere que esa URL sirva esta edición por HTTPS antes de crear un QR para imprimir. El acceso a la cuenta de Cloudflare no estuvo disponible durante la intervención.

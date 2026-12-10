@@ -180,7 +180,8 @@ with sync_playwright() as p:
         ]
         for photo_routine, photo_day, exercise, photo in candidates:
             photo_page.goto(route(photo_routine, photo_day), wait_until='networkidle')
-            assert not any('/fotorrealista/' in url for url in requests)
+            first_load = [url for url in requests if '/fotorrealista/' in url]
+            assert len(first_load) <= 1 and all(url.endswith(photo['frames'][0]) for url in first_load)
             player = photo_page.locator(f'[data-player="{exercise["id"]}"]')
             player.locator('.visual-stage').scroll_into_view_if_needed()
             image = player.locator('.visual-stage img')

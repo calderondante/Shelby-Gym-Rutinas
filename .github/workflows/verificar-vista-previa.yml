@@ -6,14 +6,19 @@ on:
       destino:
         description: Ruta de rutinas que se va a comprobar
         type: choice
-        options: [publica, previa]
+        options: [publica, previa, institucional]
         default: publica
+      url_institucional:
+        description: URL HTTPS de producción de Cloudflare Pages
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   comprobar:
+    if: inputs.destino != 'institucional'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -38,10 +43,15 @@ jobs:
           done
           cmp data/movements.json "$salida/movements.json"
           cmp revision/revision.js "$salida/revision.js"
-          for archivo in index.html app.js style.css creditos.html data/routines.json source/RUTINAS.pdf; do
+          for archivo in index.html app.js style.css creditos.html 404.html app.webmanifest data/routines.json data/planes.json images/shelby-social.jpg source/RUTINAS.pdf; do
             curl --max-time 10 -fsS "$SHELBY_QA_URL/$archivo" -o "$salida/recurso"
             cmp "$archivo" "$salida/recurso"
           done
+          estado=$(curl --max-time 10 -sS -o "$salida/no-encontrada" -w '%{http_code}' "$SHELBY_QA_URL/ruta-que-no-existe-shelby")
+          test "$estado" = 404
+          if [ "${{ inputs.destino }}" = publica ]; then
+            cmp 404.html "$salida/no-encontrada"
+          fi
           node -e 'const data=require("./data/movements.json"); for(const item of Object.values(data.photographic)) for(const frame of item.frames) console.log(frame)' |
             xargs -P 10 -I '{}' bash -ec 'cmp "$1" <(curl --retry 2 --max-time 15 -fsS "$SHELBY_QA_URL/$1")' _ '{}'
           for archivo in index.html revision.css casos.json revisiones.json auditoria.json; do
@@ -58,3 +68,24 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/shelby-qa-env"
           "$RUNNER_TEMP/shelby-qa-env/bin/pip" install playwright==1.52.0
           SHELBY_CHROMIUM="$(command -v google-chrome)" "$RUNNER_TEMP/shelby-qa-env/bin/python" scripts/qa-review.py
+  institucional:
+    if: inputs.destino == 'institucional'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SHELBY_QA_URL: ${{ inputs.url_institucional }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Preparar herramientas de comprobación e impresión
+        run: |
+          python3 -m venv "$RUNNER_TEMP/shelby-institucional"
+          "$RUNNER_TEMP/shelby-institucional/bin/pip" install 'pillow>=11,<13' 'segno>=1.6,<2' 'reportlab>=4,<5' 'zxing-cpp>=2.3,<3' playwright==1.52.0
+      - name: Verificar la publicación y generar los archivos institucionales
+        run: |
+          "$RUNNER_TEMP/shelby-institucional/bin/python" scripts/material-institucional.py "$SHELBY_QA_URL"
+          SHELBY_CHROMIUM="$(command -v google-chrome)" "$RUNNER_TEMP/shelby-institucional/bin/python" scripts/qa-review.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Shelby-Gym-material-institucional
+          path: recursos-institucionales/
+          if-no-files-found: error

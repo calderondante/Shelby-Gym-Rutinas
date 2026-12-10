@@ -130,6 +130,10 @@ secretos, datos de socios ni archivos Git. No hay un enlace público creado auto
 Netlify requiere iniciar sesión en la cuenta que será dueña de ese sitio.
 
 
+## Lanzamiento institucional
+
+La configuración de Cloudflare Pages, las pruebas HTTP y la entrega de impresos están en [Alojamiento y material institucional](docs/LANZAMIENTO.md). La clasificación y los nombres visibles se explican en [Niveles orientativos](docs/NIVELES.md).
+
 ## Publicación en GitHub Pages
 
 La raíz pública y las rutas `preview/catalogo-visual/` y `preview/entrenador/` se publican desde la rama `gh-pages`. La versión anterior a esta edición se conserva en la etiqueta [rutinas-publica-anterior-2026-12-10](https://github.com/calderondante/Shelby-Gym-Rutinas/tree/rutinas-publica-anterior-2026-12-10).

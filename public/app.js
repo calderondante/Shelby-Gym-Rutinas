@@ -278,7 +278,7 @@ function exerciseHTML(e, index, done) {
 }
 
 function makePlayer(figure, movements) {
-  let part = 0, frame = 0, direction = 1, visible = false;
+  let part = 0, frame = 0, direction = 1, visible = false, clearView = false;
   let paused = false, manualPlay = false, timer, stopped = false;
   let loadVersion = 0, sequence, ready = false, video, img;
   const stage = $('.visual-stage', figure);
@@ -296,7 +296,7 @@ function makePlayer(figure, movements) {
     const connection = navigator.connection;
     return !document.hidden && !connection?.saveData && !connection?.effectiveType?.includes('2g');
   };
-  const canAnimate = () => visible && !document.hidden && !paused && !globalPaused && !gallery.open && (!reduced.matches || manualPlay);
+  const canAnimate = () => visible && (clearView || manualPlay) && !document.hidden && !paused && !globalPaused && !gallery.open && (!reduced.matches || manualPlay);
   const positionName = (index) => current().phases?.[index] ??
     (index === 0 ? 'Inicio' : index === current().frames.length - 1 ? 'Final' : 'Recorrido');
 
@@ -524,9 +524,10 @@ function makePlayer(figure, movements) {
   };
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting && entry.intersectionRatio >= .2;
+    clearView = entry.isIntersecting && entry.intersectionRatio >= .4;
     if (visible) preload('high');
     refresh();
-  }, { threshold: [0, .2] });
+  }, { threshold: [0, .2, .4] });
   const nearObserver = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting || !allowsPrefetch() || !current().photographic || img.hasAttribute('src')) return;
     preload('low');
