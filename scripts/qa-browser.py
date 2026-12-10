@@ -134,7 +134,7 @@ with sync_playwright() as p:
     figure = video.locator('..').locator('..')
     figure.locator('.play-toggle').click()
     assert video.evaluate('(el)=>el.paused')
-    assert video.evaluate('(el)=>el.muted && el.loop && el.playsInline')
+    assert video.evaluate('(el)=>el.muted && el.loop && el.hasAttribute("playsinline")')
     report['checks'].append('MP4 del GIF original: reproducción, silencio y pausa')
 
     page.unroute('**/data/movements.json', legacy_media)
