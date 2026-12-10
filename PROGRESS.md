@@ -250,3 +250,7 @@ El reproductor de revisión mantiene el encuadre cuadrado también en pantalla a
 El responsable aprobó la dirección visual y autorizó elegir variantes convencionales compatibles con el PDF y publicar tras las pruebas. Esta aprobación corresponde al proyecto y a las demostraciones que observó. La revisión técnica interna y las respuestas profesionales siguen registrándose por separado.
 
 El primer lote recuperó ocho secuencias candidatas e incorporó 22 nombres. Las tres apariciones parciales quedaron completas y la cobertura pasó de 258 a 290 entradas de las 301. Quedan 10 nombres sin demostración en este punto. El catálogo del alumno identifica discretamente cada variante elegida. Las decisiones y su motivo figuran en [variantes ilustrativas](docs/VARIANTES_ILUSTRATIVAS.md).
+
+El lote final agregó ocho secuencias nuevas y resolvió ocho nombres más. La edición quedó en **299 de 301 entradas completas (99,3 %)**, 103 secuencias fotorrealistas y 312 WebP. Adaptación, Femenina 1 a 5 y Masculina 1 a 6 quedaron completas. Femenina 6 mantiene «Exprimida» y Masculina 7 mantiene «Empuje» en consulta. Pantorrillas en prensa recibió una toma de detalle y se corrigió el orden de las posiciones de la prensa con pies altos.
+
+La restauración de la versión anterior parte de la etiqueta remota `rutinas-publica-anterior-2026-12-10`, confirmada sobre `7b7e207`. La publicación utiliza la raíz y conserva las rutas independientes de vista previa y revisión.

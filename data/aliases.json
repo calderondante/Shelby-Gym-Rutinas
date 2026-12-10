@@ -326,5 +326,29 @@
   ],
   "shelby-curl-polea-sentado": [
     "biceps-c-polea-sentado"
+  ],
+  "shelby-smith-forward": [
+    "estocadas-en-maquina"
+  ],
+  "shelby-smith-reverse": [
+    "estocadas-atras-en-maquina"
+  ],
+  "shelby-pendulum": [
+    "hack-rotativa"
+  ],
+  "shelby-hip-extension": [
+    "elevacion-de-piernas-para-gluteos"
+  ],
+  "shelby-hip-diagonal": [
+    "contraccion-de-gluteo-superior-en-polea"
+  ],
+  "shelby-hammer": [
+    "remo-hammer"
+  ],
+  "shelby-bridge-pulse": [
+    "elevacion-de-pelvis-c-rebote"
+  ],
+  "shelby-chin-supino": [
+    "dominadas-cerradas"
   ]
 }

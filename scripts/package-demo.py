@@ -28,7 +28,6 @@ html = html.replace('<link rel="stylesheet" href="style.css">', '<style>' + (PUB
 html = html.replace('<script type="module" src="app.js"></script>', '')
 logo = assets['images/shelby-reference.jpg']
 html = html.replace('src="images/shelby-reference.jpg"', 'src="data:' + logo['mime'] + ';base64,' + logo['base64'] + '"')
-html = html.replace('GUÍA DE ENTRENAMIENTO', 'VISTA PREVIA · RUTINAS')
 
 credits = (PUBLIC / 'creditos.html').read_text()
 credits = re.search(r'<main[^>]*>(.*?)</main>', credits, re.S)[1]
@@ -80,8 +79,6 @@ folder = OUT / 'Shelby-Gym-Rutinas-demo'
 folder.mkdir(exist_ok=True)
 shutil.copytree(PUBLIC, folder, dirs_exist_ok=True)
 (folder / '_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n')
-index = folder / 'index.html'
-index.write_text(index.read_text().replace('GUÍA DE ENTRENAMIENTO', 'VISTA PREVIA · RUTINAS'))
 archive = OUT / 'Shelby-Gym-Rutinas-Netlify.zip'
 with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as package:
     for path in sorted(folder.rglob('*')):

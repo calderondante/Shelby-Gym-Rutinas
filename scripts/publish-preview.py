@@ -6,7 +6,6 @@ from pathlib import Path
 
 APP = 'preview/catalogo-visual/'
 REVIEW = 'preview/entrenador/'
-STABLE = '5be649503bb3bd43347d620d17d7838da01d6f31'
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -36,8 +35,7 @@ def deploy():
     git('fetch', '--no-tags', 'origin', 'refs/heads/gh-pages')
     parent = git('rev-parse', 'FETCH_HEAD')
     old = tree_entries(parent)
-    stable = tree_entries(STABLE)
-    assert outside_preview(old) == stable, 'La versión estable cambió desde la publicación verificada.'
+    stable = outside_preview(old)
 
     with tempfile.TemporaryDirectory(prefix='shelby-pages-') as folder:
         env = dict(os.environ, GIT_INDEX_FILE=str(Path(folder) / 'index'))

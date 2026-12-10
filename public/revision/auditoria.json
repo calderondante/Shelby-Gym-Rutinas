@@ -316,8 +316,8 @@
     "note": "Identidad, apoyos y recorrido consistentes entre los fotogramas revisados."
   },
   "0273": {
-    "status": "Requiere ajustes de presentación",
-    "note": "El arco del tobillo es sutil. Se aumenta la permanencia en los extremos y la galería permite compararlos. Confirmar en el equipo local la colocación del antepié y el rango."
+    "status": "Presentación corregida",
+    "note": "Encuadre fijo de rodillas a antepiés. El cambio de ángulo del tobillo se distingue con más claridad y conserva el apoyo en el borde de la plataforma."
   },
   "0087": {
     "status": "Aprobada en revisión visual interna",
@@ -376,6 +376,38 @@
     "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
   },
   "shelby-curl-polea-sentado": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-smith-forward": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-smith-reverse": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-pendulum": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-hip-extension": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-hip-diagonal": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-hammer": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-bridge-pulse": {
+    "status": "Revisada técnicamente para la guía",
+    "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-chin-supino": {
     "status": "Revisada técnicamente para la guía",
     "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
   }

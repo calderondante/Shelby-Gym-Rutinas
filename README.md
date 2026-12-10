@@ -4,9 +4,9 @@ Web pública estática, independiente de la administración. Incluye las **14 ru
 40 días/sesiones y 301 entradas de ejercicios** de `RUTINAS.pdf`, con la clasificación,
 orden y dosis originales. Sin registro, backend, base de datos ni dependencias de producción.
 
-La rama de trabajo es `catalogo-visual`. El catálogo actual muestra 258 de 301 entradas con demostración completa, 3 parciales y 40 pendientes. La [guía de revisión](docs/REVISION_ENTRENADOR.md) reúne las dudas que debe resolver el entrenador.
+La rama de trabajo es `catalogo-visual`. La edición pública incluye 299 de 301 entradas con demostración completa. La [guía de revisión](docs/REVISION_ENTRENADOR.md) reúne dos nombres que necesitan aclaración.
 
-[Abrir la vista previa de rutinas](https://calderondante.github.io/Shelby-Gym-Rutinas/preview/catalogo-visual/) · [Abrir la revisión del entrenador](https://calderondante.github.io/Shelby-Gym-Rutinas/preview/entrenador/) · [Abrir la versión estable](https://calderondante.github.io/Shelby-Gym-Rutinas/)
+[Abrir la vista previa de rutinas](https://calderondante.github.io/Shelby-Gym-Rutinas/preview/catalogo-visual/) · [Abrir la revisión del entrenador](https://calderondante.github.io/Shelby-Gym-Rutinas/preview/entrenador/) · [Abrir la aplicación pública](https://calderondante.github.io/Shelby-Gym-Rutinas/)
 
 ## Vista previa
 
@@ -97,8 +97,7 @@ Usar **un sitio nuevo**, conectado a `calderondante/Shelby-Gym-Rutinas`, rama `m
 variables, dominios o configuraciones de la administración. No requiere autenticación
 ni credenciales Supabase. Los archivos `docs/`, `scripts/`, `data/` y las skills no se publican.
 
-Antes de publicar: cerrar las variantes pendientes con el entrenador, repetir las
-verificaciones, revisar los recorridos visuales y probar Safari/iOS y Chrome/Android.
+Antes de publicar una nueva edición, repetí las verificaciones y revisá los recorridos visuales.
 La configuración está preparada; no equivale a un sitio remoto creado o publicado.
 
 ## Procedencia y límites
@@ -113,7 +112,7 @@ las secuencias nuevas se crearon para esta guía y se revisaron visualmente, sin
 presentarlas como fotografías ni como filmaciones continuas. Créditos y condiciones
 en `public/creditos.html` y [Recursos](docs/RECURSOS.md).
 
-## Mostrar la vista previa sin instalar herramientas
+## Copia autocontenida y sitio estático
 
 `python scripts/package-demo.py` genera en `/workspace/entrega-shelby/`:
 
@@ -121,7 +120,7 @@ en `public/creditos.html` y [Recursos](docs/RECURSOS.md).
   planilla y créditos incluidos, preparado para descargar y abrir en Chrome/Edge de PC.
 - `Shelby-Gym-Rutinas-Netlify.zip`: carpeta de la web pública lista para descomprimir
   y arrastrar a https://app.netlify.com/drop. Ese proceso crea un sitio separado.
-- `LEEME.txt`: instrucciones de uso y estado de la vista previa.
+- `LEEME.txt`: instrucciones de uso y cobertura del catálogo.
 
 La demo se comprobó con la red desconectada, cargando su contenido en Chromium. La
 política administrada del navegador de este entorno bloquea navegar a `file://`, por
@@ -131,15 +130,10 @@ secretos, datos de socios ni archivos Git. No hay un enlace público creado auto
 Netlify requiere iniciar sesión en la cuenta que será dueña de ese sitio.
 
 
-## Vista previa y publicación definitiva
+## Publicación en GitHub Pages
 
-Las vistas de rutinas y revisión se publican en dos subdirectorios independientes de Pages. Para actualizar la vista previa con un commit ya confirmado en `catalogo-visual`, ejecutá `python scripts/publish-preview.py`. El script compara la versión estable con `5be6495`, comprueba la referencia remota y actualiza ambas carpetas mediante un push normal a `gh-pages`. El flujo **Verificar el catálogo de prueba en Pages** prueba las rutas públicas, comprueba sus archivos por HTTP y confirma la integridad de la raíz estable. La revisión del entrenador también está disponible en `public/revision/` al servir el sitio por HTTP.
+La raíz pública y las rutas `preview/catalogo-visual/` y `preview/entrenador/` se publican desde la rama `gh-pages`. La versión anterior a esta edición se conserva en la etiqueta [rutinas-publica-anterior-2026-12-10](https://github.com/calderondante/Shelby-Gym-Rutinas/tree/rutinas-publica-anterior-2026-12-10).
 
-Para preparar la publicación definitiva después de la aprobación del entrenador:
+Para mantener la aplicación, guardá los cambios en `catalogo-visual` y ejecutá las pruebas. Creá una etiqueta remota del `gh-pages` que vas a sustituir. Tras comprobar el respaldo, ejecutá `python scripts/publish-pages.py --backup-tag NOMBRE_DE_LA_ETIQUETA`. El script verifica el commit de origen y genera un commit descendiente en `gh-pages` con las tres rutas. Ejecutá **Verificar el catálogo publicado en Pages** para validar el despliegue por HTTP.
 
-1. Importá al registro editorial las respuestas exportadas del entrenador. Confirmá las variantes y dejá las dudas que sigan abiertas con su aviso.
-2. Regenerá el catálogo, ejecutá las pruebas y verificá en Pages las imágenes, la navegación y los CSV del commit final de `catalogo-visual`.
-3. Con autorización de publicación, creá un commit derivado del `gh-pages` remoto vigente. Sustituí los archivos del alumno en la raíz por los de `public/` del commit aprobado. Conservá `.nojekyll` y los directorios `preview/catalogo-visual/` y `preview/entrenador/`. Dejá la herramienta del entrenador en su propio prefijo.
-4. Compará el árbol del commit preparado con el catálogo aprobado y revisá los dos prefijos. Hacé push normal, comprobá el despliegue en Actions y verificá la raíz por HTTP. Si la validación falla, revertí el commit de publicación.
-
-La publicación definitiva requiere una referencia estable nueva en las comprobaciones que hoy fijan `5be6495`. El script histórico `scripts/publish-pages.py` prepara la raíz completa y requiere conservar explícitamente los prefijos para este flujo.
+`python scripts/publish-preview.py` permite actualizar las vistas independientes y conserva el árbol vigente de la raíz. La vista del entrenador también está disponible en `public/revision/` al servir el sitio local.

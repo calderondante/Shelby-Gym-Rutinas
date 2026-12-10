@@ -1,48 +1,4 @@
 {
-  "estocadas-en-maquina": {
-    "certainty": "C",
-    "interpretations": "Estocada con guía Smith o máquina dedicada.",
-    "question": "¿Qué máquina se usa y qué pierna se desplaza?"
-  },
-  "hack-rotativa": {
-    "certainty": "C",
-    "interpretations": "El equipo rotativo puede tener un eje y un apoyo diferentes a la hack sobre riel.",
-    "question": "¿Podés mostrar la máquina y cómo se coloca el cuerpo?",
-    "references": [
-      "0123"
-    ],
-    "context": "La alternativa ilustrada muestra una hack sobre riel. Sirve para contrastarla con el eje rotativo que se menciona en la planilla."
-  },
-  "elevacion-de-piernas-para-gluteos": {
-    "certainty": "C",
-    "interpretations": "Extensión de cadera en cuadrupedia, tumbada o con máquina.",
-    "question": "¿Cuál es la postura, el apoyo y el equipo?"
-  },
-  "contraccion-de-gluteo-superior-en-polea": {
-    "certainty": "C",
-    "interpretations": "Abducción lateral o extensión diagonal de cadera con polea.",
-    "question": "¿En qué dirección sale la pierna y a qué altura está la polea?"
-  },
-  "remo-hammer": {
-    "certainty": "C",
-    "interpretations": "Hammer tiene remos bajos, altos y configuraciones de agarre diferentes.",
-    "question": "¿Qué modelo, agarre y trayectoria usa el gimnasio?"
-  },
-  "elevacion-de-pelvis-c-rebote": {
-    "certainty": "C",
-    "interpretations": "Puente en el piso o empuje de cadera con pulsos a una altura indeterminada.",
-    "question": "¿Dónde se apoyan hombros y pies? ¿En qué parte del recorrido se hace el rebote?"
-  },
-  "estocadas-atras-en-maquina": {
-    "certainty": "C",
-    "interpretations": "Estocada inversa con guía Smith o máquina dedicada.",
-    "question": "¿Qué máquina y qué apoyo debe mantener el pie de adelante?"
-  },
-  "dominadas-cerradas": {
-    "certainty": "C",
-    "interpretations": "Agarre estrecho supinado, pronado o neutro.",
-    "question": "¿Cómo se orientan las palmas y en qué barra?"
-  },
   "exprimida": {
     "certainty": "C",
     "interpretations": "Nombre local del bloque de glúteos y piernas.",

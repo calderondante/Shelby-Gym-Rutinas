@@ -52,9 +52,29 @@ with sync_playwright() as p:
             assert page.locator('.exercise').count() == len(day['exercises'])
             assert page.locator('.exercise h3').all_text_contents() == [e['name'] for e in day['exercises']]
             assert page.locator('.dose-strip').count() == len(day['exercises'])
+            assert page.locator('.variant-note').count() == sum(exercise['key'] in library.get('illustrative', {}) for exercise in day['exercises'])
             no_overflow(page)
             report['sessions'] += 1
     report['checks'].append('Navegación directa de los 40 días/sesiones y 301 ejercicios del PDF')
+
+    for key, expected in {
+        'abdominales': ['shelby-crunch', '0292'],
+        'press-inclinado-peck-deck': ['0043', '0047'],
+        'biceps-y-triceps-scott-c-maquina': ['0236', '0162'],
+    }.items():
+        assert library['mapping'][key] == expected
+        routine, day, exercise = next(
+            (routine, day, exercise) for routine in catalog['routines']
+            for day in routine['days'] for exercise in day['exercises'] if exercise['key'] == key
+        )
+        page.goto(route(routine, day), wait_until='networkidle')
+        card = page.locator(f'article[id="{exercise["id"]}"]')
+        expect(card.locator('.variant-note')).to_contain_text('Variante ilustrativa')
+        selector = card.locator('.part-select')
+        for index, id_ in enumerate(expected):
+            selector.select_option(str(index))
+            expect(card.locator('.movement-title')).to_have_text(library['movements'][id_]['title'])
+    report['checks'].append('Combinaciones ilustradas en el orden del PDF y variantes visibles')
 
     routine = catalog['routines'][0]
     page.goto(route(routine, routine['days'][0]), wait_until='networkidle')

@@ -603,5 +603,133 @@
     "author": "Shelby Gym · guía ilustrada",
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-smith-forward": {
+    "title": "Estocada hacia adelante en Smith",
+    "steps": [
+      "Colocate debajo de la barra guiada. Da un paso al frente y asentá todo el pie delantero.",
+      "Flexioná las dos rodillas con control y regresá a la posición de pie."
+    ],
+    "cue": "Ajustá los topes de la máquina y mantené firme el pie adelantado.",
+    "frames": [
+      "media/fotorrealista/shelby-smith-forward/1.webp",
+      "media/fotorrealista/shelby-smith-forward/2.webp",
+      "media/fotorrealista/shelby-smith-forward/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-smith-reverse": {
+    "title": "Estocada hacia atrás en Smith",
+    "steps": [
+      "Colocate debajo de la barra guiada con ambos pies apoyados. Da un paso hacia atrás con una pierna.",
+      "Flexioná ambas rodillas sin levantar el talón delantero. Empujá con el pie delantero para volver."
+    ],
+    "cue": "Ajustá los topes de la máquina y conservá el apoyo frontal.",
+    "frames": [
+      "media/fotorrealista/shelby-smith-reverse/1.webp",
+      "media/fotorrealista/shelby-smith-reverse/2.webp",
+      "media/fotorrealista/shelby-smith-reverse/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-pendulum": {
+    "title": "Sentadilla hack de péndulo",
+    "steps": [
+      "Acomodá la espalda y los hombros en los apoyos y plantá ambos pies sobre la plataforma fija.",
+      "Flexioná cadera y rodillas mientras el brazo de la máquina baja en arco. Empujá la plataforma para volver."
+    ],
+    "cue": "Ajustá los seguros del equipo para trabajar dentro de un recorrido controlado.",
+    "frames": [
+      "media/fotorrealista/shelby-pendulum/1.webp",
+      "media/fotorrealista/shelby-pendulum/2.webp",
+      "media/fotorrealista/shelby-pendulum/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-hip-extension": {
+    "title": "Extensión de cadera en cuadrupedia",
+    "steps": [
+      "Apoyá las manos bajo los hombros y las rodillas bajo la cadera.",
+      "Elevá un muslo hacia atrás con la rodilla flexionada. Bajá con control."
+    ],
+    "cue": "Limitá el recorrido a lo que puedas hacer sin arquear la espalda ni girar la pelvis.",
+    "frames": [
+      "media/fotorrealista/shelby-hip-extension/1.webp",
+      "media/fotorrealista/shelby-hip-extension/2.webp",
+      "media/fotorrealista/shelby-hip-extension/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-hip-diagonal": {
+    "title": "Extensión diagonal de cadera en polea baja",
+    "steps": [
+      "Colocate frente a una polea baja con tobillera y apoyá las manos. Dejá el peso sobre la pierna libre.",
+      "Llevá la pierna conectada hacia atrás y ligeramente hacia afuera. Volvé con control."
+    ],
+    "cue": "Conservá la pelvis estable y evitá girar el tronco.",
+    "frames": [
+      "media/fotorrealista/shelby-hip-diagonal/1.webp",
+      "media/fotorrealista/shelby-hip-diagonal/2.webp",
+      "media/fotorrealista/shelby-hip-diagonal/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-hammer": {
+    "title": "Remo en máquina de palancas con apoyo de pecho",
+    "steps": [
+      "Sentate con el pecho en el apoyo y tomá las empuñaduras con agarre neutro.",
+      "Llevá los codos hacia atrás, acercá las empuñaduras al tronco y extendé los brazos con control."
+    ],
+    "cue": "Ajustá el asiento para mantener el pecho apoyado durante el recorrido.",
+    "frames": [
+      "media/fotorrealista/shelby-hammer/1.webp",
+      "media/fotorrealista/shelby-hammer/2.webp",
+      "media/fotorrealista/shelby-hammer/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-bridge-pulse": {
+    "title": "Puente de glúteos con pulsos en colchoneta",
+    "steps": [
+      "Acostate boca arriba con las rodillas flexionadas y los pies firmes. Levantá la cadera extendiéndola con control.",
+      "Desde arriba, bajá unos centímetros y volvé a subir. Mantené el pulso controlado."
+    ],
+    "cue": "Conservá hombros y pies apoyados y evitá arquear la zona lumbar.",
+    "frames": [
+      "media/fotorrealista/shelby-bridge-pulse/1.webp",
+      "media/fotorrealista/shelby-bridge-pulse/2.webp",
+      "media/fotorrealista/shelby-bridge-pulse/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "shelby-chin-supino": {
+    "title": "Dominada cerrada con agarre supino",
+    "steps": [
+      "Tomá una barra fija con las palmas hacia vos y las manos cerca, en una posición cómoda.",
+      "Elevá el cuerpo sin impulso y bajá con control hasta recuperar la extensión de brazos."
+    ],
+    "cue": "Ajustá el recorrido a tu control y evitá balancearte.",
+    "frames": [
+      "media/fotorrealista/shelby-chin-supino/1.webp",
+      "media/fotorrealista/shelby-chin-supino/2.webp",
+      "media/fotorrealista/shelby-chin-supino/3.webp"
+    ],
+    "author": "Shelby Gym · guía ilustrada",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas"
   }
 }
