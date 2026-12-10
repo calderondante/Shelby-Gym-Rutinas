@@ -1,0 +1,5 @@
+/data/*
+  Cache-Control: no-cache
+
+/media/fotorrealista/*
+  Cache-Control: public, max-age=86400

@@ -1,0 +1,25 @@
+{
+  "levels": {
+    "adaptacion": "Adaptación",
+    "principiante": "Principiante",
+    "intermedio": "Intermedio",
+    "intermedio-alto": "Intermedio alto",
+    "avanzado": "Avanzado"
+  },
+  "plans": {
+    "rutina-de-adaptacion-para-hombres-y-mujeres": { "nivel": "adaptacion", "nombre": "Cuerpo completo" },
+    "rutina-masculina-1": { "nivel": "principiante", "nombre": "Empuje y tirón A" },
+    "rutina-femenina-1": { "nivel": "intermedio", "nombre": "Piernas y torso" },
+    "rutina-masculina-2": { "nivel": "intermedio-alto", "nombre": "Empuje y tirón · alto volumen" },
+    "rutina-femenina-2": { "nivel": "intermedio", "nombre": "Piernas y torso · énfasis en glúteos" },
+    "rutina-masculina-3": { "nivel": "intermedio", "nombre": "Empuje, tirón y piernas" },
+    "rutina-femenina-3": { "nivel": "intermedio-alto", "nombre": "Piernas y torso · series variables" },
+    "rutina-masculina-4": { "nivel": "intermedio-alto", "nombre": "Fuerza por grupos musculares" },
+    "rutina-femenina-4": { "nivel": "intermedio-alto", "nombre": "Piernas y torso · series combinadas" },
+    "rutina-masculina-5": { "nivel": "principiante", "nombre": "Empuje y tirón B" },
+    "rutina-femenina-5": { "nivel": "avanzado", "nombre": "Piernas y torso · trabajo combinado" },
+    "rutina-masculina-6": { "nivel": "intermedio-alto", "nombre": "Trabajo por grupos musculares" },
+    "rutina-femenina-6": { "nivel": "principiante", "nombre": "Piernas y torso" },
+    "rutina-masculina-7": { "nivel": "avanzado", "nombre": "Series progresivas y combinadas" }
+  }
+}
