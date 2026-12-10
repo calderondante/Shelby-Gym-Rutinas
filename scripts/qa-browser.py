@@ -214,7 +214,8 @@ with sync_playwright() as p:
         checked = 0
         for routine in catalog['routines']:
             for day in routine['days']:
-                assert page.goto(route(routine, day), wait_until='domcontentloaded').ok
+                response = page.goto(route(routine, day), wait_until='domcontentloaded')
+                assert response and (response.ok or response.status == 304)
                 expect(page.locator('.exercise h3')).to_have_text([e['name'] for e in day['exercises']])
                 no_overflow(page)
                 checked += len(day['exercises'])
