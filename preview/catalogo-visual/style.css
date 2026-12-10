@@ -54,6 +54,7 @@
   text-align: left;
 }
 .frame-gallery button[aria-current="true"] { border-color: var(--accent, #ff334e) }
+.variant-note { color: var(--muted); margin: 0 0 12px; }
 .player-controls button:active,
 .done-control:active { background: #30252b }
 @media (max-width: 440px) {

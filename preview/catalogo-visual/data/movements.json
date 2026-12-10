@@ -1538,6 +1538,263 @@
       "license": "Recurso propio",
       "source": "creditos.html#secuencias-fotorrealistas",
       "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "shelby-rumano-mancuernas": {
+      "title": "Peso muerto rumano con mancuernas",
+      "steps": [
+        "Parate con las mancuernas frente a los muslos y las rodillas apenas flexionadas.",
+        "Llevá la cadera hacia atrás y bajá las mancuernas cerca de las piernas. Volvé a subir extendiendo la cadera."
+      ],
+      "cue": "Frená cuando pierdas una posición estable en la espalda.",
+      "frames": [
+        "media/fotorrealista/shelby-rumano-mancuernas/1.webp",
+        "media/fotorrealista/shelby-rumano-mancuernas/2.webp",
+        "media/fotorrealista/shelby-rumano-mancuernas/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-rumano-barra": {
+      "title": "Peso muerto rumano con barra",
+      "steps": [
+        "Parate con la barra cerca de los muslos y las rodillas apenas flexionadas.",
+        "Llevá la cadera hacia atrás y bajá la barra cerca de las piernas. Extendé la cadera para volver."
+      ],
+      "cue": "Conservá la espalda estable y elegí un recorrido controlable.",
+      "frames": [
+        "media/fotorrealista/shelby-rumano-barra/1.webp",
+        "media/fotorrealista/shelby-rumano-barra/2.webp",
+        "media/fotorrealista/shelby-rumano-barra/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-prensa-pies-altos": {
+      "title": "Prensa inclinada con pies altos",
+      "steps": [
+        "Apoyá ambos pies firmes en la mitad alta de la plataforma y la espalda en el respaldo.",
+        "Flexioná caderas y rodillas con control. Empujá la plataforma hasta recuperar la posición inicial."
+      ],
+      "cue": "Mantené la pelvis en el asiento y evitá trabar las rodillas.",
+      "frames": [
+        "media/fotorrealista/shelby-prensa-pies-altos/1.webp",
+        "media/fotorrealista/shelby-prensa-pies-altos/2.webp",
+        "media/fotorrealista/shelby-prensa-pies-altos/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-press-guia": {
+      "title": "Press de hombros sentado con barra guiada",
+      "steps": [
+        "Sentate con el respaldo colocado y la barra guiada por delante, a la altura de los hombros.",
+        "Empujá hacia arriba y regresá con control."
+      ],
+      "cue": "Ajustá el asiento y los topes con el entrenador.",
+      "frames": [
+        "media/fotorrealista/shelby-press-guia/1.webp",
+        "media/fotorrealista/shelby-press-guia/2.webp",
+        "media/fotorrealista/shelby-press-guia/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-remo-t-invertido": {
+      "title": "Remo en T inclinado con agarre supino",
+      "steps": [
+        "Parate a caballo sobre la barra en T y tomá la empuñadura con las palmas hacia arriba. Incliná el tronco con apoyo firme.",
+        "Tirá de la empuñadura hacia el abdomen y volvé a extender los brazos."
+      ],
+      "cue": "Conservá estable el ángulo del tronco y evitá impulsos.",
+      "frames": [
+        "media/fotorrealista/shelby-remo-t-invertido/1.webp",
+        "media/fotorrealista/shelby-remo-t-invertido/2.webp",
+        "media/fotorrealista/shelby-remo-t-invertido/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-estocada-step-frontal": {
+      "title": "Estocada con pie adelantado sobre el step",
+      "steps": [
+        "Apoyá el pie adelantado completo sobre el step y sostené las mancuernas a los lados.",
+        "Flexioná ambas rodillas con control manteniendo la posición dividida y volvé a subir."
+      ],
+      "cue": "Mantené el pie delantero apoyado y usá un step firme.",
+      "frames": [
+        "media/fotorrealista/shelby-estocada-step-frontal/1.webp",
+        "media/fotorrealista/shelby-estocada-step-frontal/2.webp",
+        "media/fotorrealista/shelby-estocada-step-frontal/3.webp",
+        "media/fotorrealista/shelby-estocada-step-frontal/4.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-lateral-mancuerna": {
+      "title": "Elevación lateral unilateral con mancuerna",
+      "steps": [
+        "Sostené una mancuerna a un costado con el codo apenas flexionado.",
+        "Elevá el brazo hacia el costado hasta una altura cómoda y bajalo con control."
+      ],
+      "cue": "Evitá inclinar el tronco o levantar el hombro.",
+      "frames": [
+        "media/fotorrealista/shelby-lateral-mancuerna/1.webp",
+        "media/fotorrealista/shelby-lateral-mancuerna/2.webp",
+        "media/fotorrealista/shelby-lateral-mancuerna/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-curl-polea-sentado": {
+      "title": "Curl sentado frente a polea baja con barra",
+      "steps": [
+        "Sentate frente a la polea baja y tomá el accesorio con ambas manos.",
+        "Flexioná los codos para acercar el accesorio y extendelos con control al volver."
+      ],
+      "cue": "Mantené el torso quieto y los codos cerca del cuerpo.",
+      "frames": [
+        "media/fotorrealista/shelby-curl-polea-sentado/1.webp",
+        "media/fotorrealista/shelby-curl-polea-sentado/2.webp",
+        "media/fotorrealista/shelby-curl-polea-sentado/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-smith-forward": {
+      "title": "Estocada hacia adelante en Smith",
+      "steps": [
+        "Colocate debajo de la barra guiada. Da un paso al frente y asentá todo el pie delantero.",
+        "Flexioná las dos rodillas con control y regresá a la posición de pie."
+      ],
+      "cue": "Ajustá los topes de la máquina y mantené firme el pie adelantado.",
+      "frames": [
+        "media/fotorrealista/shelby-smith-forward/1.webp",
+        "media/fotorrealista/shelby-smith-forward/2.webp",
+        "media/fotorrealista/shelby-smith-forward/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-smith-reverse": {
+      "title": "Estocada hacia atrás en Smith",
+      "steps": [
+        "Colocate debajo de la barra guiada con ambos pies apoyados. Da un paso hacia atrás con una pierna.",
+        "Flexioná ambas rodillas sin levantar el talón delantero. Empujá con el pie delantero para volver."
+      ],
+      "cue": "Ajustá los topes de la máquina y conservá el apoyo frontal.",
+      "frames": [
+        "media/fotorrealista/shelby-smith-reverse/1.webp",
+        "media/fotorrealista/shelby-smith-reverse/2.webp",
+        "media/fotorrealista/shelby-smith-reverse/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-pendulum": {
+      "title": "Sentadilla hack de péndulo",
+      "steps": [
+        "Acomodá la espalda y los hombros en los apoyos y plantá ambos pies sobre la plataforma fija.",
+        "Flexioná cadera y rodillas mientras el brazo de la máquina baja en arco. Empujá la plataforma para volver."
+      ],
+      "cue": "Ajustá los seguros del equipo para trabajar dentro de un recorrido controlado.",
+      "frames": [
+        "media/fotorrealista/shelby-pendulum/1.webp",
+        "media/fotorrealista/shelby-pendulum/2.webp",
+        "media/fotorrealista/shelby-pendulum/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-hip-extension": {
+      "title": "Extensión de cadera en cuadrupedia",
+      "steps": [
+        "Apoyá las manos bajo los hombros y las rodillas bajo la cadera.",
+        "Elevá un muslo hacia atrás con la rodilla flexionada. Bajá con control."
+      ],
+      "cue": "Limitá el recorrido a lo que puedas hacer sin arquear la espalda ni girar la pelvis.",
+      "frames": [
+        "media/fotorrealista/shelby-hip-extension/1.webp",
+        "media/fotorrealista/shelby-hip-extension/2.webp",
+        "media/fotorrealista/shelby-hip-extension/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-hip-diagonal": {
+      "title": "Extensión diagonal de cadera en polea baja",
+      "steps": [
+        "Colocate frente a una polea baja con tobillera y apoyá las manos. Dejá el peso sobre la pierna libre.",
+        "Llevá la pierna conectada hacia atrás y ligeramente hacia afuera. Volvé con control."
+      ],
+      "cue": "Conservá la pelvis estable y evitá girar el tronco.",
+      "frames": [
+        "media/fotorrealista/shelby-hip-diagonal/1.webp",
+        "media/fotorrealista/shelby-hip-diagonal/2.webp",
+        "media/fotorrealista/shelby-hip-diagonal/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-hammer": {
+      "title": "Remo en máquina de palancas con apoyo de pecho",
+      "steps": [
+        "Sentate con el pecho en el apoyo y tomá las empuñaduras con agarre neutro.",
+        "Llevá los codos hacia atrás, acercá las empuñaduras al tronco y extendé los brazos con control."
+      ],
+      "cue": "Ajustá el asiento para mantener el pecho apoyado durante el recorrido.",
+      "frames": [
+        "media/fotorrealista/shelby-hammer/1.webp",
+        "media/fotorrealista/shelby-hammer/2.webp",
+        "media/fotorrealista/shelby-hammer/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-bridge-pulse": {
+      "title": "Puente de glúteos con pulsos en colchoneta",
+      "steps": [
+        "Acostate boca arriba con las rodillas flexionadas y los pies firmes. Levantá la cadera extendiéndola con control.",
+        "Desde arriba, bajá unos centímetros y volvé a subir. Mantené el pulso controlado."
+      ],
+      "cue": "Conservá hombros y pies apoyados y evitá arquear la zona lumbar.",
+      "frames": [
+        "media/fotorrealista/shelby-bridge-pulse/1.webp",
+        "media/fotorrealista/shelby-bridge-pulse/2.webp",
+        "media/fotorrealista/shelby-bridge-pulse/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-chin-supino": {
+      "title": "Dominada cerrada con agarre supino",
+      "steps": [
+        "Tomá una barra fija con las palmas hacia vos y las manos cerca, en una posición cómoda.",
+        "Elevá el cuerpo sin impulso y bajá con control hasta recuperar la extensión de brazos."
+      ],
+      "cue": "Ajustá el recorrido a tu control y evitá balancearte.",
+      "frames": [
+        "media/fotorrealista/shelby-chin-supino/1.webp",
+        "media/fotorrealista/shelby-chin-supino/2.webp",
+        "media/fotorrealista/shelby-chin-supino/3.webp"
+      ],
+      "author": "Shelby Gym · guía ilustrada",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas"
     }
   },
   "mapping": {
@@ -1586,6 +1843,12 @@
     "sentadillas-en-smith": [
       "0124"
     ],
+    "sentadillas-en-maquina": [
+      "0124"
+    ],
+    "sentadilla-en-maquina": [
+      "0124"
+    ],
     "press-inclinado-en-maquina": [
       "0084"
     ],
@@ -1608,6 +1871,12 @@
       "0012"
     ],
     "fondos-para-triceps": [
+      "0162"
+    ],
+    "triceps-flexiones-en-banco": [
+      "0162"
+    ],
+    "flexiones-en-banco": [
       "0162"
     ],
     "pantorrilla-sentada": [
@@ -1637,6 +1906,12 @@
     "posteriores-c-mancuernas": [
       "0023"
     ],
+    "vuelos-posteriores": [
+      "0023"
+    ],
+    "posteriores": [
+      "0023"
+    ],
     "curl-parado-con-barra": [
       "0211"
     ],
@@ -1644,6 +1919,9 @@
       "0211"
     ],
     "biceps-c-barra": [
+      "0211"
+    ],
+    "curl-parado": [
       "0211"
     ],
     "alternado-martillo": [
@@ -1710,6 +1988,9 @@
       "0194"
     ],
     "remo-polea-baja": [
+      "0025"
+    ],
+    "dorsalera-baja": [
       "0025"
     ],
     "remo-al-menton": [
@@ -1862,6 +2143,9 @@
     "tirones-al-pecho": [
       "shelby-lat-pecho"
     ],
+    "dorsalera-alta": [
+      "shelby-lat-pecho"
+    ],
     "abdominales-en-colchoneta": [
       "shelby-crunch"
     ],
@@ -1952,6 +2236,54 @@
     "abductores-en-multicadera": [
       "shelby-multicadera-abductores"
     ],
+    "femorales-con-mancuernas": [
+      "shelby-rumano-mancuernas"
+    ],
+    "femorales-con-barra": [
+      "shelby-rumano-barra"
+    ],
+    "prensa-45-para-femorales": [
+      "shelby-prensa-pies-altos"
+    ],
+    "press-frontal-con-guia": [
+      "shelby-press-guia"
+    ],
+    "remo-a-caballo-invertido": [
+      "shelby-remo-t-invertido"
+    ],
+    "estocadas-c-mancuernas-y-step": [
+      "shelby-estocada-step-frontal"
+    ],
+    "laterales-a-1-mano": [
+      "shelby-lateral-mancuerna"
+    ],
+    "biceps-c-polea-sentado": [
+      "shelby-curl-polea-sentado"
+    ],
+    "estocadas-en-maquina": [
+      "shelby-smith-forward"
+    ],
+    "estocadas-atras-en-maquina": [
+      "shelby-smith-reverse"
+    ],
+    "hack-rotativa": [
+      "shelby-pendulum"
+    ],
+    "elevacion-de-piernas-para-gluteos": [
+      "shelby-hip-extension"
+    ],
+    "contraccion-de-gluteo-superior-en-polea": [
+      "shelby-hip-diagonal"
+    ],
+    "remo-hammer": [
+      "shelby-hammer"
+    ],
+    "elevacion-de-pelvis-c-rebote": [
+      "shelby-bridge-pulse"
+    ],
+    "dominadas-cerradas": [
+      "shelby-chin-supino"
+    ],
     "prensa-45-extensiones-en-camilla": [
       "0127",
       "0142"
@@ -2025,10 +2357,24 @@
       "shelby-multicadera-aductores"
     ],
     "abdominales": [
-      "shelby-crunch"
+      "shelby-crunch",
+      "0292"
+    ],
+    "abductores-y-aductores": [
+      "0156",
+      "0157"
+    ],
+    "biceps-y-triceps-scott-c-maquina": [
+      "0236",
+      "0162"
     ],
     "press-inclinado-peck-deck": [
+      "0043",
       "0047"
+    ],
+    "frontales-remo-parado": [
+      "0010",
+      "0014"
     ]
   },
   "upstreamCommit": "446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6",
@@ -2169,7 +2515,10 @@
       "source": "creditos.html#secuencias-fotorrealistas",
       "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente.",
       "keys": [
-        "fondos-para-triceps"
+        "fondos-para-triceps",
+        "triceps-flexiones-en-banco",
+        "biceps-y-triceps-scott-c-maquina",
+        "flexiones-en-banco"
       ]
     },
     "0117": {
@@ -2299,7 +2648,8 @@
       "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente.",
       "keys": [
         "dorsalera-alta-al-pecho",
-        "tirones-al-pecho"
+        "tirones-al-pecho",
+        "dorsalera-alta"
       ]
     },
     "0025": {
@@ -2320,7 +2670,8 @@
       "source": "creditos.html#secuencias-fotorrealistas",
       "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente.",
       "keys": [
-        "remo-polea-baja"
+        "remo-polea-baja",
+        "dorsalera-baja"
       ]
     },
     "0282": {
@@ -3487,13 +3838,13 @@
     },
     "0273": {
       "frames": [
-        "media/fotorrealista/0273/1.webp",
-        "media/fotorrealista/0273/2.webp",
-        "media/fotorrealista/0273/3.webp"
+        "media/fotorrealista/0273/detalle-1.webp",
+        "media/fotorrealista/0273/detalle-2.webp",
+        "media/fotorrealista/0273/detalle-3.webp"
       ],
       "phases": [
-        "Talones hacia abajo",
-        "Tobillos en posición intermedia",
+        "Talones descendidos",
+        "Posición intermedia",
         "Talones elevados"
       ],
       "width": 640,
@@ -3636,20 +3987,341 @@
       "license": "Recurso propio",
       "source": "creditos.html#secuencias-fotorrealistas",
       "provenance": "Composición fotorrealista generada con IA, revisada visualmente, recortada y optimizada. Validación del entrenador pendiente."
+    },
+    "shelby-rumano-mancuernas": {
+      "frames": [
+        "media/fotorrealista/shelby-rumano-mancuernas/1.webp",
+        "media/fotorrealista/shelby-rumano-mancuernas/2.webp",
+        "media/fotorrealista/shelby-rumano-mancuernas/3.webp"
+      ],
+      "phases": [
+        "Inicio de pie",
+        "Cadera hacia atrás",
+        "Mancuernas cerca de las tibias"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-rumano-barra": {
+      "frames": [
+        "media/fotorrealista/shelby-rumano-barra/1.webp",
+        "media/fotorrealista/shelby-rumano-barra/2.webp",
+        "media/fotorrealista/shelby-rumano-barra/3.webp"
+      ],
+      "phases": [
+        "Inicio de pie",
+        "Cadera hacia atrás",
+        "Barra cerca de las tibias"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-prensa-pies-altos": {
+      "frames": [
+        "media/fotorrealista/shelby-prensa-pies-altos/1.webp",
+        "media/fotorrealista/shelby-prensa-pies-altos/2.webp",
+        "media/fotorrealista/shelby-prensa-pies-altos/3.webp"
+      ],
+      "phases": [
+        "Posición extendida",
+        "Flexión intermedia",
+        "Cadera y rodillas flexionadas"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-press-guia": {
+      "frames": [
+        "media/fotorrealista/shelby-press-guia/1.webp",
+        "media/fotorrealista/shelby-press-guia/2.webp",
+        "media/fotorrealista/shelby-press-guia/3.webp"
+      ],
+      "phases": [
+        "Barra frente a los hombros",
+        "Empuje medio",
+        "Barra por encima de la cabeza"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-remo-t-invertido": {
+      "frames": [
+        "media/fotorrealista/shelby-remo-t-invertido/1.webp",
+        "media/fotorrealista/shelby-remo-t-invertido/2.webp",
+        "media/fotorrealista/shelby-remo-t-invertido/3.webp"
+      ],
+      "phases": [
+        "Brazos extendidos",
+        "Inicio del tirón",
+        "Empuñadura cerca del tronco"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-estocada-step-frontal": {
+      "frames": [
+        "media/fotorrealista/shelby-estocada-step-frontal/1.webp",
+        "media/fotorrealista/shelby-estocada-step-frontal/2.webp",
+        "media/fotorrealista/shelby-estocada-step-frontal/3.webp",
+        "media/fotorrealista/shelby-estocada-step-frontal/4.webp"
+      ],
+      "phases": [
+        "Posición dividida",
+        "Descenso",
+        "Rodilla trasera cerca del suelo",
+        "Regreso"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición.",
+      "cycle": true
+    },
+    "shelby-lateral-mancuerna": {
+      "frames": [
+        "media/fotorrealista/shelby-lateral-mancuerna/1.webp",
+        "media/fotorrealista/shelby-lateral-mancuerna/2.webp",
+        "media/fotorrealista/shelby-lateral-mancuerna/3.webp"
+      ],
+      "phases": [
+        "Brazo al costado",
+        "Elevación media",
+        "Brazo cerca de la altura del hombro"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-curl-polea-sentado": {
+      "frames": [
+        "media/fotorrealista/shelby-curl-polea-sentado/1.webp",
+        "media/fotorrealista/shelby-curl-polea-sentado/2.webp",
+        "media/fotorrealista/shelby-curl-polea-sentado/3.webp"
+      ],
+      "phases": [
+        "Brazos casi extendidos",
+        "Flexión intermedia",
+        "Flexión al final del recorrido"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-smith-forward": {
+      "frames": [
+        "media/fotorrealista/shelby-smith-forward/1.webp",
+        "media/fotorrealista/shelby-smith-forward/2.webp",
+        "media/fotorrealista/shelby-smith-forward/3.webp"
+      ],
+      "phases": [
+        "Posición de pie",
+        "Paso hacia adelante",
+        "Descenso en posición dividida"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-smith-reverse": {
+      "frames": [
+        "media/fotorrealista/shelby-smith-reverse/1.webp",
+        "media/fotorrealista/shelby-smith-reverse/2.webp",
+        "media/fotorrealista/shelby-smith-reverse/3.webp"
+      ],
+      "phases": [
+        "Posición de pie",
+        "Paso hacia atrás",
+        "Descenso en posición dividida"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-pendulum": {
+      "frames": [
+        "media/fotorrealista/shelby-pendulum/1.webp",
+        "media/fotorrealista/shelby-pendulum/2.webp",
+        "media/fotorrealista/shelby-pendulum/3.webp"
+      ],
+      "phases": [
+        "Posición alta",
+        "Descenso medio",
+        "Flexión de cadera y rodillas"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-hip-extension": {
+      "frames": [
+        "media/fotorrealista/shelby-hip-extension/1.webp",
+        "media/fotorrealista/shelby-hip-extension/2.webp",
+        "media/fotorrealista/shelby-hip-extension/3.webp"
+      ],
+      "phases": [
+        "Apoyo en manos y rodillas",
+        "Elevación intermedia",
+        "Muslo elevado"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-hip-diagonal": {
+      "frames": [
+        "media/fotorrealista/shelby-hip-diagonal/1.webp",
+        "media/fotorrealista/shelby-hip-diagonal/2.webp",
+        "media/fotorrealista/shelby-hip-diagonal/3.webp"
+      ],
+      "phases": [
+        "Posición de apoyo",
+        "Inicio del recorrido en diagonal",
+        "Pierna extendida atrás y hacia afuera"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-hammer": {
+      "frames": [
+        "media/fotorrealista/shelby-hammer/1.webp",
+        "media/fotorrealista/shelby-hammer/2.webp",
+        "media/fotorrealista/shelby-hammer/3.webp"
+      ],
+      "phases": [
+        "Brazos extendidos",
+        "Tirón intermedio",
+        "Empuñaduras junto a las costillas"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-bridge-pulse": {
+      "frames": [
+        "media/fotorrealista/shelby-bridge-pulse/1.webp",
+        "media/fotorrealista/shelby-bridge-pulse/2.webp",
+        "media/fotorrealista/shelby-bridge-pulse/3.webp"
+      ],
+      "phases": [
+        "Preparación en el piso",
+        "Cadera en posición alta",
+        "Descenso corto del pulso"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-chin-supino": {
+      "frames": [
+        "media/fotorrealista/shelby-chin-supino/1.webp",
+        "media/fotorrealista/shelby-chin-supino/2.webp",
+        "media/fotorrealista/shelby-chin-supino/3.webp"
+      ],
+      "phases": [
+        "Brazos extendidos",
+        "Elevación intermedia",
+        "Mentón por encima de la barra"
+      ],
+      "width": 640,
+      "height": 640,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
     }
   },
-  "partial": {
-    "abdominales": {
-      "components": [
-        "shelby-crunch"
-      ],
-      "pending": "La planilla indica cortitos en colchoneta y abdominales en banco. Esta secuencia muestra solo los cortitos. Confirmá con el entrenador cómo hacer la parte en banco."
-    },
-    "press-inclinado-peck-deck": {
-      "components": [
-        "0047"
-      ],
-      "pending": "Esta secuencia muestra el peck deck. Confirmá con el entrenador qué implemento se usa para el press inclinado y hacelo primero, tal como indica la planilla."
-    }
+  "partial": {},
+  "illustrative": {
+    "femorales-con-mancuernas": "Peso muerto rumano con mancuernas.",
+    "femorales-con-barra": "Peso muerto rumano con barra.",
+    "prensa-45-para-femorales": "Prensa inclinada con pies altos.",
+    "press-frontal-con-guia": "Press de hombros sentado en Smith.",
+    "remo-a-caballo-invertido": "Remo en T con agarre supino.",
+    "estocadas-c-mancuernas-y-step": "Estocada con pie delantero elevado.",
+    "laterales-a-1-mano": "Elevación lateral con una mancuerna.",
+    "biceps-c-polea-sentado": "Curl sentado frente a polea baja con barra.",
+    "curl-parado": "Curl de bíceps de pie con barra recta.",
+    "sentadillas-en-maquina": "Sentadilla en máquina Smith.",
+    "sentadilla-en-maquina": "Sentadilla en máquina Smith.",
+    "abdominales": "Cortitos en colchoneta y crunch en banco declinado.",
+    "abductores-y-aductores": "Abducción y aducción en máquina sentada.",
+    "vuelos-posteriores": "Vuelos posteriores con mancuernas, con apoyo en banco.",
+    "triceps-flexiones-en-banco": "Fondos de tríceps en banco.",
+    "posteriores": "Vuelos de deltoides posterior con mancuernas, con apoyo en banco.",
+    "biceps-y-triceps-scott-c-maquina": "Curl Scott en máquina y fondos invertidos en banco.",
+    "press-inclinado-peck-deck": "Press inclinado con barra en banco bajo y peck deck.",
+    "dorsalera-alta": "Jalón al pecho en polea alta.",
+    "dorsalera-baja": "Remo sentado en polea baja con agarre neutro.",
+    "flexiones-en-banco": "Fondos de tríceps en banco.",
+    "frontales-remo-parado": "Elevación frontal con mancuernas y remo vertical con barra.",
+    "biceps-con-romana": "Barra romana con asas paralelas.",
+    "biceps-c-romano-en-scott": "Banco Scott con barra romana y asas paralelas.",
+    "patada-de-gluteos-en-maquina": "Máquina de palanca con apoyo de antebrazos y pedal.",
+    "patada-c-maquina": "Máquina de palanca con apoyo de antebrazos y pedal.",
+    "patada-en-maquina": "Máquina de palanca con apoyo de antebrazos y pedal.",
+    "patada-en-maquina-gluteos": "Máquina de palanca con apoyo de antebrazos y pedal.",
+    "tirones-a-la-nuca": "Jalón posterior con agarre abierto y recorrido controlado.",
+    "dorsalera-alta-a-la-nuca": "Jalón posterior con agarre abierto y recorrido controlado.",
+    "sentadilla-c-guia-abierto-y-cerrado": "Sentadilla guiada con una base más ancha que los hombros.",
+    "abdominales-en-banco-oblicuos-con-mancuernas": "El componente en banco se ilustra con crunch declinado.",
+    "remo-a-1-brazo-c-guia": "Remo unilateral con el cuerpo de costado a la guía.",
+    "estocadas-en-maquina": "Estocada hacia adelante en Smith.",
+    "estocadas-atras-en-maquina": "Estocada hacia atrás en Smith.",
+    "hack-rotativa": "Sentadilla hack de péndulo.",
+    "elevacion-de-piernas-para-gluteos": "Extensión de cadera en cuadrupedia.",
+    "contraccion-de-gluteo-superior-en-polea": "Extensión diagonal de cadera en polea baja.",
+    "remo-hammer": "Remo en máquina de palancas con apoyo de pecho.",
+    "elevacion-de-pelvis-c-rebote": "Puente de glúteos con pulsos en colchoneta.",
+    "dominadas-cerradas": "Dominada cerrada con agarre supino."
   }
 }

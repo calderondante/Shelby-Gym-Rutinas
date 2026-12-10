@@ -12,3 +12,108 @@
 .dose-help{display:block;font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px}
 
 .showcase-note{margin-top:13px;font-size:13px}.showcase-catalog{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;margin-top:3px}
+
+.visual-stage.photo-stage {
+  aspect-ratio: var(--frame-ratio, 1);
+  height: auto;
+  padding: 0;
+  background: #19191b;
+}
+.visual-stage.photo-stage img:not([src]) { visibility: hidden }
+.player-controls .step-back,
+.player-controls .step-forward {
+  min-width: 44px;
+}
+.frame-gallery {
+  padding-inline: 14px;
+  border-top: 1px solid var(--line);
+}
+.frame-gallery summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  font-size: 13px;
+}
+.frame-gallery ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 14px;
+  list-style: none;
+}
+.frame-gallery img { display: block; width: 100%; height: auto; border-radius: 3px }
+.frame-gallery span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px }
+.frame-gallery button {
+  display: block;
+  width: 100%;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  text-align: left;
+}
+.frame-gallery button[aria-current="true"] { border-color: var(--accent, #ff334e) }
+.variant-note { color: var(--muted); margin: 0 0 12px; }
+.player-controls button:active,
+.done-control:active { background: #30252b }
+@media (max-width: 440px) {
+  .day-tabs a { min-width: 0; padding-inline: 10px }
+}
+
+.resume-session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-block-end: 22px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--red);
+  border-radius: 8px;
+}
+.resume-session p { color: var(--muted); font-size: 14px }
+.resume-session .button { min-height: 44px; padding: 9px 14px }
+.partial-note {
+  margin-block: 0 16px;
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--surface);
+}
+.exercise h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px }
+.training-rail { display: none }
+@media (max-width: 700px) {
+  .training-rail {
+    position: fixed;
+    display: grid;
+    z-index: 10;
+    inset: auto 0 0;
+    grid-template-columns: minmax(0,1fr) 44px minmax(55px,auto) 44px;
+    gap: 5px;
+    align-items: center;
+    padding: 8px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    background: #18171c;
+    border-top: 1px solid #58535c;
+    box-shadow: 0 -12px 28px #0005;
+    min-height: 60px;
+  }
+  html:has(.training-rail:not([hidden])) { scroll-padding-block-end: calc(76px + env(safe-area-inset-bottom)) }
+  .training-rail > div { min-width: 0 }
+  .training-rail span,.training-rail strong { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+  .training-rail span { color: var(--muted); font-size: 11px }
+  .training-rail strong { font-size: 13px }
+  .training-rail button { min-height: 44px; padding: 6px; border: 1px solid #76717c; border-radius: 8px; background: #242228 }
+  .training-rail button[aria-pressed="true"] { background: #542b32; border-color: var(--accent); color: #fff }
+  .demonstration figcaption { align-items: start; gap: 7px }
+  .player-controls { width: 100%; display: grid; grid-template-columns: 1fr 1.15fr 1fr }
+  .frame-gallery ol:has(li:nth-child(4):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .partial-note { font-size: 14px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .training-rail button,.player-controls button,.done-control {
+    transition: transform 120ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease);
+  }
+  .training-rail button:active:not(:disabled), .player-controls button:active { transform: scale(.97) }
+}
