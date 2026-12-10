@@ -30,8 +30,9 @@ jobs:
         run: |
           python -m http.server 4175 --bind 127.0.0.1 --directory public > /tmp/shelby-http.log 2>&1 &
           python -c 'import time, urllib.request; time.sleep(2); urllib.request.urlopen("http://127.0.0.1:4175/").close()'
+          usuario=$(stat -c '%U' /github/home)
           for suite in scripts/qa-browser.py scripts/qa-review.py; do
-            if python "$suite" > /tmp/shelby-browser.log 2>&1; then
+            if runuser --preserve-environment -u "$usuario" -- python "$suite" > /tmp/shelby-browser.log 2>&1; then
               cat /tmp/shelby-browser.log
             else
               cat /tmp/shelby-browser.log
