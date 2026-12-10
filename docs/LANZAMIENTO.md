@@ -24,6 +24,7 @@ gh workflow run verificar-vista-previa.yml --ref catalogo-visual \
 ```
 
 La misma comprobación y exportación puede ejecutarse localmente desde una red con acceso al dominio.
+Si dejás el campo de URL vacío en el flujo, se comprueban los cuatro nombres sugeridos en orden.
 
 ```sh
 python3 -m venv .venv

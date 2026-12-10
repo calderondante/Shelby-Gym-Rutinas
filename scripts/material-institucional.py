@@ -17,6 +17,7 @@ PUBLIC = Path(__file__).resolve().parents[1] / 'public'
 BLACK, WHITE, RED, MUTED = '#0b0b0d', '#f5f3f1', '#ff5263', '#b7b3b5'
 BOLD = 'DejaVuSans-Bold.ttf'
 REGULAR = 'DejaVuSans.ttf'
+PREFERRED_NAMES = ('shelbygym', 'shelby-gym', 'shelbygym-rutinas', 'shelby-rutinas')
 
 
 def verify_site(url):
@@ -121,13 +122,18 @@ def export_material(url, output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('url', help='URL de producción en pages.dev')
+    parser.add_argument('url', nargs='?', help='URL en pages.dev. Si se omite, comprueba los cuatro nombres previstos.')
     parser.add_argument('--salida', type=Path, default=Path('recursos-institucionales'))
     args = parser.parse_args()
-    url = args.url.rstrip('/') + '/'
-    try:
-        verify_site(url)
+    urls = [args.url.rstrip('/') + '/'] if args.url else [f'https://{name}.pages.dev/' for name in PREFERRED_NAMES]
+    for url in urls:
+        try:
+            verify_site(url)
+        except (ValueError, URLError, TimeoutError) as error:
+            print(f'{url} · {error}', flush=True)
+            continue
         export_material(url, args.salida)
-    except (ValueError, URLError) as error:
-        parser.exit(1, f'{error}\n')
-    print(f'URL y códigos decodificados correctamente: {url}')
+        print(f'URL y códigos decodificados correctamente: {url}')
+        break
+    else:
+        parser.exit(1, 'Ninguna dirección comprobada sirve esta edición pública.\n')
