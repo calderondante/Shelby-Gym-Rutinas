@@ -182,7 +182,9 @@ function showRecord(record, focus = false) {
   });
   if (!record) return;
   $('#record-title').textContent = record.title;
-  $('#record-type').textContent = record.mode === 'case' ? 'Aclaración de la planilla' : 'Demostración del catálogo';
+  $('#record-type').textContent = record.mode === 'case'
+    ? (record.certainty === 'B' ? 'Hipótesis respaldada por la planilla' : 'Variante por aclarar')
+    : 'Demostración del catálogo';
   const note = $('#detail-note');
   note.hidden = !record.visual;
   note.textContent = record.visual ?? '';

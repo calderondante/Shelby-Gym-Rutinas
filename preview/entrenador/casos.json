@@ -6,6 +6,23 @@
     "context": "El bloque posterior separa camilla de femorales del trabajo con mancuernas. Una bisagra es plausible, pero la planilla no indica dónde va la carga.",
     "references": [
       "0107"
+    ],
+    "candidates": [
+      {
+        "title": "Peso muerto rumano con mancuernas",
+        "frames": [
+          "media/rumano-mancuernas/1.webp",
+          "media/rumano-mancuernas/2.webp",
+          "media/rumano-mancuernas/3.webp"
+        ],
+        "phases": [
+          "Inicio de pie",
+          "Cadera hacia atrás",
+          "Mancuernas cerca de las tibias"
+        ],
+        "width": 640,
+        "height": 640
+      }
     ]
   },
   "curl-parado": {
@@ -29,6 +46,23 @@
     "context": "Las dos apariciones nombran la inclinación y pertenecen a un bloque femoral. La altura de pies es la hipótesis que hay que verificar.",
     "references": [
       "0127"
+    ],
+    "candidates": [
+      {
+        "title": "Prensa inclinada con pies altos",
+        "frames": [
+          "media/prensa-pies-altos/1.webp",
+          "media/prensa-pies-altos/2.webp",
+          "media/prensa-pies-altos/3.webp"
+        ],
+        "phases": [
+          "Posición extendida",
+          "Flexión intermedia",
+          "Cadera y rodillas flexionadas"
+        ],
+        "width": 640,
+        "height": 640
+      }
     ]
   },
   "estocadas-en-maquina": {
@@ -39,7 +73,11 @@
   "hack-rotativa": {
     "certainty": "C",
     "interpretations": "El equipo rotativo puede tener un eje y un apoyo diferentes a la hack sobre riel.",
-    "question": "¿Podés mostrar la máquina y cómo se coloca el cuerpo?"
+    "question": "¿Podés mostrar la máquina y cómo se coloca el cuerpo?",
+    "references": [
+      "0123"
+    ],
+    "context": "La alternativa ilustrada muestra una hack sobre riel. Sirve para contrastarla con el eje rotativo que se menciona en la planilla."
   },
   "elevacion-de-piernas-para-gluteos": {
     "certainty": "C",
@@ -77,6 +115,23 @@
     "context": "En M4/1 va después de frontales y vuelos laterales, en el bloque de hombros. La guía permite proponer un press frontal en Smith; el respaldo y la postura quedan por confirmar.",
     "references": [
       "0004"
+    ],
+    "candidates": [
+      {
+        "title": "Press de hombros sentado con barra guiada",
+        "frames": [
+          "media/press-guia/1.webp",
+          "media/press-guia/2.webp",
+          "media/press-guia/3.webp"
+        ],
+        "phases": [
+          "Barra frente a los hombros",
+          "Empuje medio",
+          "Barra por encima de la cabeza"
+        ],
+        "width": 640,
+        "height": 640
+      }
     ]
   },
   "remo-a-caballo-invertido": {
@@ -84,7 +139,24 @@
     "interpretations": "Remo en T con agarre invertido o remo invertido con un apoyo distinto.",
     "question": "¿El cuerpo va inclinado sobre la barra o debajo de ella? ¿Cuál es el agarre?",
     "context": "En M4/2 abre el bloque de remos. «A caballo» sugiere una barra en T entre las piernas, y «invertido» puede referirse a palmas hacia arriba. Confirmá con el entrenador si se refiere al agarre o al cuerpo.",
-    "references": []
+    "references": [],
+    "candidates": [
+      {
+        "title": "Remo en T inclinado con agarre supino",
+        "frames": [
+          "media/remo-t-invertido/1.webp",
+          "media/remo-t-invertido/2.webp",
+          "media/remo-t-invertido/3.webp"
+        ],
+        "phases": [
+          "Brazos extendidos",
+          "Inicio del tirón",
+          "Empuñadura cerca del tronco"
+        ],
+        "width": 640,
+        "height": 640
+      }
+    ]
   },
   "vuelos-posteriores": {
     "certainty": "C",
@@ -98,6 +170,23 @@
     "context": "Las tres apariciones están después de femorales en camilla. Una segunda flexión de rodilla es menos probable que una bisagra, cuyo recorrido exacto debe confirmarse.",
     "references": [
       "0099"
+    ],
+    "candidates": [
+      {
+        "title": "Peso muerto rumano con barra",
+        "frames": [
+          "media/rumano-barra/1.webp",
+          "media/rumano-barra/2.webp",
+          "media/rumano-barra/3.webp"
+        ],
+        "phases": [
+          "Inicio de pie",
+          "Cadera hacia atrás",
+          "Barra cerca de las tibias"
+        ],
+        "width": 640,
+        "height": 640
+      }
     ]
   },
   "triceps-flexiones-en-banco": {
@@ -107,12 +196,67 @@
     "context": "En M4/4 la planilla nombra el músculo y ubica el ejercicio entre Scott y trabajo en polea. Los fondos en banco son una opción plausible. Las manos delante cambiarían la ejecución.",
     "references": [
       "0162"
+    ],
+    "candidates": [
+      {
+        "title": "Flexiones con manos adelantadas sobre el banco",
+        "frames": [
+          "media/flexion-manos-banco/1.webp",
+          "media/flexion-manos-banco/2.webp",
+          "media/flexion-manos-banco/3.webp"
+        ],
+        "phases": [
+          "Brazos extendidos",
+          "Flexión intermedia",
+          "Pecho cerca del banco"
+        ],
+        "width": 640,
+        "height": 640
+      }
     ]
   },
   "estocadas-c-mancuernas-y-step": {
     "certainty": "C",
     "interpretations": "Pie delantero elevado, pie trasero elevado o subida al step.",
-    "question": "¿Qué pie va al step? ¿La ejecución es estocada o subida?"
+    "question": "¿Qué pie va al step? ¿La ejecución es estocada o subida?",
+    "candidates": [
+      {
+        "title": "Estocada con pie adelantado sobre el step",
+        "frames": [
+          "media/estocada-step-frontal/1.webp",
+          "media/estocada-step-frontal/2.webp",
+          "media/estocada-step-frontal/3.webp",
+          "media/estocada-step-frontal/4.webp"
+        ],
+        "phases": [
+          "Posición dividida",
+          "Descenso",
+          "Rodilla trasera cerca del suelo",
+          "Regreso"
+        ],
+        "width": 640,
+        "height": 640,
+        "cycle": true
+      },
+      {
+        "title": "Subida al step con mancuernas",
+        "frames": [
+          "media/step-up/1.webp",
+          "media/step-up/2.webp",
+          "media/step-up/3.webp",
+          "media/step-up/4.webp"
+        ],
+        "phases": [
+          "Pie adelantado en el step",
+          "Subida",
+          "Posición alta",
+          "Descenso"
+        ],
+        "width": 640,
+        "height": 640,
+        "cycle": true
+      }
+    ]
   },
   "remo-hammer": {
     "certainty": "C",
@@ -179,12 +323,64 @@
     "interpretations": "Elevación lateral unilateral con mancuerna o polea.",
     "question": "¿Qué implemento y postura usa el gimnasio?",
     "context": "M6/1 la coloca entre posteriores con polea y frontales con mancuerna. La elevación lateral unilateral es clara; el equipo cambia el vector de carga.",
-    "references": []
+    "references": [],
+    "candidates": [
+      {
+        "title": "Elevación lateral unilateral con mancuerna",
+        "frames": [
+          "media/lateral-mancuerna/1.webp",
+          "media/lateral-mancuerna/2.webp",
+          "media/lateral-mancuerna/3.webp"
+        ],
+        "phases": [
+          "Brazo al costado",
+          "Elevación media",
+          "Brazo cerca de la altura del hombro"
+        ],
+        "width": 640,
+        "height": 640
+      },
+      {
+        "title": "Elevación lateral unilateral con polea baja",
+        "frames": [
+          "media/lateral-polea/1.webp",
+          "media/lateral-polea/2.webp",
+          "media/lateral-polea/3.webp"
+        ],
+        "phases": [
+          "Brazo al costado",
+          "Elevación media",
+          "Brazo cerca de la altura del hombro"
+        ],
+        "width": 640,
+        "height": 640
+      }
+    ]
   },
   "flexiones-en-banco": {
     "certainty": "C",
     "interpretations": "Fondos de tríceps en banco o flexiones con las manos elevadas.",
-    "question": "¿Las manos se apoyan delante o detrás del cuerpo?"
+    "question": "¿Las manos se apoyan delante o detrás del cuerpo?",
+    "candidates": [
+      {
+        "title": "Flexiones con manos adelantadas sobre el banco",
+        "frames": [
+          "media/flexion-manos-banco/1.webp",
+          "media/flexion-manos-banco/2.webp",
+          "media/flexion-manos-banco/3.webp"
+        ],
+        "phases": [
+          "Brazos extendidos",
+          "Flexión intermedia",
+          "Pecho cerca del banco"
+        ],
+        "width": 640,
+        "height": 640
+      }
+    ],
+    "references": [
+      "0162"
+    ]
   },
   "dominadas-cerradas": {
     "certainty": "C",
@@ -201,7 +397,24 @@
     "interpretations": "Curl sentado frente a una polea baja, con recorrido desde atrás u otra configuración.",
     "question": "¿Dónde va la polea, dónde se apoya el brazo y qué accesorio se usa?",
     "context": "Abre el día de brazos de M7. La polea y la postura sentada son explícitas. La variante frontal con polea baja es candidata y queda por confirmar.",
-    "references": []
+    "references": [],
+    "candidates": [
+      {
+        "title": "Curl sentado frente a polea baja con barra",
+        "frames": [
+          "media/curl-polea-sentado/1.webp",
+          "media/curl-polea-sentado/2.webp",
+          "media/curl-polea-sentado/3.webp"
+        ],
+        "phases": [
+          "Brazos casi extendidos",
+          "Flexión intermedia",
+          "Flexión al final del recorrido"
+        ],
+        "width": 640,
+        "height": 640
+      }
+    ]
   },
   "empuje": {
     "certainty": "C",

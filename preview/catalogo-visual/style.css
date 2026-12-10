@@ -44,6 +44,16 @@
 }
 .frame-gallery img { display: block; width: 100%; height: auto; border-radius: 3px }
 .frame-gallery span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px }
+.frame-gallery button {
+  display: block;
+  width: 100%;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  text-align: left;
+}
+.frame-gallery button[aria-current="true"] { border-color: var(--accent, #ff334e) }
 .player-controls button:active,
 .done-control:active { background: #30252b }
 @media (max-width: 440px) {
