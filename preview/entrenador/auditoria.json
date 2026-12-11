@@ -133,7 +133,7 @@
   },
   "0084": {
     "status": "Aprobada en revisión visual interna",
-    "note": "Identidad, apoyos y recorrido consistentes entre los fotogramas revisados."
+    "note": "Banco inclinado, empuñaduras independientes y palancas rojas según la foto de Shelby Gym. Equipo confirmado por el responsable. La revisión técnica de los fotogramas por el entrenador sigue pendiente."
   },
   "0014": {
     "status": "Aprobada en revisión visual interna",
@@ -410,5 +410,9 @@
   "shelby-chin-supino": {
     "status": "Revisada técnicamente para la guía",
     "note": "Secuencia ilustrativa revisada para correspondencia y continuidad. Confirmación profesional pendiente."
+  },
+  "shelby-press-plano-maquina": {
+    "status": "Aprobada en revisión visual interna",
+    "note": "Banco plano, empuñaduras independientes y palancas rojas según la foto de Shelby Gym. Equipo confirmado por el responsable. La revisión técnica de los fotogramas por el entrenador sigue pendiente."
   }
 }
