@@ -84,7 +84,6 @@
     "pantorrillas-parado"
   ],
   "0042": [
-    "press-banco-plano",
     "press-plano-c-barra"
   ],
   "0294": [
@@ -350,5 +349,8 @@
   ],
   "shelby-chin-supino": [
     "dominadas-cerradas"
+  ],
+  "shelby-press-plano-maquina": [
+    "press-banco-plano"
   ]
 }

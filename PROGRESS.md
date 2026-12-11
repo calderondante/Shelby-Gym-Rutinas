@@ -2,6 +2,12 @@
 
 Rama de trabajo [catalogo-visual](https://github.com/calderondante/Shelby-Gym-Rutinas/tree/catalogo-visual). El último commit de respaldo se consulta en el [historial remoto de la rama](https://github.com/calderondante/Shelby-Gym-Rutinas/commits/catalogo-visual/). Base verificada en GitHub: `main` en `8752e97` y la publicación existente en `gh-pages` en `5be6495`.
 
+## Corrección de press en máquina · 11/12/2026
+
+La foto aportada por el responsable confirmó el equipo para el press de pecho plano e inclinado. Se ilustraron las dos posiciones del banco con tres fotogramas por variante y la máquina roja de palancas. El cambio cubre las tres apariciones de «Press inclinado en maquina» y «Press banco plano» en Femenina 1, día 1. Las variantes explícitas con barra, las de hombros y las de Smith mantienen sus correspondencias. La confirmación del equipo y la revisión visual de las seis imágenes quedan registradas por separado de la revisión técnica del entrenador.
+
+Cobertura de 299 de 301 entradas, con 104 secuencias y 315 WebP. Chromium comprobó las 14 rutinas, 40 sesiones y 301 entradas en cinco anchos. El recorrido específico cargó las dos secuencias nuevas y comprobó las correspondencias de barra, hombros y Smith.
+
 ## Punto de partida en 2de3609
 
 - La planilla conserva **14 rutinas, 40 sesiones y 301 entradas**. Hay **187 nombres normalizados**. De esos, 152 tienen una correspondencia en el catálogo de **78 movimientos canónicos**. Los 35 nombres sin correspondencia aparecen en 45 entradas y mantienen el seguimiento en [Revisión con el entrenador](docs/REVISION_ENTRENADOR.md).

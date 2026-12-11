@@ -103,21 +103,21 @@
       "adaptation": "Indicaciones adaptadas al español; ilustraciones copiadas sin modificar."
     },
     "0084": {
-      "title": "Press inclinado en máquina",
+      "title": "Press inclinado en máquina de palancas",
       "steps": [
-        "Ajustá el asiento para ubicar las empuñaduras cerca de la parte alta del pecho.",
-        "Empujá las empuñaduras hacia adelante y regresá con control."
+        "Apoyá la espalda en el banco inclinado, plantá los pies y tomá las empuñaduras a la altura del alto del pecho.",
+        "Empujá las dos empuñaduras de forma pareja hasta casi extender los brazos. Volvé con control."
       ],
-      "cue": "Mantené la espalda apoyada sin trabar los codos.",
+      "cue": "Conservá la espalda apoyada y evitá trabar los codos al final del empuje.",
       "frames": [
-        "media/everkinetic/0084-0.png",
-        "media/everkinetic/0084-1.png"
+        "media/fotorrealista/0084/palancas-1.webp",
+        "media/fotorrealista/0084/palancas-2.webp",
+        "media/fotorrealista/0084/palancas-3.webp"
       ],
-      "sourceName": "Incline Chest Press",
-      "source": "https://github.com/everkinetic/data/tree/446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6",
-      "license": "CC BY-SA 4.0",
-      "author": "Everkinetic · Greg Priday",
-      "adaptation": "Indicaciones adaptadas al español; ilustraciones copiadas sin modificar."
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con IA a partir de la foto de la máquina de palancas de Shelby Gym aportada por el responsable. Correspondencia de equipo confirmada por el responsable. Revisión visual interna de los fotogramas."
     },
     "0062": {
       "title": "Apertura inclinada con mancuernas",
@@ -1795,6 +1795,23 @@
       "author": "Shelby Gym · guía ilustrada",
       "license": "Recurso propio",
       "source": "creditos.html#secuencias-fotorrealistas"
+    },
+    "shelby-press-plano-maquina": {
+      "title": "Press plano en máquina de palancas",
+      "steps": [
+        "Apoyá la espalda en el banco plano, plantá los pies y tomá las empuñaduras a la altura del centro del pecho.",
+        "Empujá las dos empuñaduras de forma pareja hasta casi extender los brazos. Volvé con control."
+      ],
+      "cue": "Conservá la espalda apoyada y evitá trabar los codos al final del empuje.",
+      "frames": [
+        "media/fotorrealista/shelby-press-plano-maquina/palancas-1.webp",
+        "media/fotorrealista/shelby-press-plano-maquina/palancas-2.webp",
+        "media/fotorrealista/shelby-press-plano-maquina/palancas-3.webp"
+      ],
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con IA a partir de la foto de la máquina de palancas de Shelby Gym aportada por el responsable. Correspondencia de equipo confirmada por el responsable. Revisión visual interna de los fotogramas."
     }
   },
   "mapping": {
@@ -1947,9 +1964,6 @@
     ],
     "pantorrillas-parado": [
       "0282"
-    ],
-    "press-banco-plano": [
-      "0042"
     ],
     "press-plano-c-barra": [
       "0042"
@@ -2283,6 +2297,9 @@
     ],
     "dominadas-cerradas": [
       "shelby-chin-supino"
+    ],
+    "press-banco-plano": [
+      "shelby-press-plano-maquina"
     ],
     "prensa-45-extensiones-en-camilla": [
       "0127",
@@ -3007,21 +3024,21 @@
     },
     "0084": {
       "frames": [
-        "media/fotorrealista/0084/1.webp",
-        "media/fotorrealista/0084/2.webp",
-        "media/fotorrealista/0084/3.webp"
+        "media/fotorrealista/0084/palancas-1.webp",
+        "media/fotorrealista/0084/palancas-2.webp",
+        "media/fotorrealista/0084/palancas-3.webp"
       ],
       "phases": [
         "Empuñaduras cerca del pecho",
         "Empuje intermedio",
         "Brazos casi extendidos"
       ],
-      "width": 640,
-      "height": 640,
+      "width": 480,
+      "height": 816,
       "author": "Shelby Gym · imágenes generadas con IA",
       "license": "Recurso propio",
       "source": "creditos.html#secuencias-fotorrealistas",
-      "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+      "provenance": "Secuencia fotorrealista generada con IA a partir de la foto de la máquina de palancas de Shelby Gym aportada por el responsable. Correspondencia de equipo confirmada por el responsable. Revisión visual interna de los fotogramas."
     },
     "0014": {
       "frames": [
@@ -4278,6 +4295,24 @@
       "license": "Recurso propio",
       "source": "creditos.html#secuencias-fotorrealistas",
       "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+    },
+    "shelby-press-plano-maquina": {
+      "frames": [
+        "media/fotorrealista/shelby-press-plano-maquina/palancas-1.webp",
+        "media/fotorrealista/shelby-press-plano-maquina/palancas-2.webp",
+        "media/fotorrealista/shelby-press-plano-maquina/palancas-3.webp"
+      ],
+      "phases": [
+        "Empuñaduras cerca del pecho",
+        "Empuje intermedio",
+        "Brazos casi extendidos"
+      ],
+      "width": 480,
+      "height": 816,
+      "author": "Shelby Gym · imágenes generadas con IA",
+      "license": "Recurso propio",
+      "source": "creditos.html#secuencias-fotorrealistas",
+      "provenance": "Secuencia fotorrealista generada con IA a partir de la foto de la máquina de palancas de Shelby Gym aportada por el responsable. Correspondencia de equipo confirmada por el responsable. Revisión visual interna de los fotogramas."
     }
   },
   "partial": {},

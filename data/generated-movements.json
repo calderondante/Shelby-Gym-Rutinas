@@ -731,5 +731,39 @@
     "author": "Shelby Gym · guía ilustrada",
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas"
+  },
+  "0084": {
+    "title": "Press inclinado en máquina de palancas",
+    "steps": [
+      "Apoyá la espalda en el banco inclinado, plantá los pies y tomá las empuñaduras a la altura del alto del pecho.",
+      "Empujá las dos empuñaduras de forma pareja hasta casi extender los brazos. Volvé con control."
+    ],
+    "cue": "Conservá la espalda apoyada y evitá trabar los codos al final del empuje.",
+    "frames": [
+      "media/fotorrealista/0084/palancas-1.webp",
+      "media/fotorrealista/0084/palancas-2.webp",
+      "media/fotorrealista/0084/palancas-3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Secuencia fotorrealista generada con IA a partir de la foto de la máquina de palancas de Shelby Gym aportada por el responsable. Correspondencia de equipo confirmada por el responsable. Revisión visual interna de los fotogramas."
+  },
+  "shelby-press-plano-maquina": {
+    "title": "Press plano en máquina de palancas",
+    "steps": [
+      "Apoyá la espalda en el banco plano, plantá los pies y tomá las empuñaduras a la altura del centro del pecho.",
+      "Empujá las dos empuñaduras de forma pareja hasta casi extender los brazos. Volvé con control."
+    ],
+    "cue": "Conservá la espalda apoyada y evitá trabar los codos al final del empuje.",
+    "frames": [
+      "media/fotorrealista/shelby-press-plano-maquina/palancas-1.webp",
+      "media/fotorrealista/shelby-press-plano-maquina/palancas-2.webp",
+      "media/fotorrealista/shelby-press-plano-maquina/palancas-3.webp"
+    ],
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Secuencia fotorrealista generada con IA a partir de la foto de la máquina de palancas de Shelby Gym aportada por el responsable. Correspondencia de equipo confirmada por el responsable. Revisión visual interna de los fotogramas."
   }
 }

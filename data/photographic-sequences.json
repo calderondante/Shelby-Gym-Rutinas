@@ -627,21 +627,21 @@
   },
   "0084": {
     "frames": [
-      "media/fotorrealista/0084/1.webp",
-      "media/fotorrealista/0084/2.webp",
-      "media/fotorrealista/0084/3.webp"
+      "media/fotorrealista/0084/palancas-1.webp",
+      "media/fotorrealista/0084/palancas-2.webp",
+      "media/fotorrealista/0084/palancas-3.webp"
     ],
     "phases": [
       "Empuñaduras cerca del pecho",
       "Empuje intermedio",
       "Brazos casi extendidos"
     ],
-    "width": 640,
-    "height": 640,
+    "width": 480,
+    "height": 816,
     "author": "Shelby Gym · imágenes generadas con IA",
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
-    "provenance": "Composición fotorrealista de tres posiciones generada con IA, revisada visualmente, recortada y optimizada. Revisión del entrenador pendiente."
+    "provenance": "Secuencia fotorrealista generada con IA a partir de la foto de la máquina de palancas de Shelby Gym aportada por el responsable. Correspondencia de equipo confirmada por el responsable. Revisión visual interna de los fotogramas."
   },
   "0014": {
     "frames": [
@@ -1898,5 +1898,23 @@
     "license": "Recurso propio",
     "source": "creditos.html#secuencias-fotorrealistas",
     "provenance": "Secuencia fotorrealista generada con asistencia de IA. Se revisaron la correspondencia técnica y la continuidad visual para esta edición."
+  },
+  "shelby-press-plano-maquina": {
+    "frames": [
+      "media/fotorrealista/shelby-press-plano-maquina/palancas-1.webp",
+      "media/fotorrealista/shelby-press-plano-maquina/palancas-2.webp",
+      "media/fotorrealista/shelby-press-plano-maquina/palancas-3.webp"
+    ],
+    "phases": [
+      "Empuñaduras cerca del pecho",
+      "Empuje intermedio",
+      "Brazos casi extendidos"
+    ],
+    "width": 480,
+    "height": 816,
+    "author": "Shelby Gym · imágenes generadas con IA",
+    "license": "Recurso propio",
+    "source": "creditos.html#secuencias-fotorrealistas",
+    "provenance": "Secuencia fotorrealista generada con IA a partir de la foto de la máquina de palancas de Shelby Gym aportada por el responsable. Correspondencia de equipo confirmada por el responsable. Revisión visual interna de los fotogramas."
   }
 }
